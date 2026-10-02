@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { ExternalLink, List, Map as MapIcon, RotateCcw, Search, Sparkles, TriangleAlert } from "lucide-react";
-import { LEVELS, SOURCE, offers, providers, type Audience, type Format, type Region, type Topic } from "@/data/catalog";
+import { LEVELS, offers, providers, type Audience, type Format, type Region, type Topic } from "@/data/catalog";
 import { AUDIENCES, COSTS, FORMATS, REGIONS, TOPICS, emptyFilters, search, type Filters, type Hit } from "@/lib/search";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -213,13 +213,6 @@ export default function OneStop() {
             )}
           </section>
         )}
-
-        <footer className="mt-20 border-t pt-6 text-sm text-muted-foreground">
-          <p>
-            Every result comes from the provider directory ({SOURCE}) and links to the provider’s own website.
-            Each provider is responsible for keeping its details current and correct.
-          </p>
-        </footer>
       </main>
     </>
   );
