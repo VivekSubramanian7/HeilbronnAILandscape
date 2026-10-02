@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Learning Compass Heilbronn-Franken (Pilot)
 
-## Getting Started
+One-Stop-Shop prototype: one entry point for learning, continuing-education and innovation offers in the Heilbronn-Franken region.
+The pilot covers 20 providers / 50 offers from the CSV "KI-Ökosystem" (Stand 20.08.2026).
 
-First, run the development server:
+## How it works
+
+- **Classic search:** keyword plus six filters (who, topic, prior knowledge, format, where, cost) and a Search button.
+- **AI search (explicit button only):** open **Describe it to AI** next to Reset, describe your need in your own words (English or German) and press **Search with AI**.
+  `POST /api/interpret` turns the text into **filters only**. With `AI_GATEWAY_API_KEY` set (or on Vercel via OIDC) it uses
+  `anthropic/claude-haiku-4.5` through the Vercel AI Gateway, validated against fixed enums; without a key it falls back to a keyword parser.
+  The recognised filters are shown and copied into the classic form for refinement.
+- **Results come only from `src/data/catalog.ts`.** The AI never produces offers, contacts or links.
+- After a search: list of offers with link, contact and open data issues, and a **View on map** toggle (Leaflet + OpenStreetMap).
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Optional: put `OPENAI_API_KEY=...` (uses `gpt-5.4-mini`) or `AI_GATEWAY_API_KEY=...` in `.env.local` to turn on AI interpretation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Upcoming events
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run events
+```
 
-## Learn More
+Reads each provider's events page (`scripts/scrape-events.mts`) and writes `src/data/events.json`. The AI only extracts: an event is kept only if its title and date appear on the page, and its link only if it sits next to the title. Results show the next three dates once per provider, with the page and check date. Re-run it regularly (e.g. nightly).
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm i -g vercel
+vercel link
+vercel deploy
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+On Vercel the AI Gateway authenticates via OIDC automatically. No key is needed once AI Gateway is enabled for the team.
 
-## Deploy on Vercel
+## Data
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`src/data/catalog.ts`. Values are normalised from the CSV only; uncertain values are listed in `issues` and shown to users, never guessed.
+Not yet available: dates matched to individual offers (events are per provider), gender filter beyond the "Frauen" target group, and automatic sync with provider websites.

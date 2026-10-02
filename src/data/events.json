@@ -1,0 +1,1375 @@
+{
+  "hhn": {
+    "source": "https://www.hs-heilbronn.de/de/veranstaltungskalender",
+    "checked": "2026-10-02",
+    "events": []
+  },
+  "vhs": {
+    "source": "https://www.vhs-heilbronn.de/kurssuche/",
+    "checked": "2026-10-02",
+    "events": []
+  },
+  "woment": {
+    "source": "https://www.cosmos-hn.de/veranstaltungen/",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "BiNe-Journey 7",
+        "date": "2026-10-06",
+        "time": null,
+        "location": null,
+        "url": "https://www.cosmos-hn.de/veranstaltungen/"
+      }
+    ]
+  },
+  "aitraqc": {
+    "source": "https://ai-traqc.de/events",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "Schlaue Mittagspause am 06.10.2026: „KI-Schulungen für Mitarbeiter: Pflicht oder doch nicht?“",
+        "date": "2026-10-06",
+        "time": "12:00",
+        "location": "Online",
+        "url": "https://ai-traqc.de/schlaue-mittagspause-am-06-10-2026-ki-schulungen-fuer-mitarbeiter-pflicht-oder-doch-nicht/"
+      }
+    ]
+  },
+  "hohenlohe": {
+    "source": "https://innovationsregion.de/projektekurse/kurse/",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "Nähkurs 10/26b",
+        "date": "2026-10-10",
+        "time": null,
+        "location": "MINTsetter City",
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10b_Naehkurs_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Nähkurs 10/26c - AUSGEBUCHT",
+        "date": "2026-10-16",
+        "time": null,
+        "location": "MINTsetter City",
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10c_Naehkurs_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Lötkurs Armbanduhr 10/26",
+        "date": "2026-10-20",
+        "time": null,
+        "location": "MINTsetter City",
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10_Armbanduhr_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Leuchtschild 10/26",
+        "date": "2026-10-27",
+        "time": null,
+        "location": "MINTsetter City",
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10_Leuchtschild_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Lötkurs Lautsprecher 11/26",
+        "date": "2026-11-03",
+        "time": null,
+        "location": "MINTsetter City",
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-11_Lautsprecher_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Lasercutter Weihnachtsdeko 11/26",
+        "date": "2026-11-18",
+        "time": null,
+        "location": "MINTsetter City",
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-11_Lasercutter-Weihnachtsdeko_Projektausschreibung.pdf"
+      }
+    ]
+  },
+  "startupcity": {
+    "source": "https://startupcity-heilbronn.de/events/",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "WEBI­NAR­REIHE: „UNTER­NEH­MENS-CHECKUP”",
+        "date": "2026-10-12",
+        "time": null,
+        "location": "Online",
+        "url": "https://startupcity-heilbronn.de/events/"
+      },
+      {
+        "title": "JUNG­UNTERNEHMER­TREFF HEILBRONN-FRANKEN",
+        "date": "2026-10-22",
+        "time": "17:45",
+        "location": "In der Inno­va­ti­ons­fa­brik 2.0, Im Zukunfts­park 4, 74074 Heil­bronn",
+        "url": "https://startupcity-heilbronn.de/events/"
+      },
+      {
+        "title": "WEBINAR: START-UP TALKS",
+        "date": "2026-10-28",
+        "time": "14:00",
+        "location": "Online",
+        "url": "https://startupcity-heilbronn.de/events/"
+      },
+      {
+        "title": "BERA­TUNGS­FÖR­DE­RUNG FÜR UNTERNEHMEN",
+        "date": "2026-11-13",
+        "time": "09:00",
+        "location": "Online",
+        "url": "https://startupcity-heilbronn.de/events/"
+      },
+      {
+        "title": "WEBINAR: START-UP TALKS",
+        "date": "2026-11-25",
+        "time": "14:00",
+        "location": "Online",
+        "url": "https://startupcity-heilbronn.de/events/"
+      },
+      {
+        "title": "WEBINAR: START-UP TALKS",
+        "date": "2026-12-09",
+        "time": "14:00",
+        "location": "Online",
+        "url": "https://startupcity-heilbronn.de/events/"
+      },
+      {
+        "title": "WEBINAR: START-UP TALKS",
+        "date": "2027-01-13",
+        "time": "14:00",
+        "location": "Online",
+        "url": "https://startupcity-heilbronn.de/events/"
+      }
+    ]
+  },
+  "uih": {
+    "source": "https://urbaninnovationhub.de/termine/",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "Quantum Meetup Heilbronn",
+        "date": "2026-10-20",
+        "time": null,
+        "location": "uih!",
+        "url": "https://urbaninnovationhub.de/wp-content/uploads/2026/09/GME-Coaching_ZiD_2026_digital.pdf"
+      },
+      {
+        "title": "Workshopreihe Geschäftsmodellentwicklung 2.0 – Digitale Innovationen für industrienahe Dienstleister – Termin 1",
+        "date": "2026-10-29",
+        "time": null,
+        "location": "uih!",
+        "url": "https://urbaninnovationhub.de/wp-content/uploads/2026/09/GME-Coaching_ZiD_2026_digital.pdf"
+      },
+      {
+        "title": "Quantum Meetup Heilbronn",
+        "date": "2026-11-24",
+        "time": null,
+        "location": "uih!",
+        "url": "https://urbaninnovationhub.de/termine/"
+      },
+      {
+        "title": "Workshopreihe Geschäftsmodellentwicklung 2.0 – Digitale Innovationen für industrienahe Dienstleister – Termin 2",
+        "date": "2026-11-26",
+        "time": null,
+        "location": "uih!",
+        "url": "https://urbaninnovationhub.de/termine/"
+      },
+      {
+        "title": "Quantum Meetup Heilbronn",
+        "date": "2026-12-15",
+        "time": null,
+        "location": "uih!",
+        "url": "https://urbaninnovationhub.de/termine/"
+      }
+    ]
+  },
+  "tum": {
+    "source": "https://chn.tum.de/de/events",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "Schlaue Mittagspause: KI-Schulungen für Mitarbeiter: Pflicht oder doch nicht?",
+        "date": "2026-10-06",
+        "time": null,
+        "location": "Online",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/schlaue-mittagspause-ki-schulungen-fuer-mitarbeiter-pflicht-oder-doch-nicht"
+      },
+      {
+        "title": "Welcome Day Wintersemester 2026",
+        "date": "2026-10-09",
+        "time": null,
+        "location": "AULA Bildungscampus 6 74076 Heilbronn",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/welcome-day-wintersemester-2026"
+      },
+      {
+        "title": "Erfolgreiche Unternehmen in unsicheren Zeiten",
+        "date": "2026-10-14",
+        "time": null,
+        "location": "FORUM Bildungscampus, Bildungscampus 1, 74076 Heilbronn, Germany",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/erfolgreiche-unternehmen-in-unsicheren-zeiten"
+      },
+      {
+        "title": "Master in Information Engineering - Info Session",
+        "date": "2026-10-15",
+        "time": "15:00",
+        "location": "Online",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/master-in-information-engineering-info-session-15102026"
+      },
+      {
+        "title": "Einführung in die TUM Universitätsbibliothek (Heilbronn)",
+        "date": "2026-10-16",
+        "time": null,
+        "location": "Online",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/einfuehrung-in-die-tum-universitaetsbibliothek-heilbronn-1"
+      },
+      {
+        "title": "Tag der offenen Tür auf dem Bildungscampus Heilbronn",
+        "date": "2026-10-16",
+        "time": null,
+        "location": "TUM Campus Heilbronn, 74076 Heilbronn",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/tag-der-offenen-tuer-auf-dem-bildungscampus-heilbronn"
+      },
+      {
+        "title": "„RETHINK.MITTELSTAND – Erfolgreich durch Machen“ und TUM TALK",
+        "date": "2026-10-21",
+        "time": null,
+        "location": "AULA, Bildungscampus 6, 74076 Heilbronn",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/rethinkmittelstand-erfolgreich-durch-machen-und-tum-talk-2026"
+      },
+      {
+        "title": "Bachelor in Information Engineering - Info Session",
+        "date": "2026-11-05",
+        "time": "15:00",
+        "location": "Online",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/bachelor-in-information-engineering-info-session-05112026"
+      },
+      {
+        "title": "Bürger-Uni",
+        "date": "2026-11-11",
+        "time": null,
+        "location": "AULA Bildungscampus, Bildungscampus 6, 74076 Heilbronn",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/buerger-uni-11112026"
+      },
+      {
+        "title": "Upskill Summit 2026",
+        "date": "2026-11-12",
+        "time": null,
+        "location": "AULA auf dem Bildungscampus (Bildungscampus 6, 74076 Heilbronn)",
+        "url": "https://chn.tum.de/de/events/event-detail/termin/upskill-summit-2026"
+      }
+    ]
+  },
+  "appliedai": {
+    "source": "https://www.appliedai-institute.de/community/events/",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "Der AI Act für generative und agentische KI (auf Englisch)",
+        "date": "2026-10-05",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/workshops-trainings/der-ai-act-fuer-generative-und-agentische-ki-auf-englisch/"
+      },
+      {
+        "title": "KI-Normen einsetzen: Fristen, Methoden & Nachweise (auf Englisch)",
+        "date": "2026-10-06",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "AI Act Engineering: Von den Anforderungen zum Code (auf Englisch)",
+        "date": "2026-10-08",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/workshops-trainings/ai-act-engineering-von-den-anforderungen-zum-code-auf-englisch/"
+      },
+      {
+        "title": "Artikel 50 in der Praxis",
+        "date": "2026-10-12",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/workshops-trainings/artikel-50-in-der-praxis/"
+      },
+      {
+        "title": "KI Fahrstunde: Building Agent Skills (Englisch)",
+        "date": "2026-10-15",
+        "time": null,
+        "location": "IPAI Heilbronn",
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "KI Fahrstunde: Building Agent Skills",
+        "date": "2026-10-15",
+        "time": null,
+        "location": "IPAI Heilbronn",
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "AI Act und DSGVO im Arbeitsalltag",
+        "date": "2026-10-22",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/workshops-trainings/ai-act-und-dsgvo-im-arbeitsalltag/"
+      },
+      {
+        "title": "Grundlagen der KI: Von maschinellem Lernen bis zu KI-Agenten",
+        "date": "2026-10-26",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/workshops-trainings/grundlagen-der-ki-von-maschinellem-lernen-bis-zu-ki-agenten-2/"
+      },
+      {
+        "title": "KI Use Cases finden (auf Englisch)",
+        "date": "2026-10-27",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/workshops-trainings/ki-use-cases-finden-2/"
+      },
+      {
+        "title": "KI-Kompetenzen aufbauen: Der Weg zur Agent-Native-Organisation",
+        "date": "2026-11-04",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/workshops-trainings/ki-kompetenzen-aufbauen-der-weg-zur-agent-native-organisation-2/"
+      },
+      {
+        "title": "AI Act für Einsteiger: Was, wie und warum wird reguliert?",
+        "date": "2026-11-09",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "KI-Systeme einstufen: Risikoklassen, Rollen, Pflichten",
+        "date": "2026-11-10",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "AI Act umsetzen: Ihr Weg Richtung Konformität",
+        "date": "2026-11-11",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "Der AI Act für generative und agentische KI (auf Englisch)",
+        "date": "2026-11-20",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "KI-Normen einsetzen: Fristen, Methoden & Nachweise (auf Englisch)",
+        "date": "2026-11-23",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "AI Act Engineering: Von den Anforderungen zum Code (auf Englisch)",
+        "date": "2026-11-24",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "Artikel 50 in der Praxis",
+        "date": "2026-11-25",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      },
+      {
+        "title": "AI Act und DSGVO im Arbeitsalltag",
+        "date": "2026-11-30",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.appliedai-institute.de/community/events/"
+      }
+    ]
+  },
+  "stadtbibliothek": {
+    "source": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "Sylvie Méron-Minuth und Christian Minuth „Bring mir bloß keinen Deutschen nach Hause!“",
+        "date": "2026-10-06",
+        "time": "19:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/sylvie-meron-minuth-und-christian-minuth-bring-mir-bloss-keinen-deutschen-nach-hause-313338.html"
+      },
+      {
+        "title": "Silent Reading Hour",
+        "date": "2026-10-10",
+        "time": "11:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/silent-reading-hour-313326.html"
+      },
+      {
+        "title": "Workshop Creative Writing in English",
+        "date": "2026-10-10",
+        "time": "13:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/workshop-creative-writing-in-english-2026-309666.html"
+      },
+      {
+        "title": "Die lange Nacht der Kultur",
+        "date": "2026-10-10",
+        "time": "17:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/die-lange-nacht-der-kultur-2026-309846.html"
+      },
+      {
+        "title": "Offenes Studio",
+        "date": "2026-10-10",
+        "time": "17:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/offenes-studio-325551.html"
+      },
+      {
+        "title": "Theater Radelrutsch - Heut‘ ist so ein schöner Tag!",
+        "date": "2026-10-10",
+        "time": "17:30",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/heut-ist-so-ein-schoener-tag-3-325548.html"
+      },
+      {
+        "title": "Theater Radelrutsch - Heut‘ ist so ein schöner Tag!",
+        "date": "2026-10-10",
+        "time": "18:30",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
+      },
+      {
+        "title": "Popmusik und Plattenkult",
+        "date": "2026-10-10",
+        "time": "19:30",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/popmusik-und-plattenkult-325542.html"
+      },
+      {
+        "title": "The Art of Creative Writing",
+        "date": "2026-10-10",
+        "time": "19:30",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/die-kunst-des-creative-writing-325533.html"
+      },
+      {
+        "title": "Popmusik und Plattenkult",
+        "date": "2026-10-10",
+        "time": "20:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
+      },
+      {
+        "title": "Popmusik und Plattenkult",
+        "date": "2026-10-10",
+        "time": "20:30",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
+      },
+      {
+        "title": "Spieleclub für Erwachsene",
+        "date": "2026-10-12",
+        "time": "18:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/spieleclub-fuer-erwachsene-14-312204.html"
+      },
+      {
+        "title": "An Worten wachsen – miteinander lesen",
+        "date": "2026-10-13",
+        "time": "19:00",
+        "location": "Stadtteilbibliothek Biberach",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/an-worten-wachsen-miteinander-lesen-biberach-315123.html"
+      },
+      {
+        "title": "An Worten wachsen – miteinander lesen",
+        "date": "2026-10-14",
+        "time": "19:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
+      },
+      {
+        "title": "English Reading Club",
+        "date": "2026-10-17",
+        "time": "13:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
+      },
+      {
+        "title": "Podium junger Musizierender",
+        "date": "2026-10-22",
+        "time": "18:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/podium-junger-musizierender-312216.html"
+      },
+      {
+        "title": "Reihe Fragezeichen und Wunderpunkte: Zeit & Langeweile",
+        "date": "2026-10-23",
+        "time": "15:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/reihe-fragezeichen-und-wunderpunkte-zeit-langeweile-312237.html"
+      },
+      {
+        "title": "Buchcover bedazzeln – kleb dich glücklich!",
+        "date": "2026-10-24",
+        "time": "14:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/buchcover-bedazzeln-kleb-dich-gluecklich-313590.html"
+      },
+      {
+        "title": "Julia Hausburg „Rävholm Academy - Flaming Secrets“",
+        "date": "2026-10-24",
+        "time": "16:30",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/julia-hausburg-raevholm-academy-flaming-secrets-313593.html"
+      },
+      {
+        "title": "Spieleclub junior",
+        "date": "2026-10-28",
+        "time": "14:30",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/spieleclub-junior-312198.html"
+      },
+      {
+        "title": "Herbstliche Bastelideen",
+        "date": "2026-10-31",
+        "time": "12:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/herbstliche-bastelideen-313596.html"
+      }
+    ]
+  },
+  "experimenta": {
+    "source": "https://www.experimenta.science/besuchen/veranstaltungen/",
+    "checked": "2026-10-02",
+    "events": [
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-02",
+        "time": "15:00",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-02",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-10-03",
+        "time": "10:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-03",
+        "time": "11:30",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-03",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungskalender/meine-freundin-roxy/?termin=1791030600"
+      },
+      {
+        "title": "Signale aus dem Universum – Messengers of Time and Space",
+        "date": "2026-10-03",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-03",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-03",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-03",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-03",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-04",
+        "time": "10:30",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-04",
+        "time": "11:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-04",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-10-04",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-04",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-10-04",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-04",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-04",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-06",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-07",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-07",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-09",
+        "time": "14:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-09",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-09",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Kanada – Durch Weite und Wildnis",
+        "date": "2026-10-09",
+        "time": "20:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungskalender/kanada-durch-weite-und-wildnis/?termin=1791576000"
+      },
+      {
+        "title": "Komm machen! – Eröffnung der Code Week Baden-Württemberg 2026",
+        "date": "2026-10-10",
+        "time": "10:00",
+        "location": "experimenta in Heilbronn",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Limbradur – 3D",
+        "date": "2026-10-10",
+        "time": "10:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-10",
+        "time": "11:30",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-10",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-10-10",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-10",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-10-10",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-10",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Zu Fuß durch Deutschland – 1.600 km von der Nordsee zur Zugspitze",
+        "date": "2026-10-10",
+        "time": "20:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungskalender/zu-fuss-durch-deutschland/?termin=1791662400"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-11",
+        "time": "10:30",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-10-11",
+        "time": "11:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-11",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-11",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-10-11",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-11",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-11",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-11",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-12",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-14",
+        "time": "09:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-16",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-16",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-18",
+        "time": "10:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-18",
+        "time": "11:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-10-18",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-18",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-18",
+        "time": "14:30",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-18",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-18",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-20",
+        "time": "09:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Robert Mayer Lecture: Kann man Mammuts klonen? – Geheimnisse alter DNA",
+        "date": "2026-10-20",
+        "time": "19:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dream Big",
+        "date": "2026-10-22",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Imagine Dragons: Dimensional Voyager",
+        "date": "2026-10-22",
+        "time": "19:00",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SkyNight",
+        "date": "2026-10-22",
+        "time": "20:00",
+        "location": "Sternwarte",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Queen – Heaven – Das Original!",
+        "date": "2026-10-22",
+        "time": "20:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-23",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-10-23",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-24",
+        "time": "10:30",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-24",
+        "time": "11:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Polaris und das Rätsel der Polarnacht – 3D",
+        "date": "2026-10-24",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-24",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-24",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-24",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-24",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Polaris und das Rätsel der Polarnacht – 3D",
+        "date": "2026-10-25",
+        "time": "10:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-25",
+        "time": "11:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-25",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-25",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-10-25",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-25",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-25",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Der kleine Major Tom – Aufbruch ins Ungewisse",
+        "date": "2026-10-26",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-26",
+        "time": "11:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-26",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-10-26",
+        "time": "13:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-10-26",
+        "time": "14:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-26",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-26",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Polaris und das Rätsel der Polarnacht – 3D",
+        "date": "2026-10-27",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-10-27",
+        "time": "11:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-27",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-27",
+        "time": "13:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-27",
+        "time": "14:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-27",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-27",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-28",
+        "time": "10:00",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-28",
+        "time": "11:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Polaris und das Rätsel der Polarnacht – 3D",
+        "date": "2026-10-28",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-28",
+        "time": "13:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-10-28",
+        "time": "14:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-28",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-28",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-29",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-29",
+        "time": "11:00",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Polaris und das Rätsel der Polarnacht – 3D",
+        "date": "2026-10-29",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-29",
+        "time": "13:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-29",
+        "time": "14:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-10-29",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-29",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Polaris und das Rätsel der Polarnacht – 3D",
+        "date": "2026-10-30",
+        "time": "10:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-30",
+        "time": "11:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Signale aus dem Universum – Messengers of Time and Space",
+        "date": "2026-10-30",
+        "time": "12:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-30",
+        "time": "13:00",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-10-30",
+        "time": "14:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-10-30",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-30",
+        "time": "16:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Der kleine Major Tom – Aufbruch ins Ungewisse",
+        "date": "2026-10-31",
+        "time": "10:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-10-31",
+        "time": "11:30",
+        "location": "Science Dome",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-10-31",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-10-31",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Familienworkshop „Was kocht denn da im Keltenkessel“",
+        "date": "2026-10-31",
+        "time": "14:00",
+        "location": "Experimentierküche der experimenta",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-10-31",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-10-31",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-10-31",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      }
+    ]
+  }
+}
