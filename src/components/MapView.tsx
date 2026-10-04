@@ -5,7 +5,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Hit } from "@/lib/search";
 
-export default function MapView({ hits }: { hits: Hit[] }) {
+export default function MapView({ hits, unmappedLabel }: { hits: Hit[]; unmappedLabel: string }) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
@@ -49,7 +49,7 @@ export default function MapView({ hits }: { hits: Hit[] }) {
       <div ref={el} className="isolate h-[460px] w-full rounded-xl border" />
       {unmapped.size > 0 && (
         <p className="mt-2 text-sm text-muted-foreground">
-          Online or without an address, so not on the map: {[...unmapped].join(", ")}.
+          {unmappedLabel}: {[...unmapped].join(", ")}.
         </p>
       )}
     </div>

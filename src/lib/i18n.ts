@@ -1,0 +1,83 @@
+import { AUDIENCES, COSTS, FORMATS, LEVELS, REGIONS, TOPICS } from "@/data/catalog";
+
+export type Lang = "de" | "en";
+
+// Filter labels per language. English comes from the catalog; offer texts themselves are not translated yet.
+const LABELS = {
+  en: { AUDIENCES, TOPICS, LEVELS, COSTS, FORMATS, REGIONS },
+  de: {
+    AUDIENCES: {
+      oeffentlichkeit: "Alle", kinder: "Kinder", jugendliche: "Jugendliche", eltern: "Eltern",
+      paedagogen: "Lehrkräfte & Pädagog:innen", senioren: "Senior:innen", frauen: "Frauen", studierende: "Studierende",
+      arbeitnehmer: "Beschäftigte & Arbeitsuchende", fachkraefte: "Fachkräfte", fuehrungskraefte: "Führungskräfte",
+      unternehmen: "Unternehmen & KMU", gruender: "Gründer:innen", verwaltung: "Öffentliche Verwaltung", forschende: "Forschende",
+    },
+    TOPICS: {
+      "ki-grundlagen": "KI-Grundlagen", "ki-anwendung": "KI im Beruf & Unternehmen", programmierung: "Programmieren & Coding",
+      mint: "MINT & Forschung", quanten: "Quantencomputing", robotik: "Robotik", cybersicherheit: "Cybersicherheit",
+      transformation: "Transformation & Wandel in der Autoindustrie", karriere: "Karriere & Weiterbildung",
+      gruendung: "Gründung & Innovation", foerderung: "Förderung & Stipendien", studium: "Studium",
+      "digitale-kompetenz": "Digitale Grundkenntnisse",
+    },
+    LEVELS: ["Keine Vorkenntnisse", "Grundkenntnisse", "Fortgeschrittene Kenntnisse", "Expertenwissen"],
+    COSTS: { kostenlos: "Kostenlos", kostenpflichtig: "Kostenpflichtig", teils: "Teilweise kostenlos", unbekannt: "Kosten unbekannt" },
+    FORMATS: { praesenz: "Vor Ort", online: "Online" },
+    REGIONS: { heilbronn: "Heilbronn", hohenlohe: "Hohenlohe", stuttgart: "Stuttgart", online: "Online / bundesweit" },
+  },
+};
+
+const TEXT = {
+  en: {
+    brand: "Learning Compass", switchTo: "Deutsch", switchLabel: "Auf Deutsch wechseln",
+    title: "Find a learning offer",
+    intro: (o: number, p: number) => `${o} offers from ${p} providers in the Heilbronn-Franken region.`,
+    keyword: "Keyword", keywordHint: "e.g. coding, ChatGPT, robotics",
+    audience: "Who is it for?", topic: "Topic", level: "Prior knowledge", format: "Format", region: "Where", cost: "Cost",
+    any: "Any", upTo: (l: string) => `Up to: ${l.toLowerCase()}`, andOnline: (r: string) => `${r} and online`,
+    freeOption: "Free (or partly free)", free: "Free",
+    search: "Search", reset: "Reset", searchFilters: "Search with filters",
+    aiOpen: "Describe it to AI", aiClose: "Close AI search",
+    aiTitle: "Describe what you need", aiIntro: "In your own words, English or German. The AI fills in the filters above for you. It never invents offers.",
+    aiNotice: "This search uses AI (OpenAI, USA). Your text is sent there to be interpreted. Please don't enter personal details such as names or health information.",
+    aiHint: "e.g. My mother is 75 and wants to understand ChatGPT", aiSearch: "Search with AI", searching: "Searching …",
+    offers: (n: number) => `${n} ${n === 1 ? "offer" : "offers"}`, providers: (n: number) => `${n} ${n === 1 ? "provider" : "providers"}`,
+    aiUnderstood: "AI understood", localUnderstood: "Recognised (keyword matching, AI not configured)", noFilters: "no filters – showing everything",
+    aiBusy: "Too many AI searches right now. Please wait a moment or use the filters above.",
+    mapView: "View on map", listView: "View as list",
+    noneTitle: "No offers match.", noneHint: "Try a different keyword or set one or two filters back to “Any”.",
+    contactPage: "Contact page", upcoming: "Upcoming dates", moreDates: (n: number) => `${n} more dates`,
+    checked: (d: string) => `From the provider’s website, checked ${d}`,
+    viewOffer: "View offer", newWindow: "(opens in a new window)", viaWebsite: "Contact via the website",
+    toCheck: "Details to check", online: "Online", inPerson: (r: string) => `In person in ${r}`, requires: (x: string) => `Requires ${x}`,
+    unmapped: "Online or without an address, so not on the map", imprint: "Imprint", privacy: "Privacy",
+    contentNote: "Offer descriptions are currently only available in English.",
+  },
+  de: {
+    brand: "Lernkompass", switchTo: "English", switchLabel: "Switch to English",
+    title: "Lernangebot finden",
+    intro: (o: number, p: number) => `${o} Angebote von ${p} Anbietern in der Region Heilbronn-Franken.`,
+    keyword: "Stichwort", keywordHint: "z. B. Programmieren, ChatGPT, Robotik",
+    audience: "Für wen?", topic: "Thema", level: "Vorkenntnisse", format: "Format", region: "Wo", cost: "Kosten",
+    any: "Egal", upTo: (l: string) => `Bis: ${l}`, andOnline: (r: string) => `${r} und online`,
+    freeOption: "Kostenlos (oder teilweise)", free: "Kostenlos",
+    search: "Suchen", reset: "Zurücksetzen", searchFilters: "Mit Filtern suchen",
+    aiOpen: "Der KI beschreiben", aiClose: "KI-Suche schließen",
+    aiTitle: "Beschreiben Sie, was Sie suchen", aiIntro: "In eigenen Worten, auf Deutsch oder Englisch. Die KI setzt die Filter oben für Sie. Sie erfindet keine Angebote.",
+    aiNotice: "Diese Suche nutzt KI (OpenAI, USA). Ihr Text wird dorthin übermittelt, um ihn auszuwerten. Bitte geben Sie keine persönlichen Daten wie Namen oder Gesundheitsangaben ein.",
+    aiHint: "z. B. Meine Mutter ist 75 und möchte ChatGPT verstehen", aiSearch: "Mit KI suchen", searching: "Suche läuft …",
+    offers: (n: number) => `${n} ${n === 1 ? "Angebot" : "Angebote"}`, providers: (n: number) => `${n} ${n === 1 ? "Anbieter" : "Anbieter"}`,
+    aiUnderstood: "Die KI hat verstanden", localUnderstood: "Erkannt (Stichwortsuche, KI nicht eingerichtet)", noFilters: "keine Filter – alles wird angezeigt",
+    aiBusy: "Gerade zu viele KI-Suchen. Bitte kurz warten oder die Filter oben nutzen.",
+    mapView: "Auf der Karte zeigen", listView: "Als Liste zeigen",
+    noneTitle: "Keine passenden Angebote.", noneHint: "Versuchen Sie ein anderes Stichwort oder setzen Sie ein, zwei Filter auf „Egal“.",
+    contactPage: "Kontaktseite", upcoming: "Nächste Termine", moreDates: (n: number) => `${n} weitere Termine`,
+    checked: (d: string) => `Von der Website des Anbieters, geprüft am ${d}`,
+    viewOffer: "Zum Angebot", newWindow: "(öffnet in neuem Fenster)", viaWebsite: "Kontakt über die Website",
+    toCheck: "Noch zu prüfen", online: "Online", inPerson: (r: string) => `Vor Ort in ${r}`, requires: (x: string) => `Voraussetzung: ${x}`,
+    unmapped: "Online oder ohne Adresse, daher nicht auf der Karte", imprint: "Impressum", privacy: "Datenschutz",
+    contentNote: "Die Angebotsbeschreibungen gibt es derzeit nur auf Englisch.",
+  },
+} satisfies Record<Lang, Record<string, string | ((...a: never[]) => string)>>;
+
+export const dict = (lang: Lang) => ({ ...TEXT[lang], ...LABELS[lang], locale: lang === "de" ? "de-DE" : "en-GB" });
+export type Dict = ReturnType<typeof dict>;

@@ -5,15 +5,15 @@ import "./globals.css";
 const sans = Source_Sans_3({ variable: "--font-source-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Learning Compass Heilbronn-Franken",
-  description: "One entry point to learning, further training and innovation offers in the Heilbronn-Franken region.",
+  title: "Lernkompass Heilbronn-Franken",
+  description: "Ein Einstieg zu Lern-, Weiterbildungs- und Innovationsangeboten in der Region Heilbronn-Franken.",
 };
 
 export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} h-full antialiased`}>
+    <html lang="de" className={`${sans.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

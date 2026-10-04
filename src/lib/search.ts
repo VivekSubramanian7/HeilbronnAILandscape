@@ -2,6 +2,12 @@ import {
   AUDIENCES, COSTS, FORMATS, REGIONS, TOPICS, offers, providerById,
   type Audience, type Cost, type Format, type Offer, type Provider, type Region, type Topic,
 } from "@/data/catalog";
+import events from "@/data/events.json";
+
+// Scraped event titles per provider, so a keyword like "Schlaue Mittagspause" finds its provider.
+const eventText: Record<string, string> = Object.fromEntries(
+  Object.entries(events as Record<string, { events: { title: string }[] }>).map(([id, e]) => [id, e.events.map((x) => x.title).join(" ")]),
+);
 
 export type Filters = {
   audiences: Audience[];
@@ -60,10 +66,13 @@ export function search(f: Filters): Hit[] {
       reasons.push(`${match.map((t) => TOPICS[t]).join(", ")}`);
     }
     if (f.keywords.length) {
-      const hay = norm([offer.title, offer.description, ...offer.tags, provider.name, provider.description].join(" "));
+      const hay = norm([offer.title, offer.description, ...offer.tags, provider.name, provider.description, eventText[provider.id] ?? ""].join(" "));
       const match = f.keywords.filter((k) => k.length > 2 && hay.includes(norm(k)));
-      score += match.length * 2;
-      if (match.length) reasons.push(`“${match.join("”, “")}”`);
+      if (!match.length) continue; // a keyword narrows the list, it doesn't just reorder it
+      // Matches in the offer itself beat matches only in the provider text or its events.
+      const own = norm([offer.title, ...offer.tags].join(" "));
+      score += match.length * 2 + match.filter((k) => own.includes(norm(k))).length * 3;
+      reasons.push(`“${match.join("”, “")}”`);
     }
     score += reasons.length;
     hits.push({ offer, provider, score, reasons });
@@ -121,13 +130,13 @@ export function mergeFilters(a: Filters, b: Partial<Filters>): Filters {
   };
 }
 
-const STOP = new Set("free small parts wants the and for with want learn something looking some about have lost would like course courses offer offers what where which year years understand mother father daughter would could should please need help this that from into your their there more very just also something anything wants learning verstehen mutter vater tochter sohn einem meinem meiner deine unser unsere habe hatte verloren moechten gern gerne etwas mehr sehr ich suche fuer mein meine meinen einen eine einer und oder mit ohne der die das den dem ein wie was wo gibt es bin habe ist sind im in zu zum zur auf von bei nach ueber mich mir wir uns sie etwas lernen moechte will kann angebot angebote kurs kurse".split(" "));
+const STOP = new Set("free small parts wants the and for with want learn something looking some about have lost would like course courses offer offers what where which year years understand mother father daughter would could should please need help this that from into your their there more very just also something anything wants learning verstehen mutter vater tochter sohn einem meinem meiner deine unser unsere habe hatte verloren moechten gern gerne etwas mehr sehr ich suche fuer mein meine meinen einen eine einer und oder mit ohne der die das den dem ein wie was wo gibt es bin habe ist sind im in zu zum zur auf von bei nach ueber mich mir wir uns sie etwas lernen moechte will kann angebot angebote kurs kurse you how can get who are has had her his our out all not but any old new".split(" "));
 
 export function parseLocal(text: string): Filters {
   const t = umlautless(text);
   let f = emptyFilters();
   for (const [re, patch] of RULES) if (re.test(t)) f = mergeFilters(f, patch);
-  const words = t.split(/[^a-z0-9-]+/).filter((w) => w.length > 3 && !STOP.has(w));
+  const words = t.split(/[^a-z0-9-]+/).filter((w) => w.length > 2 && !STOP.has(w));
   return { ...f, keywords: words.slice(0, 6) };
 }
 
