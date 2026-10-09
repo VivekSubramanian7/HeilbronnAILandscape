@@ -3,12 +3,11 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Info, List, Map as MapIcon, RotateCcw, Search, Sparkles, TriangleAlert } from "lucide-react";
+import { ExternalLink, Info, List, Map as MapIcon, Moon, RotateCcw, Search, Sparkles, Sun, TriangleAlert } from "lucide-react";
 import { offers, providers, type Audience, type Format, type Region, type Topic } from "@/data/catalog";
 import { emptyFilters, search, type Filters, type Hit } from "@/lib/search";
 import { dict, type Dict, type Lang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -20,13 +19,12 @@ const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => 
 const ANY = "any";
 
 // The classic form holds one value per field; "any" means no filter.
-type Form = { keyword: string; audience: string; topic: string; level: string; format: string; region: string; cost: string };
-const emptyForm: Form = { keyword: "", audience: ANY, topic: ANY, level: ANY, format: ANY, region: ANY, cost: ANY };
+type Form = { audience: string; topic: string; level: string; format: string; region: string; cost: string };
+const emptyForm: Form = { audience: ANY, topic: ANY, level: ANY, format: ANY, region: ANY, cost: ANY };
 
 function formToFilters(f: Form): Filters {
   return {
     ...emptyFilters(),
-    keywords: f.keyword.trim() ? f.keyword.trim().split(/\s+/) : [],
     audiences: f.audience === ANY ? [] : [f.audience as Audience],
     topics: f.topic === ANY ? [] : [f.topic as Topic],
     maxLevel: f.level === ANY ? null : Number(f.level),
@@ -38,7 +36,6 @@ function formToFilters(f: Form): Filters {
 
 function filtersToForm(f: Filters): Form {
   return {
-    keyword: "",
     audience: f.audiences[0] ?? ANY,
     topic: f.topics[0] ?? ANY,
     level: f.maxLevel === null ? ANY : String(f.maxLevel),
@@ -85,9 +82,14 @@ export default function OneStop() {
     try { localStorage.setItem("lang", lang); } catch {}
   }, [lang]);
 
+  // The theme lives on <html data-theme> (set before paint in layout.tsx); the button's icon and label follow it via dark: classes.
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch {}
+  }
+
   const set = (k: keyof Form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
-  // Typing a new keyword after an AI search starts fresh instead of keeping the AI's filters.
-  const setKeyword = (v: string) => setForm((f) => (result?.via === "ai" ? { ...emptyForm, keyword: v } : { ...f, keyword: v }));
 
   function show(r: Result) {
     setResult(r);
@@ -137,14 +139,16 @@ export default function OneStop() {
 
   return (
     <>
+      <div className="h-1 bg-brand-gradient" aria-hidden />
       <header className="border-b">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
-          <p className="flex items-baseline gap-2">
-            <span className="font-semibold">{t.brand}</span>
-            <span className="text-sm text-muted-foreground">Heilbronn-Franken</span>
-          </p>
+          <p className="font-bold">{t.brand}</p>
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">Pilot</span>
+            <Button variant="outline" className="press size-9 p-0" onClick={toggleTheme}>
+              <Moon className="size-4 dark:hidden" aria-hidden /><Sun className="hidden size-4 dark:block" aria-hidden />
+              <span className="sr-only dark:hidden">{t.toDark}</span><span className="hidden dark:sr-only dark:block">{t.toLight}</span>
+            </Button>
             <Button variant="outline" className="press h-9 px-3" lang={lang === "de" ? "en" : "de"} aria-label={t.switchLabel}
               onClick={() => setLang(lang === "de" ? "en" : "de")}>
               {t.switchTo}
@@ -154,20 +158,17 @@ export default function OneStop() {
       </header>
 
       <main className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
-        <section className="pt-10 pb-6 sm:pt-14">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.title}</h1>
-          <p className="mt-2 text-lg text-muted-foreground">{t.intro(offers.length, providers.length)}</p>
-          {lang === "de" && <p className="mt-1 text-sm text-muted-foreground">{t.contentNote}</p>}
+        <section className="pt-8 pb-6 sm:pt-10">
+          <div className="rounded-2xl bg-hero-gradient px-6 py-7 text-white sm:px-8 sm:py-9">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase">Heilbronn-Franken</p>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{t.title}</h1>
+            <p className="mt-2 text-lg">{t.intro(offers.length, providers.length)}</p>
+          </div>
+          {lang === "de" && <p className="mt-3 text-sm text-muted-foreground">{t.contentNote}</p>}
         </section>
 
         {/* Classic search */}
         <form onSubmit={(e) => { e.preventDefault(); searchFilters(); }} className="space-y-5" aria-label={t.searchFilters}>
-          <div>
-            <Label htmlFor="keyword" className="mb-1.5 text-base">{t.keyword}</Label>
-            <Input id="keyword" value={form.keyword} onChange={(e) => setKeyword(e.target.value)}
-              placeholder={t.keywordHint} className="h-11 text-base" />
-          </div>
-
           <div className="grid gap-4 sm:grid-cols-3">
             <Field id="audience" label={t.audience} any={t.any} value={form.audience} onChange={set("audience")}
               options={Object.entries(t.AUDIENCES)} />
@@ -246,9 +247,9 @@ export default function OneStop() {
             ) : view === "map" ? (
               <div className="pt-6"><MapView hits={result!.hits} unmappedLabel={t.unmapped} /></div>
             ) : (
-              <ul className="divide-y">
+              <ul className="mt-6 space-y-4">
                 {result!.hits.map((h, i) => (
-                  <OfferRow key={h.offer.id} t={t} hit={h} showEvents={result!.hits.findIndex((x) => x.provider.id === h.provider.id) === i} />
+                  <OfferRow key={h.offer.id} t={t} hit={h} index={i} />
                 ))}
               </ul>
             )}
@@ -301,76 +302,98 @@ function AISearch({ t, prompt, setPrompt, onSubmit, loading }: { t: Dict; prompt
   );
 }
 
-// Makes emails, phone numbers and URLs in a free-text contact tappable (the last step of the journey).
-function Contact({ text, pageLabel }: { text: string; pageLabel: string }) {
-  const link = "underline underline-offset-4 hover:text-foreground";
-  return text.split(/(\S+@\S+\.\w+|https?:\/\/\S+|\+[\d ()-]{6,}\d)/).map((part, i) =>
-    i % 2 === 0 ? part
-      : part.includes("@") ? <a key={i} href={`mailto:${part}`} className={link}>{part}</a>
-      : part.startsWith("http") ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className={link}>{pageLabel}</a>
-      : <a key={i} href={`tel:${part.replace(/[^\d+]/g, "")}`} className={link}>{part}</a>,
-  );
-}
 
-// Dates scraped from the provider's own events page (npm run events), shown once per provider.
-function UpcomingEvents({ t, providerId }: { t: Dict; providerId: string }) {
-  const src = (events as Record<string, { source: string; checked: string; events: { title: string; date: string; time: string | null; url: string }[] }>)[providerId];
+// Dates scraped from the offer's own pages (npm run events).
+// Listicle: calendar tile in the card's stream colour, then title and time · place. First 3 shown, more fold out in place.
+type ScrapedEvent = { title: string; date: string; time: string | null; location: string | null; url: string };
+const SHOWN = 3, MAX_INLINE = 10;
+
+function UpcomingEvents({ t, offerId, color }: { t: Dict; offerId: string; color: string }) {
+  const src = (events as Record<string, { source: string; checked: string; events: ScrapedEvent[] }>)[offerId];
   const today = new Date().toISOString().slice(0, 10);
   const next = src?.events.filter((e) => e.date >= today) ?? [];
   if (!next.length) return null;
-  const day = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(t.locale, { weekday: "short", day: "numeric", month: "short" });
+  const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + "T12:00:00").toLocaleDateString(t.locale, o);
+
+  const row = (e: ScrapedEvent) => (
+    <li key={e.date + e.title} className="flex gap-3 py-3">
+      <time dateTime={e.date} className="flex w-14 shrink-0 flex-col items-center self-start rounded-lg py-1.5 leading-tight text-white" style={{ backgroundColor: color }}>
+        <span className="text-[0.7rem] font-semibold uppercase">{fmt(e.date, { weekday: "short" })}</span>
+        <span className="text-xl font-extrabold tabular-nums">{fmt(e.date, { day: "numeric" })}</span>
+        <span className="text-[0.7rem] font-semibold uppercase">{fmt(e.date, { month: "short" })}</span>
+      </time>
+      <div className="min-w-0 self-center">
+        <a href={e.url} target="_blank" rel="noopener noreferrer" className="font-semibold leading-snug underline-offset-4 hover:text-primary hover:underline">
+          {e.title}<span className="sr-only"> {t.newWindow}</span>
+        </a>
+        {(e.time || e.location) && (
+          <p className="mt-0.5 text-sm text-muted-foreground">{[e.time, e.location].filter(Boolean).join(" · ")}</p>
+        )}
+      </div>
+    </li>
+  );
+
   return (
-    <div className="mt-4 rounded-lg bg-secondary/50 px-4 py-3">
-      <p className="text-sm font-medium">{t.upcoming}</p>
-      <ul className="mt-1.5 space-y-1">
-        {next.slice(0, 3).map((e) => (
-          <li key={e.date + e.title} className="text-sm">
-            <span className="inline-block min-w-24 text-muted-foreground tabular-nums">{day(e.date)}{e.time ? `, ${e.time}` : ""}</span>{" "}
-            <a href={e.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">{e.title}</a>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-1.5 text-xs text-muted-foreground">
-        {next.length > 3 && <><a href={src.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{t.moreDates(next.length - 3)}</a> · </>}
-        {t.checked(day(src.checked))}
-      </p>
+    <div className="mt-5 rounded-xl bg-secondary/50 px-4 pt-3 pb-2">
+      <h4 className="text-sm font-bold">{t.upcoming}</h4>
+      <ul className="divide-y">{next.slice(0, SHOWN).map(row)}</ul>
+      {next.length > SHOWN && (
+        <details className="group">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center border-t text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">{t.moreDates(next.length - SHOWN)}</span>
+            <span className="hidden group-open:inline">{t.fewerDates}</span>
+          </summary>
+          <ul className="divide-y border-t">{next.slice(SHOWN, MAX_INLINE).map(row)}</ul>
+          {next.length > MAX_INLINE && (
+            <a href={src.source} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center border-t text-sm font-semibold text-primary underline-offset-4 hover:underline">
+              {t.allDates(next.length)} <ExternalLink className="ml-1.5 size-3.5" aria-hidden /><span className="sr-only">{t.newWindow}</span>
+            </a>
+          )}
+        </details>
+      )}
+      <p className="border-t py-2 text-xs text-muted-foreground">{t.checked(fmt(src.checked, { weekday: "short", day: "numeric", month: "short" }))}</p>
     </div>
   );
 }
 
-function OfferRow({ t, hit, showEvents }: { t: Dict; hit: Hit; showEvents: boolean }) {
+// Card like the flyer's numbered sections: header bar takes the next step of the colour stream.
+function OfferRow({ t, hit, index }: { t: Dict; hit: Hit; index: number }) {
   const { offer: o, provider: p } = hit;
   const issues = [...(o.issues ?? []), ...p.issues];
   const region = o.format === "online" ? "online" : (o.region ?? p.region);
   const meta = [t.COSTS[o.cost], t.LEVELS[o.level], o.format === "online" ? t.online : t.inPerson(t.REGIONS[region]), o.prerequisite && t.requires(o.prerequisite)].filter(Boolean);
-  const contact = o.contact ?? p.contact;
+  const stream = `var(--stream-${(index % 7) + 1})`;
 
   return (
-    <li className="py-6">
-      <p className="text-sm text-muted-foreground">{p.name}</p>
-      <h3 className="mt-0.5 text-lg leading-snug font-semibold" lang="en">{o.title}</h3>
-      <p className="mt-1 max-w-[65ch]" lang="en">{o.description}</p>
-      <p className="mt-2 text-sm text-muted-foreground">
-        <span className={cn(o.cost === "kostenlos" && "font-medium text-primary")}>{meta[0]}</span>
-        {meta.slice(1).map((m) => <span key={m as string}> · {m}</span>)}
-      </p>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Button asChild variant="outline" className="press h-11 gap-2 px-4 text-base">
-          <a href={o.url ?? p.url} target="_blank" rel="noopener noreferrer">
-            {t.viewOffer} <ExternalLink className="size-4" aria-hidden /><span className="sr-only">{t.newWindow}</span>
-          </a>
-        </Button>
-        <span className="text-sm text-muted-foreground">
-          {contact ? <Contact text={contact} pageLabel={t.contactPage} /> : t.viaWebsite}{p.address ? ` · ${p.address}` : ""}
-        </span>
+    <li className="overflow-hidden rounded-xl border bg-card">
+      <div className="flex items-center gap-3 px-4 py-2.5 text-white sm:px-5" style={{ backgroundColor: stream }}>
+        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white text-sm font-bold tabular-nums" style={{ color: stream }} aria-hidden>{index + 1}</span>
+        <p className="text-sm font-semibold">{p.name}</p>
       </div>
-      {showEvents && <UpcomingEvents t={t} providerId={p.id} />}
-      {issues.length > 0 && (
-        <p className="mt-2 flex gap-1.5 text-sm text-warn">
-          <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>{t.toCheck}: <span lang="en">{issues.join("; ")}</span></span>
+      <div className="p-4 sm:p-5">
+        <h3 className="text-lg leading-snug font-bold" lang="en">{o.title}</h3>
+        <p className="mt-1 max-w-[65ch]" lang="en">{o.description}</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          <span className={cn(o.cost === "kostenlos" && "font-medium text-primary")}>{meta[0]}</span>
+          {meta.slice(1).map((m) => <span key={m as string}> · {m}</span>)}
         </p>
-      )}
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Button asChild variant="outline" className="press h-11 gap-2 px-4 text-base">
+            <a href={o.url ?? p.url} target="_blank" rel="noopener noreferrer">
+              {t.viewOffer} <ExternalLink className="size-4" aria-hidden /><span className="sr-only">{t.newWindow}</span>
+            </a>
+          </Button>
+          {/* Email and phone hidden for now; the catalog still holds them (offer.contact / provider.contact). */}
+          {p.address && <span className="text-sm text-muted-foreground">{p.address}</span>}
+        </div>
+        <UpcomingEvents t={t} offerId={o.id} color={stream} />
+        {issues.length > 0 && (
+          <p className="mt-2 flex gap-1.5 text-sm text-warn">
+            <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+            <span>{t.toCheck}: <span lang="en">{issues.join("; ")}</span></span>
+          </p>
+        )}
+      </div>
     </li>
   );
 }

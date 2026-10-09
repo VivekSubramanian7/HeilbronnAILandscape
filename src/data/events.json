@@ -1,97 +1,209 @@
 {
-  "hhn": {
-    "source": "https://www.hs-heilbronn.de/de/veranstaltungskalender",
-    "checked": "2026-10-02",
-    "events": []
-  },
-  "vhs": {
-    "source": "https://www.vhs-heilbronn.de/kurssuche/",
-    "checked": "2026-10-02",
-    "events": []
-  },
-  "woment": {
-    "source": "https://www.cosmos-hn.de/veranstaltungen/",
-    "checked": "2026-10-02",
+  "42": {
+    "source": "https://www.42heilbronn.de/de/",
+    "checked": "2026-10-09",
     "events": [
       {
-        "title": "BiNe-Journey 7",
-        "date": "2026-10-06",
+        "title": "Die nächsten Introductions (Online):",
+        "date": "2026-10-21",
+        "time": "16:00",
+        "location": "Online",
+        "url": "https://www.42heilbronn.de/de/"
+      }
+    ]
+  },
+  "exp-jfz-kurse": {
+    "source": "https://jfz.experimenta.science/",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "kic-hub-regional": {
+    "source": "https://ki-campus.org/ueber-uns/hubs/hub-bw",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "aai-meetup": {
+    "source": "https://share-eu1.hsforms.com/1EPFsVkYiSYOIk-zDEiCvRw2d7pp1",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "senioren-weiterbildung": {
+    "source": "https://ki-und-alter.de/ki-lernort/seniorenbuero-heilbronn/",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "kic-kurse": {
+    "source": "https://ki-campus.org/",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "kic-weiterbildung": {
+    "source": "https://ki-campus.org/zielgruppen/unternehmen",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "ba-seminare": {
+    "source": "https://web.arbeitsagentur.de/vermittlung/vdb-ui/pc/veranstaltungen/uebersicht?art=SEMINAR",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "aai-online": {
+    "source": "https://www.appliedai-institute.de/",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "hhn-schulen": {
+    "source": "https://www.hs-heilbronn.de/de/schulen-und-bildungstraeger",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "hoh-kinder": {
+    "source": "https://innovationsregion.de/",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "senioren-beratung": {
+    "source": "https://senioren-fuer-andere.de/",
+    "checked": "2026-10-09",
+    "events": [
+      {
+        "title": "PALLIATIVFACHTAG IM BÜRGERHAUS BÖCKINGEN",
+        "date": "2026-10-14",
         "time": null,
         "location": null,
-        "url": "https://www.cosmos-hn.de/veranstaltungen/"
-      }
-    ]
-  },
-  "aitraqc": {
-    "source": "https://ai-traqc.de/events",
-    "checked": "2026-10-02",
-    "events": [
+        "url": "https://pflegedienst-pro-individuum.de/pflegekonferenz-heilbronn-2026/"
+      },
       {
-        "title": "Schlaue Mittagspause am 06.10.2026: „KI-Schulungen für Mitarbeiter: Pflicht oder doch nicht?“",
-        "date": "2026-10-06",
-        "time": "12:00",
+        "title": "BILDERVORTRAG FERNOST IM SENIORENBÜRO",
+        "date": "2026-10-28",
+        "time": "15:00",
         "location": "Online",
-        "url": "https://ai-traqc.de/schlaue-mittagspause-am-06-10-2026-ki-schulungen-fuer-mitarbeiter-pflicht-oder-doch-nicht/"
+        "url": "https://meine.stimme.de/heilbronn/c-natur/faszinierender-bildervortrag-im-seniorenbuero_a291176"
       }
     ]
   },
-  "hohenlohe": {
-    "source": "https://innovationsregion.de/projektekurse/kurse/",
-    "checked": "2026-10-02",
+  "hhn-studium": {
+    "source": "https://www.hs-heilbronn.de/de",
+    "checked": "2026-10-09",
     "events": [
       {
-        "title": "Nähkurs 10/26b",
-        "date": "2026-10-10",
-        "time": null,
-        "location": "MINTsetter City",
-        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10b_Naehkurs_Projektausschreibung.pdf"
+        "title": "Symposium - 25 Jahre Wirtschaftsinformatik",
+        "date": "2026-10-13",
+        "time": "07:30",
+        "location": null,
+        "url": "https://www.hs-heilbronn.de/de"
       },
       {
-        "title": "Nähkurs 10/26c - AUSGEBUCHT",
+        "title": "Kamingespräch zur Promotion - Von Frauen für Frauen",
+        "date": "2026-10-13",
+        "time": "15:00",
+        "location": null,
+        "url": "https://www.hs-heilbronn.de/de"
+      },
+      {
+        "title": "Tag der offenen Tür am Bildungscampus",
         "date": "2026-10-16",
-        "time": null,
-        "location": "MINTsetter City",
-        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10c_Naehkurs_Projektausschreibung.pdf"
+        "time": "13:00",
+        "location": null,
+        "url": "https://www.hs-heilbronn.de/de"
+      }
+    ]
+  },
+  "exp-ki-pavillon": {
+    "source": "https://www.experimenta.science/ki/",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "fh-quanten": {
+    "source": "https://www.hnfiz.fraunhofer.de/de/leistungen/fiz-angewandte-quanten-ki.html",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "tum-ai-pioneers": {
+    "source": "https://ai-pioneers.io/",
+    "checked": "2026-10-09",
+    "events": [
+      {
+        "title": "Session Kick-Off",
+        "date": "2026-11-09",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
       },
       {
-        "title": "Lötkurs Armbanduhr 10/26",
-        "date": "2026-10-20",
-        "time": null,
-        "location": "MINTsetter City",
-        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10_Armbanduhr_Projektausschreibung.pdf"
+        "title": "Session Fundamentals",
+        "date": "2026-11-23",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
       },
       {
-        "title": "Leuchtschild 10/26",
-        "date": "2026-10-27",
-        "time": null,
-        "location": "MINTsetter City",
-        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10_Leuchtschild_Projektausschreibung.pdf"
+        "title": "Session AI Agents",
+        "date": "2026-12-07",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
       },
       {
-        "title": "Lötkurs Lautsprecher 11/26",
-        "date": "2026-11-03",
-        "time": null,
-        "location": "MINTsetter City",
-        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-11_Lautsprecher_Projektausschreibung.pdf"
+        "title": "Session Advanced Fundamentals",
+        "date": "2026-12-21",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
       },
       {
-        "title": "Lasercutter Weihnachtsdeko 11/26",
-        "date": "2026-11-18",
-        "time": null,
-        "location": "MINTsetter City",
-        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-11_Lasercutter-Weihnachtsdeko_Projektausschreibung.pdf"
+        "title": "Session Business Impact",
+        "date": "2027-01-11",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
+      },
+      {
+        "title": "Session AI in Action",
+        "date": "2027-01-25",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
+      },
+      {
+        "title": "Session AI in Finance",
+        "date": "2027-02-08",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
+      },
+      {
+        "title": "Session AI Ethics",
+        "date": "2027-02-22",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
+      },
+      {
+        "title": "Session AI and Strategy",
+        "date": "2027-03-08",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
+      },
+      {
+        "title": "Session Pitches and Celebration",
+        "date": "2027-03-22",
+        "time": "17:00",
+        "location": null,
+        "url": "https://ai-pioneers.io/"
       }
     ]
   },
   "startupcity": {
     "source": "https://startupcity-heilbronn.de/events/",
-    "checked": "2026-10-02",
+    "checked": "2026-10-09",
     "events": [
       {
         "title": "WEBI­NAR­REIHE: „UNTER­NEH­MENS-CHECKUP”",
         "date": "2026-10-12",
         "time": null,
-        "location": "Online",
+        "location": "Webi­nar­reihe",
         "url": "https://startupcity-heilbronn.de/events/"
       },
       {
@@ -102,184 +214,280 @@
         "url": "https://startupcity-heilbronn.de/events/"
       },
       {
-        "title": "WEBINAR: START-UP TALKS",
-        "date": "2026-10-28",
-        "time": "14:00",
-        "location": "Online",
-        "url": "https://startupcity-heilbronn.de/events/"
-      },
-      {
         "title": "BERA­TUNGS­FÖR­DE­RUNG FÜR UNTERNEHMEN",
         "date": "2026-11-13",
         "time": "09:00",
-        "location": "Online",
+        "location": "Webinar",
         "url": "https://startupcity-heilbronn.de/events/"
       },
       {
-        "title": "WEBINAR: START-UP TALKS",
-        "date": "2026-11-25",
-        "time": "14:00",
-        "location": "Online",
-        "url": "https://startupcity-heilbronn.de/events/"
-      },
-      {
-        "title": "WEBINAR: START-UP TALKS",
-        "date": "2026-12-09",
-        "time": "14:00",
-        "location": "Online",
-        "url": "https://startupcity-heilbronn.de/events/"
-      },
-      {
-        "title": "WEBINAR: START-UP TALKS",
-        "date": "2027-01-13",
-        "time": "14:00",
-        "location": "Online",
+        "title": "PRÄSENZ­VER­AN­STAL­TUNG: MEIN ERSTER ARBEITNEHMER",
+        "date": "2026-12-17",
+        "time": "09:00",
+        "location": "IHK, Ferdi­nand-Braun-Str. 20, 74074 Heil­bronn",
         "url": "https://startupcity-heilbronn.de/events/"
       }
     ]
   },
-  "uih": {
-    "source": "https://urbaninnovationhub.de/termine/",
-    "checked": "2026-10-02",
+  "aim-kinder": {
+    "source": "https://www.aim-akademie.org/",
+    "checked": "2026-10-09",
     "events": [
       {
-        "title": "Quantum Meetup Heilbronn",
-        "date": "2026-10-20",
+        "title": "Das Programm ist da! Biko 2027",
+        "date": "2027-03-20",
         "time": null,
-        "location": "uih!",
-        "url": "https://urbaninnovationhub.de/wp-content/uploads/2026/09/GME-Coaching_ZiD_2026_digital.pdf"
-      },
-      {
-        "title": "Workshopreihe Geschäftsmodellentwicklung 2.0 – Digitale Innovationen für industrienahe Dienstleister – Termin 1",
-        "date": "2026-10-29",
-        "time": null,
-        "location": "uih!",
-        "url": "https://urbaninnovationhub.de/wp-content/uploads/2026/09/GME-Coaching_ZiD_2026_digital.pdf"
-      },
-      {
-        "title": "Quantum Meetup Heilbronn",
-        "date": "2026-11-24",
-        "time": null,
-        "location": "uih!",
-        "url": "https://urbaninnovationhub.de/termine/"
-      },
-      {
-        "title": "Workshopreihe Geschäftsmodellentwicklung 2.0 – Digitale Innovationen für industrienahe Dienstleister – Termin 2",
-        "date": "2026-11-26",
-        "time": null,
-        "location": "uih!",
-        "url": "https://urbaninnovationhub.de/termine/"
-      },
-      {
-        "title": "Quantum Meetup Heilbronn",
-        "date": "2026-12-15",
-        "time": null,
-        "location": "uih!",
-        "url": "https://urbaninnovationhub.de/termine/"
+        "location": null,
+        "url": "https://aim-biko.de/tickets"
       }
     ]
   },
-  "tum": {
+  "aim-eltern": {
+    "source": "https://www.aim-akademie.org/",
+    "checked": "2026-10-09",
+    "events": [
+      {
+        "title": "Das Programm ist da! Biko 2027",
+        "date": "2027-03-20",
+        "time": null,
+        "location": null,
+        "url": "https://aim-biko.de/tickets"
+      }
+    ]
+  },
+  "hhn-jugend": {
+    "source": "https://www.hs-heilbronn.de/de/jugendliche-und-eltern",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "tum-events": {
     "source": "https://chn.tum.de/de/events",
-    "checked": "2026-10-02",
+    "checked": "2026-10-09",
     "events": [
-      {
-        "title": "Schlaue Mittagspause: KI-Schulungen für Mitarbeiter: Pflicht oder doch nicht?",
-        "date": "2026-10-06",
-        "time": null,
-        "location": "Online",
-        "url": "https://chn.tum.de/de/events/event-detail/termin/schlaue-mittagspause-ki-schulungen-fuer-mitarbeiter-pflicht-oder-doch-nicht"
-      },
       {
         "title": "Welcome Day Wintersemester 2026",
         "date": "2026-10-09",
         "time": null,
-        "location": "AULA Bildungscampus 6 74076 Heilbronn",
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/welcome-day-wintersemester-2026"
       },
       {
         "title": "Erfolgreiche Unternehmen in unsicheren Zeiten",
         "date": "2026-10-14",
         "time": null,
-        "location": "FORUM Bildungscampus, Bildungscampus 1, 74076 Heilbronn, Germany",
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/erfolgreiche-unternehmen-in-unsicheren-zeiten"
       },
       {
         "title": "Master in Information Engineering - Info Session",
         "date": "2026-10-15",
-        "time": "15:00",
-        "location": "Online",
+        "time": null,
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/master-in-information-engineering-info-session-15102026"
       },
       {
         "title": "Einführung in die TUM Universitätsbibliothek (Heilbronn)",
         "date": "2026-10-16",
         "time": null,
-        "location": "Online",
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/einfuehrung-in-die-tum-universitaetsbibliothek-heilbronn-1"
       },
       {
         "title": "Tag der offenen Tür auf dem Bildungscampus Heilbronn",
         "date": "2026-10-16",
         "time": null,
-        "location": "TUM Campus Heilbronn, 74076 Heilbronn",
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/tag-der-offenen-tuer-auf-dem-bildungscampus-heilbronn"
       },
       {
         "title": "„RETHINK.MITTELSTAND – Erfolgreich durch Machen“ und TUM TALK",
         "date": "2026-10-21",
         "time": null,
-        "location": "AULA, Bildungscampus 6, 74076 Heilbronn",
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/rethinkmittelstand-erfolgreich-durch-machen-und-tum-talk-2026"
       },
       {
         "title": "Bachelor in Information Engineering - Info Session",
         "date": "2026-11-05",
-        "time": "15:00",
-        "location": "Online",
+        "time": null,
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/bachelor-in-information-engineering-info-session-05112026"
       },
       {
         "title": "Bürger-Uni",
         "date": "2026-11-11",
         "time": null,
-        "location": "AULA Bildungscampus, Bildungscampus 6, 74076 Heilbronn",
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/buerger-uni-11112026"
       },
       {
         "title": "Upskill Summit 2026",
         "date": "2026-11-12",
         "time": null,
-        "location": "AULA auf dem Bildungscampus (Bildungscampus 6, 74076 Heilbronn)",
+        "location": null,
         "url": "https://chn.tum.de/de/events/event-detail/termin/upskill-summit-2026"
+      },
+      {
+        "title": "Landesweiter Studieninformationstag 2026",
+        "date": "2026-11-18",
+        "time": null,
+        "location": null,
+        "url": "https://chn.tum.de/de/events/event-detail/termin/landesweiter-studieninformationstag-2026"
       }
     ]
   },
-  "appliedai": {
-    "source": "https://www.appliedai-institute.de/community/events/",
-    "checked": "2026-10-02",
+  "uih-workshops": {
+    "source": "https://urbaninnovationhub.de/",
+    "checked": "2026-10-09",
     "events": [
       {
-        "title": "Der AI Act für generative und agentische KI (auf Englisch)",
-        "date": "2026-10-05",
-        "time": "10:00",
-        "location": null,
-        "url": "https://www.appliedai-institute.de/workshops-trainings/der-ai-act-fuer-generative-und-agentische-ki-auf-englisch/"
+        "title": "Okt 20 Quantum Meetup Heilbronn",
+        "date": "2026-10-20",
+        "time": null,
+        "location": "uih!",
+        "url": "https://urbaninnovationhub.de/wp-content/uploads/2026/09/GME-Coaching_ZiD_2026_digital.pdf"
       },
       {
-        "title": "KI-Normen einsetzen: Fristen, Methoden & Nachweise (auf Englisch)",
-        "date": "2026-10-06",
-        "time": "10:00",
-        "location": null,
-        "url": "https://www.appliedai-institute.de/community/events/"
+        "title": "Okt 29 Workshopreihe Geschäftsmodellentwicklung 2.0 – Digitale Innovationen für industrienahe Dienstleister – Termin 1",
+        "date": "2026-10-29",
+        "time": null,
+        "location": "uih!",
+        "url": "https://urbaninnovationhub.de/wp-content/uploads/2026/09/GME-Coaching_ZiD_2026_digital.pdf"
       },
       {
-        "title": "AI Act Engineering: Von den Anforderungen zum Code (auf Englisch)",
-        "date": "2026-10-08",
-        "time": "10:00",
-        "location": null,
-        "url": "https://www.appliedai-institute.de/workshops-trainings/ai-act-engineering-von-den-anforderungen-zum-code-auf-englisch/"
+        "title": "Nov 24 Quantum Meetup Heilbronn",
+        "date": "2026-11-24",
+        "time": null,
+        "location": "uih!",
+        "url": "https://www.iao.fraunhofer.de/de/veranstaltungen/2026/quantum-meetup-heilbronn-nov.html"
       },
+      {
+        "title": "Nov 26 Workshopreihe Geschäftsmodellentwicklung 2.0 – Digitale Innovationen für industrienahe Dienstleister – Termin 2",
+        "date": "2026-11-26",
+        "time": null,
+        "location": "uih!",
+        "url": "https://urbaninnovationhub.de/wp-content/uploads/2026/09/Flyer_GM_Coaching_digital_2026.pdf"
+      },
+      {
+        "title": "Dez 15 Quantum Meetup Heilbronn",
+        "date": "2026-12-15",
+        "time": null,
+        "location": "uih!",
+        "url": "https://www.iao.fraunhofer.de/de/veranstaltungen/2026/quantum-meetup-heilbronn-dez.html"
+      }
+    ]
+  },
+  "woment": {
+    "source": "https://www.cosmos-hn.de/veranstaltungen/",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "hoh-weiterbildung": {
+    "source": "https://innovationsregion.de/projektekurse/kurse/",
+    "checked": "2026-10-09",
+    "events": [
+      {
+        "title": "Nähkurs 10/26b - AUSGEBUCHT",
+        "date": "2026-10-10",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10b_Naehkurs_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Nähkurs 10/26c - AUSGEBUCHT",
+        "date": "2026-10-16",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10c_Naehkurs_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Lötkurs Armbanduhr 10/26",
+        "date": "2026-10-20",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10_Armbanduhr_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Plotterkurs 10/26",
+        "date": "2026-10-20",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10_Plotterkurs_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Netzwerken 10/26",
+        "date": "2026-10-26",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10_Netzwerken_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Leuchtschild 10/26",
+        "date": "2026-10-27",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-10_Leuchtschild_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Lötkurs Lautsprecher 11/26",
+        "date": "2026-11-03",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-11_Lautsprecher_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Lasercutter Weihnachtsdeko 11/26",
+        "date": "2026-11-18",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-11_Lasercutter-Weihnachtsdeko_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Nähkurs 11/26a",
+        "date": "2026-11-19",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-11a_Naehkurs_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Nähkurs Weihnachtsspecial 11/26",
+        "date": "2026-11-28",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-11_Naehkurs-Weihnachtsspecial_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Nähkurs 12/26a",
+        "date": "2026-12-03",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-12a_Naehkurs_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Lötkurs Kreisel 12/26",
+        "date": "2026-12-08",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-12_Kreisel_Projektausschreibung.pdf"
+      },
+      {
+        "title": "Nähkurs Weihnachtsspecial 12/26",
+        "date": "2026-12-12",
+        "time": null,
+        "location": null,
+        "url": "https://innovationsregion.de/fileadmin//user_upload/Ausserschulische-Kurse/2026-12_Naehkurs-Weihnachtsspecial_Projektausschreibung.pdf"
+      }
+    ]
+  },
+  "aitraqc": {
+    "source": "https://ai-traqc.de/events",
+    "checked": "2026-10-09",
+    "events": []
+  },
+  "aai-praesenz": {
+    "source": "https://www.appliedai-institute.de/community/aai-studio-heilbronn/",
+    "checked": "2026-10-09",
+    "events": [
       {
         "title": "Artikel 50 in der Praxis",
         "date": "2026-10-12",
@@ -334,28 +542,28 @@
         "date": "2026-11-09",
         "time": "10:00",
         "location": null,
-        "url": "https://www.appliedai-institute.de/community/events/"
+        "url": "https://www.appliedai-institute.de/workshops-trainings/ai-act-fuer-einsteiger-was-wie-und-warum-wird-reguliert-2/"
       },
       {
         "title": "KI-Systeme einstufen: Risikoklassen, Rollen, Pflichten",
         "date": "2026-11-10",
         "time": "10:00",
         "location": null,
-        "url": "https://www.appliedai-institute.de/community/events/"
+        "url": "https://www.appliedai-institute.de/workshops-trainings/ki-systeme-einstufen-risikoklassen-rollen-pflichten-2/"
       },
       {
         "title": "AI Act umsetzen: Ihr Weg Richtung Konformität",
         "date": "2026-11-11",
         "time": "10:00",
         "location": null,
-        "url": "https://www.appliedai-institute.de/community/events/"
+        "url": "https://www.appliedai-institute.de/workshops-trainings/ai-act-umsetzen-ihr-weg-richtung-konformitaet-2/"
       },
       {
         "title": "Der AI Act für generative und agentische KI (auf Englisch)",
         "date": "2026-11-20",
         "time": "10:00",
         "location": null,
-        "url": "https://www.appliedai-institute.de/community/events/"
+        "url": "https://www.appliedai-institute.de/workshops-trainings/der-ai-act-fuer-generative-und-agentische-ki-auf-englisch-2/"
       },
       {
         "title": "KI-Normen einsetzen: Fristen, Methoden & Nachweise (auf Englisch)",
@@ -369,7 +577,7 @@
         "date": "2026-11-24",
         "time": "10:00",
         "location": null,
-        "url": "https://www.appliedai-institute.de/community/events/"
+        "url": "https://www.appliedai-institute.de/workshops-trainings/ai-act-engineering-von-den-anforderungen-zum-code-auf-englisch-2/"
       },
       {
         "title": "Artikel 50 in der Praxis",
@@ -387,16 +595,412 @@
       }
     ]
   },
-  "stadtbibliothek": {
-    "source": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html",
-    "checked": "2026-10-02",
+  "vhs-ki-gespraeche": {
+    "source": "https://www.vhs-heilbronn.de/heilbronner-ki-gespraeche/",
+    "checked": "2026-10-09",
     "events": [
       {
-        "title": "Sylvie Méron-Minuth und Christian Minuth „Bring mir bloß keinen Deutschen nach Hause!“",
-        "date": "2026-10-06",
+        "title": "Besuch des Lernlabors Cybersicherheit - Faktor Mensch",
+        "date": "2026-10-16",
+        "time": "14:00",
+        "location": "Open Lab Day - Erlebniswelt",
+        "url": "https://www.vhs-heilbronn.de/heilbronner-ki-gespraeche/kw/bereich/kursdetails/kurs/A101A311/kursname/Besuch%20des%20Lernlabors%20Cybersicherheit%20-%20Faktor%20Mensch/kategorie-id/714#inhalt"
+      },
+      {
+        "title": "KI und Quanten - eine Zukunftsvision?",
+        "date": "2026-11-09",
+        "time": "18:30",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/heilbronner-ki-gespraeche/kw/bereich/kursdetails/kurs/A101A331/kursname/KI%20und%20Quanten%20-%20eine%20Zukunftsvision/kategorie-id/714#inhalt"
+      },
+      {
+        "title": "KI Werkstatt Gesundheit Arztbriefe und Beipackzettel verstehen",
+        "date": "2026-11-16",
+        "time": "17:30",
+        "location": "Online-Vortrag",
+        "url": "https://www.vhs-heilbronn.de/heilbronner-ki-gespraeche/kw/bereich/kursdetails/kurs/A101A434D/kursname/KI%20Werkstatt%20Gesundheit%20-%20Arztbriefe%20und%20Beipackzettel%20verstehen/kategorie-id/714#inhalt"
+      },
+      {
+        "title": "Webinar - gesund und digital - Das Unmessbare messbar machen: KI als Lebensretter",
+        "date": "2026-11-25",
+        "time": "18:00",
+        "location": null,
+        "url": "https://www.vhs-heilbronn.de/heilbronner-ki-gespraeche/kw/bereich/kursdetails/kurs/A101A537K/kursname/Gesund%20und%20digital%20-%20Das%20Unmessbare%20messbar%20machen%20KI%20als%20Lebensretter/kategorie-id/714#inhalt"
+      },
+      {
+        "title": "KI und Kunst",
+        "date": "2027-01-14",
+        "time": "18:30",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/heilbronner-ki-gespraeche/kw/bereich/kursdetails/kurs/A101A351/kursname/KI%20und%20Kunst/kategorie-id/714#inhalt"
+      },
+      {
+        "title": "Smart im Supermarkt einkaufen",
+        "date": "2027-02-03",
+        "time": "15:00",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/heilbronner-ki-gespraeche/kw/bereich/kursdetails/kurs/A101A462/kursname/Smart%20im%20Supermarkt%20einkaufen/kategorie-id/714#inhalt"
+      }
+    ]
+  },
+  "vhs-kurse": {
+    "source": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/",
+    "checked": "2026-10-09",
+    "events": [
+      {
+        "title": "Access Abfragen - Expertenwissen",
+        "date": "2026-10-20",
+        "time": "18:00",
+        "location": "Online-Seminar",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/kw/bereich/kursdetails/kurs/A544A536D/kursname/Access%20Abfragen%20Expertenwissen%20-%20Online-Seminar/kategorie-id/556#inhalt"
+      },
+      {
+        "title": "Kommunikation mit KI: Prompting mit ChatGPT",
+        "date": "2026-10-21",
+        "time": "17:30",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/kw/bereich/kursdetails/kurs/A545A000/kursname/Kommunikation%20mit%20KI%20Prompting%20mit%20ChatGPT/kategorie-id/556#inhalt"
+      },
+      {
+        "title": "Digitales Marketing kompakt – Kunden gewinnen mit modernen Online-Strategien",
+        "date": "2026-10-21",
+        "time": "09:00",
+        "location": "Online-Seminar",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/"
+      },
+      {
+        "title": "Informationen gezielt strukturieren und verdichten - mit NotebookLM",
+        "date": "2026-10-22",
+        "time": "09:00",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/"
+      },
+      {
+        "title": "OneNote",
+        "date": "2026-11-04",
+        "time": "18:15",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/kw/bereich/kursdetails/kurs/A544A506/kursname/OneNote/kategorie-id/556#inhalt"
+      },
+      {
+        "title": "Prompt Gallery & Prompt Book – KI-Effizienz im Unternehmen verankern",
+        "date": "2026-11-04",
+        "time": "09:00",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/"
+      },
+      {
+        "title": "Programmierung mit Java Grundlagen",
+        "date": "2026-11-06",
+        "time": "18:15",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/kw/bereich/kursdetails/kurs/A546A002/kursname/Programmierung%20mit%20Java%20-%20Grundlagen/kategorie-id/556#inhalt"
+      },
+      {
+        "title": "Excel Grundlagen",
+        "date": "2026-11-09",
+        "time": "09:00",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/kw/bereich/kursdetails/kurs/A550A356/kursname/Excel%20Grundlagen/kategorie-id/556#inhalt"
+      },
+      {
+        "title": "Canva kreativ nutzen – Professionelle Designs einfach selbst erstellen",
+        "date": "2026-11-12",
+        "time": "18:00",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/"
+      },
+      {
+        "title": "Einkauf in SAP S/4HANA®",
+        "date": "2026-11-13",
+        "time": "13:00",
+        "location": "Online-Kurs",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/"
+      },
+      {
+        "title": "Word - Grundlagen",
+        "date": "2026-11-23",
+        "time": "18:00",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/kw/bereich/kursdetails/kurs/A544A101/kursname/Word%20-%20Grundlagen/kategorie-id/556#inhalt"
+      },
+      {
+        "title": "Prompt Gallery erfolgreich im Unternehmen verankern",
+        "date": "2026-11-24",
+        "time": "09:00",
+        "location": "Online-Seminar",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/kw/bereich/kursdetails/kurs/A550A366D/kursname/Prompt%20Gallery%20erfolgreich%20im%20Unternehmen%20verankern/kategorie-id/556#inhalt"
+      },
+      {
+        "title": "Microsoft 365 im Unternehmen: Vernetzt. Strukturiert. Effizient",
+        "date": "2026-11-25",
+        "time": "09:00",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/"
+      },
+      {
+        "title": "Finanzbuchhaltung in SAP S/4HANA®",
+        "date": "2026-11-27",
+        "time": "13:00",
+        "location": "Online-Kurs",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/"
+      },
+      {
+        "title": "Protokolle mit KI erstellen – Schneller. Strukturierter. Stressfreier",
+        "date": "2026-11-30",
+        "time": "09:00",
+        "location": "vhs, Deutschhof, Kirchbrunnenstr. 12",
+        "url": "https://www.vhs-heilbronn.de/programm/edv-internet-digitale-medien-2/"
+      }
+    ]
+  },
+  "aim-paedagogen": {
+    "source": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1272",
+    "checked": "2026-10-09",
+    "events": [
+      {
+        "title": "Kitamanagement: Das Offene Konzept nachhaltig gestalten und umsetzen",
+        "date": "2026-10-09",
+        "time": "15:30",
+        "location": "Online",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Infoveranstaltung zum Zertifikatsstudiengang und Weiterbildungsmaster Bildungsmanagement und Leadership",
+        "date": "2026-10-20",
+        "time": "16:00",
+        "location": "Online",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Bunte Pixel, geheime Botschaften: Informatik kinderleicht",
+        "date": "2026-10-22",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Ethische KI-Kompetenz – KI verantwortungsvoll in Schule und Unterricht nutzen",
+        "date": "2026-11-13",
+        "time": "13:00",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Ethische-KI-Kompetenz-KI-verantwortungsvoll-in-Schule-und-Unterricht-nutzen/262410EKI"
+      },
+      {
+        "title": "Kitamanagement: Gemeinsam in Vielfalt - Interkulturelle Elternarbeit professionell gestalten",
+        "date": "2026-11-14",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Die eigene Sprechstimme entdecken – gemeinsam mit Kindern dialogisch vorlesen und Sprache spielerisch entwickeln",
+        "date": "2026-11-21",
+        "time": "09:00",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse/liste?knradd=262670ESE"
+      },
+      {
+        "title": "Resilienz und mentale Gesundheit im Lehrberuf",
+        "date": "2027-01-22",
+        "time": "08:30",
+        "location": "Tauberbischofsheim",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Resilienz-und-mentale-Gesundheit-im-Lehrberuf/271640RMG"
+      },
+      {
+        "title": "Grundlagen des Kinderschutzes an Grundschulen",
+        "date": "2027-01-23",
+        "time": "08:30",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Grundlagen-des-Kinderschutzes-an-Grundschulen/271661KS"
+      },
+      {
+        "title": "Infotermin zum Lehrgang: Bildung und Erziehung nach dem Montessori-Konzept",
+        "date": "2027-01-28",
         "time": "19:00",
+        "location": "Online",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "aim-Lehrgang Gemeinsam stark: Zusammenarbeit mit allen Familien leben",
+        "date": "2027-01-29",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Kitamanagement: Trotzdem Bildung! Chancen im herausfordernden Alltag nutzen",
+        "date": "2027-02-04",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Kitamanagement: Datenschutz in Krippe und Kita",
+        "date": "2027-02-05",
+        "time": "14:00",
+        "location": "Online",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Qualifizierung von Eltern-Multiplikatoren und Elternmentoren",
+        "date": "2027-02-16",
+        "time": "08:30",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Qualifizierung-von-Eltern-Multiplikatoren-und-Elternmentoren/271302EMU1"
+      },
+      {
+        "title": "Sichtbar denken – Lernprozesse kreativ strukturieren und visualisieren",
+        "date": "2027-02-18",
+        "time": "16:30",
+        "location": "Online",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Sichtbar-denken-Lernprozesse-kreativ-strukturieren-und-visualisieren/271640SD"
+      },
+      {
+        "title": "Mit allen Sinnen - ausprobieren, beobachten, begreifen in der Kita (3-6 Jahre)",
+        "date": "2027-02-18",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Vom Suchen und Finden - Forschendes Theater mit Kindern von 3-6 Jahren",
+        "date": "2027-02-18",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Kitamanagement: Staff-Care im Kitaalltag - Das Mitarbeiterwohl im Blick",
+        "date": "2027-02-19",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "KI als Entlastung in der Schulverwaltung – Datenschutz- und Dokumentationspflichten clever meistern",
+        "date": "2027-02-23",
+        "time": "17:00",
+        "location": "Blended Learning",
+        "url": "https://www.aim-akademie.org/kurse/kurs/KI-als-Entlastung-in-der-Schulverwaltung/271410DD"
+      },
+      {
+        "title": "Sicher durch den KI-Dschungel: Digitale Tools gezielt im Unterricht einsetzen",
+        "date": "2027-02-24",
+        "time": "17:00",
+        "location": "Blended Learning",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Sicher-durch-den-KI-Dschungel-Digitale-Tools-gezielt-im-Unterricht-einsetzen/271410HBL"
+      },
+      {
+        "title": "Unser Weltall – Praxisideen zu Raketenbau, Astronautentraining, Erde, Mond und Sonne",
+        "date": "2027-02-24",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Alternative Leistungserhebung an der Grundschule",
+        "date": "2027-02-26",
+        "time": "08:30",
+        "location": "Online",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Alternative-Leistungserhebung-an-der-Grundschule/271640ALG"
+      },
+      {
+        "title": "Ich bin ein Teil des Teams - Meine wertvolle Rolle als Zusatzkraft in der Kita",
+        "date": "2027-02-26",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Entwicklungspsychologische Grundlagen - Kinder von 3-6 Jahren",
+        "date": "2027-02-26",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Wenn Verhalten herausfordert: Sicherheit im Umgang und Handeln gewinnen",
+        "date": "2027-03-02",
+        "time": "08:30",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Wenn-Verhalten-herausfordert-Sicherheit-im-Umgang-und-Handeln-gewinnen/271661HV"
+      },
+      {
+        "title": "Sexuelle Bildung in der Kita",
+        "date": "2027-03-04",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Der weiterentwickelte Orientierungsplan: Multiplikator/-innenschulung",
+        "date": "2027-03-05",
+        "time": "08:30",
+        "location": "Bildungscampus",
+        "url": "https://www.aim-akademie.org/kurse?kathaupt=18&suchesetzen=false&kfs_sonderrubrik=1263"
+      },
+      {
+        "title": "Nachhaltig handeln: Klimaschutz und Umweltbewusstsein im Schulalltag lebendig machen",
+        "date": "2027-03-06",
+        "time": "08:30",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Nachhaltig-handeln/271661NH"
+      },
+      {
+        "title": "Zukunftswerkstatt: Game-based Learning im Unterricht umsetzen – Lernsettings mit Games gestalten",
+        "date": "2027-03-06",
+        "time": "09:00",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Zukunftswerkstatt-Game-based-Learning-im-Unterricht-umsetzen/271430ZGBL"
+      },
+      {
+        "title": "Vertiefung: Neurodivergenz mitdenken – Teilhabe gestalten",
+        "date": "2027-03-18",
+        "time": "08:30",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Vertiefung-Neurodivergenz-mitdenken-Teilhabe-gestalten/271640NDV"
+      },
+      {
+        "title": "Ohne Beziehung geht es nicht! Grundschulkinder bei der Beziehungsgestaltung bewusst begleiten",
+        "date": "2027-04-09",
+        "time": "08:30",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Ohne-Beziehung-geht-es-nicht/271661BZ"
+      },
+      {
+        "title": "Zwischen Verantwortung und Handlungssicherheit – Kinderschutz im Schulalltag",
+        "date": "2027-04-17",
+        "time": "08:30",
+        "location": "Bildungscampus 1",
+        "url": "https://www.aim-akademie.org/kurse/kurs/Zwischen-Verantwortung-und-Handlungssicherheit-Kinderschutz-im-Schulalltag/271695ZW"
+      }
+    ]
+  },
+  "stabi": {
+    "source": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn.html",
+    "checked": "2026-10-09",
+    "events": [
+      {
+        "title": "Die lange Nacht der Kultur",
+        "date": "2026-10-10",
+        "time": "17:00",
         "location": "Stadtbibliothek Heilbronn",
-        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/sylvie-meron-minuth-und-christian-minuth-bring-mir-bloss-keinen-deutschen-nach-hause-313338.html"
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/die-lange-nacht-der-kultur-2026-309846.html?cHash=dd56552c6088a0c88b9e881c67b410f5"
+      },
+      {
+        "title": "Offenes Studio",
+        "date": "2026-10-10",
+        "time": "17:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/offenes-studio-325551.html?cHash=c130aa5b82c528e03fbe5c695031106d"
+      },
+      {
+        "title": "Theater Radelrutsch - Heut‘ ist so ein schöner Tag!",
+        "date": "2026-10-10",
+        "time": "17:30",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/heut-ist-so-ein-schoener-tag-3-325548.html?cHash=c832360f5f108248f8b5888f513309cd"
       },
       {
         "title": "Silent Reading Hour",
@@ -413,34 +1017,6 @@
         "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/workshop-creative-writing-in-english-2026-309666.html"
       },
       {
-        "title": "Die lange Nacht der Kultur",
-        "date": "2026-10-10",
-        "time": "17:00",
-        "location": "Stadtbibliothek Heilbronn",
-        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/die-lange-nacht-der-kultur-2026-309846.html"
-      },
-      {
-        "title": "Offenes Studio",
-        "date": "2026-10-10",
-        "time": "17:00",
-        "location": "Stadtbibliothek Heilbronn",
-        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/offenes-studio-325551.html"
-      },
-      {
-        "title": "Theater Radelrutsch - Heut‘ ist so ein schöner Tag!",
-        "date": "2026-10-10",
-        "time": "17:30",
-        "location": "Stadtbibliothek Heilbronn",
-        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/heut-ist-so-ein-schoener-tag-3-325548.html"
-      },
-      {
-        "title": "Theater Radelrutsch - Heut‘ ist so ein schöner Tag!",
-        "date": "2026-10-10",
-        "time": "18:30",
-        "location": "Stadtbibliothek Heilbronn",
-        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
-      },
-      {
         "title": "Popmusik und Plattenkult",
         "date": "2026-10-10",
         "time": "19:30",
@@ -453,20 +1029,6 @@
         "time": "19:30",
         "location": "Stadtbibliothek Heilbronn",
         "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/die-kunst-des-creative-writing-325533.html"
-      },
-      {
-        "title": "Popmusik und Plattenkult",
-        "date": "2026-10-10",
-        "time": "20:00",
-        "location": "Stadtbibliothek Heilbronn",
-        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
-      },
-      {
-        "title": "Popmusik und Plattenkult",
-        "date": "2026-10-10",
-        "time": "20:30",
-        "location": "Stadtbibliothek Heilbronn",
-        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
       },
       {
         "title": "Spieleclub für Erwachsene",
@@ -537,160 +1099,41 @@
         "time": "12:00",
         "location": "Stadtbibliothek Heilbronn",
         "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/herbstliche-bastelideen-313596.html"
+      },
+      {
+        "title": "Literarischer Advent",
+        "date": "2026-11-02",
+        "time": "18:00",
+        "location": "Stadtteilbibliothek Biberach",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/literarischer-advent-4-313605.html"
+      },
+      {
+        "title": "Evelyn Roll „Pericallosa: Eine deutsche Erinnerung“",
+        "date": "2026-11-04",
+        "time": "19:00",
+        "location": "Heinrich-Fries-Haus",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/evelyn-roll-pericallosa-eine-deutsche-erinnerung-326487.html"
+      },
+      {
+        "title": "Geschichtenzeit am Samstag",
+        "date": "2026-11-07",
+        "time": "11:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen/veranstaltung/geschichtenzeit-am-samstag-308979.html"
+      },
+      {
+        "title": "Silent Reading Hour",
+        "date": "2026-11-07",
+        "time": "11:00",
+        "location": "Stadtbibliothek Heilbronn",
+        "url": "https://stadtbibliothek.heilbronn.de/stadtbibliothek-heilbronn/veranstaltungen.html"
       }
     ]
   },
-  "experimenta": {
-    "source": "https://www.experimenta.science/besuchen/veranstaltungen/",
-    "checked": "2026-10-02",
+  "exp-mitmachen": {
+    "source": "https://www.experimenta.science/",
+    "checked": "2026-10-09",
     "events": [
-      {
-        "title": "Auge in Auge mit Afrikas wilden Tieren",
-        "date": "2026-10-02",
-        "time": "15:00",
-        "location": "Science Dome",
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
-        "date": "2026-10-02",
-        "time": "16:00",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Expedition Reef",
-        "date": "2026-10-03",
-        "time": "10:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Auge in Auge mit Afrikas wilden Tieren",
-        "date": "2026-10-03",
-        "time": "11:30",
-        "location": "Science Dome",
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Meine Freundin Roxy",
-        "date": "2026-10-03",
-        "time": "12:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungskalender/meine-freundin-roxy/?termin=1791030600"
-      },
-      {
-        "title": "Signale aus dem Universum – Messengers of Time and Space",
-        "date": "2026-10-03",
-        "time": "13:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Die Legende des Zauberriffs – 3D",
-        "date": "2026-10-03",
-        "time": "14:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
-        "date": "2026-10-03",
-        "time": "15:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "SpektakulAIR – Live",
-        "date": "2026-10-03",
-        "time": "16:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Blitzgescheit – LIVE",
-        "date": "2026-10-03",
-        "time": "16:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Auge in Auge mit Afrikas wilden Tieren",
-        "date": "2026-10-04",
-        "time": "10:30",
-        "location": "Science Dome",
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Meine Freundin Roxy",
-        "date": "2026-10-04",
-        "time": "11:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Die Legende des Zauberriffs – 3D",
-        "date": "2026-10-04",
-        "time": "12:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Expedition Reef",
-        "date": "2026-10-04",
-        "time": "13:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
-        "date": "2026-10-04",
-        "time": "14:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Capcom Go! – 3D",
-        "date": "2026-10-04",
-        "time": "15:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "SpektakulAIR – Live",
-        "date": "2026-10-04",
-        "time": "16:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Blitzgescheit – LIVE",
-        "date": "2026-10-04",
-        "time": "16:30",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "SpektakulAIR – Live",
-        "date": "2026-10-06",
-        "time": "12:00",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "SpektakulAIR – Live",
-        "date": "2026-10-07",
-        "time": "12:00",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
-      {
-        "title": "Blitzgescheit – LIVE",
-        "date": "2026-10-07",
-        "time": "12:00",
-        "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
-      },
       {
         "title": "SpektakulAIR – Live",
         "date": "2026-10-09",
@@ -723,57 +1166,57 @@
         "title": "Komm machen! – Eröffnung der Code Week Baden-Württemberg 2026",
         "date": "2026-10-10",
         "time": "10:00",
-        "location": "experimenta in Heilbronn",
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+        "location": null,
+        "url": "https://www.experimenta.science/"
       },
       {
         "title": "Limbradur – 3D",
         "date": "2026-10-10",
         "time": "10:30",
         "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+        "url": "https://www.experimenta.science/"
       },
       {
         "title": "Auge in Auge mit Afrikas wilden Tieren",
         "date": "2026-10-10",
         "time": "11:30",
-        "location": "Science Dome",
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+        "location": null,
+        "url": "https://www.experimenta.science/"
       },
       {
         "title": "Meine Freundin Roxy",
         "date": "2026-10-10",
         "time": "12:30",
         "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+        "url": "https://www.experimenta.science/besuchen/veranstaltungskalender/meine-freundin-roxy/?termin=1791635400"
       },
       {
         "title": "Expedition Reef",
         "date": "2026-10-10",
         "time": "13:30",
         "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+        "url": "https://www.experimenta.science/"
       },
       {
         "title": "Die Legende des Zauberriffs – 3D",
         "date": "2026-10-10",
         "time": "14:30",
         "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+        "url": "https://www.experimenta.science/"
       },
       {
         "title": "Capcom Go! – 3D",
         "date": "2026-10-10",
         "time": "15:30",
         "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+        "url": "https://www.experimenta.science/"
       },
       {
         "title": "SpektakulAIR – Live",
         "date": "2026-10-10",
         "time": "16:30",
         "location": null,
-        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+        "url": "https://www.experimenta.science/"
       },
       {
         "title": "Zu Fuß durch Deutschland – 1.600 km von der Nordsee zur Zugspitze",
@@ -786,7 +1229,7 @@
         "title": "Auge in Auge mit Afrikas wilden Tieren",
         "date": "2026-10-11",
         "time": "10:30",
-        "location": "Science Dome",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -867,6 +1310,20 @@
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
+        "title": "Sprechen, Staunen, Forschen – Mit Sprache die Welt entdecken",
+        "date": "2026-10-17",
+        "time": "08:30",
+        "location": null,
+        "url": "https://www.experimenta.science/"
+      },
+      {
+        "title": "Giganten – Riesen der Vergangenheit",
+        "date": "2026-10-18",
+        "time": null,
+        "location": null,
+        "url": "https://www.experimenta.science/"
+      },
+      {
         "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
         "date": "2026-10-18",
         "time": "10:30",
@@ -898,7 +1355,7 @@
         "title": "Auge in Auge mit Afrikas wilden Tieren",
         "date": "2026-10-18",
         "time": "14:30",
-        "location": "Science Dome",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -912,6 +1369,13 @@
         "title": "Blitzgescheit – LIVE",
         "date": "2026-10-18",
         "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-10-19",
+        "time": "10:00",
         "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
@@ -940,14 +1404,14 @@
         "title": "Imagine Dragons: Dimensional Voyager",
         "date": "2026-10-22",
         "time": "19:00",
-        "location": "Science Dome",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
         "title": "SkyNight",
         "date": "2026-10-22",
         "time": "20:00",
-        "location": "Sternwarte",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -975,7 +1439,7 @@
         "title": "Auge in Auge mit Afrikas wilden Tieren",
         "date": "2026-10-24",
         "time": "10:30",
-        "location": "Science Dome",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -1171,7 +1635,7 @@
         "title": "Auge in Auge mit Afrikas wilden Tieren",
         "date": "2026-10-28",
         "time": "10:00",
-        "location": "Science Dome",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -1227,7 +1691,7 @@
         "title": "Auge in Auge mit Afrikas wilden Tieren",
         "date": "2026-10-29",
         "time": "11:00",
-        "location": "Science Dome",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -1290,7 +1754,7 @@
         "title": "Auge in Auge mit Afrikas wilden Tieren",
         "date": "2026-10-30",
         "time": "13:00",
-        "location": "Science Dome",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -1325,7 +1789,7 @@
         "title": "Auge in Auge mit Afrikas wilden Tieren",
         "date": "2026-10-31",
         "time": "11:30",
-        "location": "Science Dome",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -1346,7 +1810,7 @@
         "title": "Familienworkshop „Was kocht denn da im Keltenkessel“",
         "date": "2026-10-31",
         "time": "14:00",
-        "location": "Experimentierküche der experimenta",
+        "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       },
       {
@@ -1367,6 +1831,153 @@
         "title": "SpektakulAIR – Live",
         "date": "2026-10-31",
         "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-11-01",
+        "time": "10:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Polaris und das Rätsel der Polarnacht – 3D",
+        "date": "2026-11-01",
+        "time": "11:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die große Abenteuerreise durchs Sonnensystem – 3D",
+        "date": "2026-11-01",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-11-01",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-11-01",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Die Legende des Zauberriffs – 3D",
+        "date": "2026-11-01",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Blitzgescheit – LIVE",
+        "date": "2026-11-01",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-11-05",
+        "time": "09:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Fortbildung „Robotik für Fortgeschrittene“ – Online",
+        "date": "2026-11-05",
+        "time": "15:00",
+        "location": "Online",
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Space and Time",
+        "date": "2026-11-05",
+        "time": "19:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SkyNight",
+        "date": "2026-11-05",
+        "time": "19:00",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Queen – Heaven – Das Original!",
+        "date": "2026-11-05",
+        "time": "20:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Mit Satelliten die Welt entdecken: Fernerkundung im Unterricht",
+        "date": "2026-11-06",
+        "time": "09:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Meine Freundin Roxy",
+        "date": "2026-11-07",
+        "time": "10:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Auge in Auge mit Afrikas wilden Tieren",
+        "date": "2026-11-07",
+        "time": "11:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Dinosaurier: Eine Geschichte des Überlebens",
+        "date": "2026-11-07",
+        "time": "12:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Expedition Reef",
+        "date": "2026-11-07",
+        "time": "13:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Capcom Go! – 3D",
+        "date": "2026-11-07",
+        "time": "14:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "VAST – Eine kosmische Reise durch Raum und Zeit – 3D",
+        "date": "2026-11-07",
+        "time": "15:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "SpektakulAIR – Live",
+        "date": "2026-11-07",
+        "time": "16:30",
+        "location": null,
+        "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
+      },
+      {
+        "title": "Polaris und das Rätsel der Polarnacht – 3D",
+        "date": "2026-11-08",
+        "time": "10:30",
         "location": null,
         "url": "https://www.experimenta.science/besuchen/veranstaltungen/"
       }

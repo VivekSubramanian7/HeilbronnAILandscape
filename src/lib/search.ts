@@ -4,7 +4,7 @@ import {
 } from "@/data/catalog";
 import events from "@/data/events.json";
 
-// Scraped event titles per provider, so a keyword like "Schlaue Mittagspause" finds its provider.
+// Scraped event titles per offer, so a keyword like "Schlaue Mittagspause" finds its offer.
 const eventText: Record<string, string> = Object.fromEntries(
   Object.entries(events as Record<string, { events: { title: string }[] }>).map(([id, e]) => [id, e.events.map((x) => x.title).join(" ")]),
 );
@@ -66,7 +66,7 @@ export function search(f: Filters): Hit[] {
       reasons.push(`${match.map((t) => TOPICS[t]).join(", ")}`);
     }
     if (f.keywords.length) {
-      const hay = norm([offer.title, offer.description, ...offer.tags, provider.name, provider.description, eventText[provider.id] ?? ""].join(" "));
+      const hay = norm([offer.title, offer.description, ...offer.tags, provider.name, provider.description, eventText[offer.id] ?? ""].join(" "));
       const match = f.keywords.filter((k) => k.length > 2 && hay.includes(norm(k)));
       if (!match.length) continue; // a keyword narrows the list, it doesn't just reorder it
       // Matches in the offer itself beat matches only in the provider text or its events.
@@ -77,7 +77,10 @@ export function search(f: Filters): Hit[] {
     score += reasons.length;
     hits.push({ offer, provider, score, reasons });
   }
-  return hits.sort((a, b) => b.score - a.score || a.offer.level - b.offer.level);
+  // Equally good matches: offers with upcoming dates first, then the easier level.
+  const today = new Date().toISOString().slice(0, 10);
+  const dated = (h: Hit) => Number((events as Record<string, { events: { date: string }[] }>)[h.offer.id]?.events.some((e) => e.date >= today) ?? false);
+  return hits.sort((a, b) => b.score - a.score || dated(b) - dated(a) || a.offer.level - b.offer.level);
 }
 
 // ---- Offline parser (used when no AI key is configured) --------------------

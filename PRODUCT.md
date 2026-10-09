@@ -13,8 +13,11 @@ One entry point to the region's scattered learning, continuing-education and inn
 ## Brand Personality
 Warm, encouraging, human. Speaks plainly and kindly, never bureaucratic or salesy. Makes starting to learn feel doable.
 
+## Visual identity
+Follows the KI-Team HN flyer "KI-Werkzeuge & europäische Alternativen": Montserrat, white surface, rounded cards with header bars in a blue → violet → red colour stream, periwinkle → rose hero band.
+
 ## Anti-references
-Cluttered municipal portals with link lists and tiny text; SaaS dashboards; flashy "AI" aesthetics (glow, gradients, chat-bot theatrics); marketplace pressure tactics.
+Cluttered municipal portals with link lists and tiny text; SaaS dashboards; flashy "AI" aesthetics (glow, chat-bot theatrics; gradients only where the flyer uses them: hero band and thin colour stream); marketplace pressure tactics.
 
 ## Design Principles
 - Calm over clever: one clear task per screen, everything else progressively disclosed.
