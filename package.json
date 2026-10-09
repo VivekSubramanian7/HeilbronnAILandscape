@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "events": "node --env-file=.env.local scripts/scrape-events.mts"
+    "events": "node --env-file=.env.local scripts/scrape-events.mts",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/register.mjs --test \"tests/*.test.ts\"",
+    "test:ai": "node --env-file=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/register.mjs scripts/eval-ai.mts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.83",

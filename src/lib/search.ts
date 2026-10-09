@@ -26,9 +26,18 @@ export const emptyFilters = (): Filters => ({
 export type Hit = { offer: Offer; provider: Provider; score: number; reasons: string[] };
 
 const norm = (s: string) => umlautless(s);
+// A keyword is found when each of its words longer than 2 letters is in the text ("AI meetup" finds "AI Developer MeetUp").
+const words = (k: string) => norm(k).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
+const found = (k: string, text: string) => words(k).length > 0 && words(k).every((w) => text.includes(w));
+
+// Keywords only narrow the list when nothing else was understood (e.g. "Schlaue Mittagspause").
+// Once audience/topic/level/… are set, a stray word like "ChatGPT" or "job" must not hide the right offers – it only ranks.
+export const keywordsNarrow = (f: Filters) =>
+  !f.audiences.length && !f.topics.length && f.maxLevel === null && !f.cost && !f.format && !f.region;
 
 export function search(f: Filters): Hit[] {
   const hits: Hit[] = [];
+  const narrow = keywordsNarrow(f);
   for (const offer of offers) {
     const provider = providerById[offer.provider];
     const region = offer.format === "online" ? "online" : (offer.region ?? provider.region);
@@ -67,12 +76,12 @@ export function search(f: Filters): Hit[] {
     }
     if (f.keywords.length) {
       const hay = norm([offer.title, offer.description, ...offer.tags, provider.name, provider.description, eventText[offer.id] ?? ""].join(" "));
-      const match = f.keywords.filter((k) => k.length > 2 && hay.includes(norm(k)));
-      if (!match.length) continue; // a keyword narrows the list, it doesn't just reorder it
+      const match = f.keywords.filter((k) => found(k, hay));
+      if (!match.length && narrow) continue;
       // Matches in the offer itself beat matches only in the provider text or its events.
       const own = norm([offer.title, ...offer.tags].join(" "));
-      score += match.length * 2 + match.filter((k) => own.includes(norm(k))).length * 3;
-      reasons.push(`“${match.join("”, “")}”`);
+      score += match.length * 2 + match.filter((k) => found(k, own)).length * 3;
+      if (match.length) reasons.push(`“${match.join("”, “")}”`);
     }
     score += reasons.length;
     hits.push({ offer, provider, score, reasons });
@@ -90,9 +99,9 @@ const RULES: [RegExp, Partial<Filters>][] = [
   [/kind|kita|grundsch|child|kids?\b|daughter|\bson\b|nursery|primary school/, { audiences: ["kinder"] }],
   [/jugend|schuel|teen|pupil/, { audiences: ["jugendliche"] }],
   [/eltern|parent/, { audiences: ["eltern"] }],
-  [/\b(6[5-9]|[7-9][0-9]) ?(jahre|years)|\b(ist|is) (6[5-9]|[7-9][0-9])\b/, { audiences: ["senioren"], maxLevel: 0 }],
-  [/lehrer|lehrkra|paedagog|erzieh|teacher|educator/, { audiences: ["paedagogen"] }],
-  [/senior|rentner|aelter|oma|opa|ruhestand|retire|elderly|grandm|grandp|pension/, { audiences: ["senioren"] }],
+  // Ages ("12-jährige", "is 75") are handled in parseLocal.
+  [/lehrer|lehrkra|paedagog|erzieh|unterricht|\bteach|educator/, { audiences: ["paedagogen"] }],
+  [/senior|rentner|aelter|\boma\b|\bopa\b|grossvater|grossmutter|grosseltern|ruhestand|retire|elderly|grandm|grandp|grandf|pension/, { audiences: ["senioren"] }],
   [/frau|weiblich|female|\bwom[ae]n\b/, { audiences: ["frauen"] }],
   [/student|studier/, { audiences: ["studierende"] }],
   [/arbeitslos|arbeitsuch|jobverlust|verlor|entlass|gekuendigt|kuendigung|umschul|quereinst|neuorient|unemploy|lost my job|laid off|redundan|job ?seek|looking for (a )?job|looking for work|career change|retrain/, { audiences: ["arbeitnehmer"], topics: ["karriere"] }],
@@ -102,22 +111,29 @@ const RULES: [RegExp, Partial<Filters>][] = [
   [/gruend|startup|start-up|selbststaend|founder|start a business|own business/, { audiences: ["gruender"], topics: ["gruendung"] }],
   [/verwaltung|behoerde|kommune|administration|municipal|public sector/, { audiences: ["verwaltung"] }],
   [/auto|zuliefer|fahrzeug|\bcars?\b|supplier|vehicle/, { topics: ["transformation"] }],
-  [/programm|coding|coden|\bcode\b|python|software|entwickl|developer/, { topics: ["programmierung"] }],
+  [/programm|coding|coden|\bcode\b|python|software|entwickl|developer|informatik|computer science/, { topics: ["programmierung"] }],
   [/quant/, { topics: ["quanten"] }],
   [/robot/, { topics: ["robotik"] }],
   [/cyber|sicherheit|security/, { topics: ["cybersicherheit"] }],
   [/foerder|finanzier|zuschuss|stipend|funding|grant|financ|subsid|scholarship/, { topics: ["foerderung"] }],
-  [/studium|bachelor|master|degree|university/, { topics: ["studium"] }],
-  [/mint|naturwiss|forsch|experiment|\bstem\b|science|research/, { topics: ["mint"] }],
+  [/studium|studier|bachelor|master|degree|university|hochschul/, { topics: ["studium"] }],
+  [/\bmint\b|naturwiss|experiment|\bstem\b|science|technik|technolog/, { topics: ["mint"] }],
+  // "Research" describes who is asking (researchers), not a STEM course for children.
+  [/forscher|forschung|research|wissenschaftler|scientist|doktor|doctor|phd|promotion/, { audiences: ["forschende"] }],
+  [/arbeitnehmer|angestellte|beschaeftigte/, { audiences: ["arbeitnehmer"] }],
+  [/weiterbildung|fortbildung|further training/, { topics: ["karriere"] }],
   [/\bki\b|kuenstliche intelligenz|\bai\b|artificial intelligence|chatgpt|machine learning/, { topics: ["ki-grundlagen", "ki-anwendung"] }],
   [/kostenlos|gratis|umsonst|kostenfrei|\bfree\b|no cost|without cost/, { cost: "kostenlos" }],
   [/online|digital lernen|von zuhause|remote|from home/, { format: "online" }],
-  [/vor ort|praesenz|persoenlich|in person|on[ -]site|face to face/, { format: "praesenz" }],
+  [/vor ort|praesenz|persoenlich|in[ -]person|on[ -]site|face to face/, { format: "praesenz" }],
+  // Negated online ("nicht online", "don't want online courses") means in person; later rules win.
+  [/(nicht|keine?n?|\bno|\bnot|don'?t want|do not want|without)\s+(\w+\s+)?online/, { format: "praesenz" }],
   [/anfaeng|einsteig|ohne vorkenntnis|keine ahnung|neuling|grundlagen|beginner|no prior|no experience|from scratch|basics/, { maxLevel: 0 }],
   [/fortgeschritten|grundkenntnis|intermediate|some experience/, { maxLevel: 1 }],
   [/experte|profi|expert/, { maxLevel: 3 }],
   [/hohenlohe|kuenzelsau|oehringen/, { region: "hohenlohe" }],
   [/heilbronn|neckarsulm/, { region: "heilbronn" }],
+  [/stuttgart/, { region: "stuttgart" }],
 ];
 
 export function mergeFilters(a: Filters, b: Partial<Filters>): Filters {
@@ -139,8 +155,20 @@ export function parseLocal(text: string): Filters {
   const t = umlautless(text);
   let f = emptyFilters();
   for (const [re, patch] of RULES) if (re.test(t)) f = mergeFilters(f, patch);
+  // A stated age beats a guess from words like "daughter" (child) or "Schüler" (teen).
+  const found = ages(t);
+  if (found.length) f = { ...f, audiences: f.audiences.filter((a) => a !== "kinder" && a !== "jugendliche") };
+  for (const age of found) {
+    f = mergeFilters(f, age <= 12 ? { audiences: ["kinder"] } : age <= 17 ? { audiences: ["jugendliche"] } : age >= 65 ? { audiences: ["senioren"], maxLevel: 0 } : {});
+  }
   const words = t.split(/[^a-z0-9-]+/).filter((w) => w.length > 2 && !STOP.has(w));
   return { ...f, keywords: words.slice(0, 6) };
+}
+
+// "12-jährige", "8 year old", "Sohn ist 15", "is 75" – but not durations like "seit 2 Jahren".
+function ages(t: string): number[] {
+  const re = /(?<!\b(?:seit|since|for|vor|nach|in|alle|every) )\b(\d{1,2}) ?-? ?(?:jahre|jaehrig|years?\b|yo\b)|\b(?:ist|is|bin|am|aged?) (\d{1,2})\b/g;
+  return [...t.matchAll(re)].map((m) => Number(m[1] ?? m[2]));
 }
 
 function umlautless(s: string) {

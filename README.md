@@ -1,4 +1,4 @@
-# Learning Compass Heilbronn-Franken (Pilot)
+# Heilbronner Wissenskompass – KI- & Quanten-Ökosystem Heilbronn-Franken (Pilot)
 
 One-Stop-Shop prototype: one entry point for learning, continuing-education and innovation offers in the Heilbronn-Franken region.
 The pilot covers 20 providers / 50 offers from the CSV "KI-Ökosystem" (Stand 20.08.2026).

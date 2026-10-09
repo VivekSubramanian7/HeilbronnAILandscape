@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Datenschutz – Lernkompass Heilbronn-Franken" };
+export const metadata: Metadata = { title: "Datenschutz – Heilbronner Wissenskompass" };
 
 export default function Datenschutz() {
   return (
@@ -11,7 +11,7 @@ export default function Datenschutz() {
 
       <h2>2. Keine Anmeldung, keine Cookies, kein Tracking</h2>
       <p>
-        Sie können den Lernkompass ohne Anmeldung nutzen. Wir setzen keine Cookies und keine Analyse- oder Werbedienste ein.
+        Sie können den Heilbronner Wissenskompass ohne Anmeldung nutzen. Wir setzen keine Cookies und keine Analyse- oder Werbedienste ein.
         Ihre Sprachwahl (Deutsch/Englisch) wird nur lokal in Ihrem Browser gespeichert (localStorage) und nicht an uns übertragen.
       </p>
 

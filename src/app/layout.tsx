@@ -6,8 +6,8 @@ import "./globals.css";
 const sans = Montserrat({ variable: "--font-montserrat", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Lernkompass Heilbronn-Franken",
-  description: "Ein Einstieg zu Lern-, Weiterbildungs- und Innovationsangeboten in der Region Heilbronn-Franken.",
+  title: "Heilbronner Wissenskompass",
+  description: "Das KI- und Quanten-Ökosystem Heilbronn-Franken an einem Ort: Lernen, Weiterbildung, Veranstaltungen, Gründung und Forschung.",
 };
 
 export const viewport: Viewport = { viewportFit: "cover" };

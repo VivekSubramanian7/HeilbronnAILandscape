@@ -4,8 +4,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, Info, List, Map as MapIcon, Moon, RotateCcw, Search, Sparkles, Sun, TriangleAlert } from "lucide-react";
-import { offers, providers, type Audience, type Format, type Region, type Topic } from "@/data/catalog";
-import { emptyFilters, search, type Filters, type Hit } from "@/lib/search";
+import { search, type Filters, type Hit } from "@/lib/search";
+import { ANY, emptyForm, filtersToForm, formToFilters, searchInterpreted, type Form } from "@/lib/form";
 import { dict, type Dict, type Lang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -15,35 +15,6 @@ import events from "@/data/events.json";
 import { cn } from "@/lib/utils";
 
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <Skeleton className="h-[460px] rounded-xl" /> });
-
-const ANY = "any";
-
-// The classic form holds one value per field; "any" means no filter.
-type Form = { audience: string; topic: string; level: string; format: string; region: string; cost: string };
-const emptyForm: Form = { audience: ANY, topic: ANY, level: ANY, format: ANY, region: ANY, cost: ANY };
-
-function formToFilters(f: Form): Filters {
-  return {
-    ...emptyFilters(),
-    audiences: f.audience === ANY ? [] : [f.audience as Audience],
-    topics: f.topic === ANY ? [] : [f.topic as Topic],
-    maxLevel: f.level === ANY ? null : Number(f.level),
-    format: f.format === ANY ? null : (f.format as Format),
-    region: f.region === ANY ? null : (f.region as Region),
-    cost: f.cost === ANY ? null : "kostenlos",
-  };
-}
-
-function filtersToForm(f: Filters): Form {
-  return {
-    audience: f.audiences[0] ?? ANY,
-    topic: f.topics[0] ?? ANY,
-    level: f.maxLevel === null ? ANY : String(f.maxLevel),
-    format: f.format ?? ANY,
-    region: f.region ?? ANY,
-    cost: f.cost ? "kostenlos" : ANY,
-  };
-}
 
 // What the AI understood, as plain labels (shown above the results).
 function describe(f: Filters, t: Dict): string[] {
@@ -111,10 +82,7 @@ export default function OneStop() {
       const res = await fetch("/api/interpret", { method: "POST", body: JSON.stringify({ query: prompt }), signal: ctrl.signal });
       if (!res.ok) { setAiError(true); return; }
       const data = await res.json();
-      let filters: Filters = { ...emptyFilters(), ...data.filters };
-      let hits = search(filters);
-      // AI keywords are guesses; if they rule everything out, fall back to the other filters.
-      if (!hits.length && filters.keywords.length) hits = search((filters = { ...filters, keywords: [] }));
+      const { filters, hits } = searchInterpreted(data.filters);
       setForm(filtersToForm(filters)); // so the user can adjust and re-run a classic search
       show({ hits, via: "ai", filters, aiMode: data.mode });
     } catch (e) {
@@ -141,8 +109,8 @@ export default function OneStop() {
     <>
       <div className="h-1 bg-brand-gradient" aria-hidden />
       <header className="border-b">
-        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
-          <p className="font-bold">{t.brand}</p>
+        <div className="mx-auto flex min-h-14 max-w-3xl py-2 items-center justify-between gap-3 px-4 sm:px-6">
+          <p className="leading-tight font-bold">{t.brand}</p>
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">Pilot</span>
             <Button variant="outline" className="press size-9 p-0" onClick={toggleTheme}>
@@ -160,9 +128,10 @@ export default function OneStop() {
       <main className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
         <section className="pt-8 pb-6 sm:pt-10">
           <div className="rounded-2xl bg-hero-gradient px-6 py-7 text-white sm:px-8 sm:py-9">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase">Heilbronn-Franken</p>
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase">{t.eyebrow}</p>
             <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{t.title}</h1>
-            <p className="mt-2 text-lg">{t.intro(offers.length, providers.length)}</p>
+            <p className="mt-3 text-lg font-bold">{t.pillars}</p>
+            <p className="mt-2 text-lg">{t.intro}</p>
           </div>
           {lang === "de" && <p className="mt-3 text-sm text-muted-foreground">{t.contentNote}</p>}
         </section>
