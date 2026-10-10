@@ -9,10 +9,34 @@ export default function Datenschutz() {
       <h2>1. Verantwortlicher</h2>
       <p>[Name der Organisation, Anschrift, E-Mail] – siehe Impressum.<br />Datenschutzbeauftragte:r: [Name, Kontakt, falls bestellt]</p>
 
-      <h2>2. Keine Anmeldung, keine Cookies, kein Tracking</h2>
+      <h2>2. Keine Anmeldung, keine Cookies</h2>
       <p>
-        Sie können den Heilbronner Wissenskompass ohne Anmeldung nutzen. Wir setzen keine Cookies und keine Analyse- oder Werbedienste ein.
-        Ihre Sprachwahl (Deutsch/Englisch) wird nur lokal in Ihrem Browser gespeichert (localStorage) und nicht an uns übertragen.
+        Sie können den Heilbronner Wissenskompass ohne Anmeldung nutzen. Wir setzen keine Cookies und keine Werbedienste ein.
+        Ihre Sprachwahl (Deutsch/Englisch), Ihre Wahl zwischen hellem und dunklem Modus und ein eventueller Widerspruch gegen die
+        Aufzeichnung werden nur lokal in Ihrem Browser gespeichert (localStorage) und nicht an uns übertragen.
+      </p>
+
+      <h2>2a. Nutzungsanalyse und Sitzungsaufzeichnung (PostHog)</h2>
+      <p>
+        Um den Wissenskompass verständlicher zu machen, werten wir aus, wie die Seite genutzt wird. Dazu nutzen wir PostHog
+        (PostHog Inc., USA). Erfasst werden Seitenaufrufe, Klicks, Scrollbewegungen, die gewählten Suchfilter, die Zahl der Treffer
+        und welche Angebote geöffnet werden. Außerdem wird der Ablauf eines Besuchs als Bildschirmaufzeichnung gespeichert.
+      </p>
+      <p>
+        Nicht erfasst werden: alles, was Sie in Eingabefelder tippen (in der Aufzeichnung unkenntlich gemacht), und der Text, den
+        Sie der KI-Suche geben – von der KI-Suche wird nur übermittelt, welche Filter erkannt wurden. PostHog speichert nichts in
+        Cookies oder im Speicher Ihres Browsers; jeder Besuch wird getrennt betrachtet. Ihre IP-Adresse wird dabei an PostHog übertragen.
+        Die Daten werden über unsere eigene Domain an PostHog weitergeleitet.
+      </p>
+      <p>
+        Rechtsgrundlage: [Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse an einer verständlichen, funktionierenden Suche;
+        rechtlich prüfen lassen, ob für Sitzungsaufzeichnungen eine Einwilligung erforderlich ist]. Übermittlung in die USA:
+        [EU-US Data Privacy Framework – Zertifizierung von PostHog prüfen / Standardvertragsklauseln; Auftragsverarbeitungsvertrag
+        mit PostHog abschließen]. Speicherdauer: [gemäß Einstellung im PostHog-Projekt, z. B. 30 Tage für Aufzeichnungen].
+      </p>
+      <p>
+        Widerspruch: Über den Link „Aufzeichnung deaktivieren“ unten auf der Startseite beenden Sie die Erfassung sofort; Ihre
+        Entscheidung wird in Ihrem Browser gespeichert und bei künftigen Besuchen beachtet.
       </p>
 
       <h2>3. Hosting</h2>

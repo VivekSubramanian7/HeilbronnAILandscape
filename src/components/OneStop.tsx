@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import posthog from "posthog-js";
 import { ExternalLink, Info, List, Map as MapIcon, Moon, RotateCcw, Search, Sparkles, Sun, TriangleAlert } from "lucide-react";
 import { search, type Filters, type Hit } from "@/lib/search";
 import { ANY, emptyForm, filtersToForm, formToFilters, searchInterpreted, type Form } from "@/lib/form";
@@ -58,18 +59,33 @@ export default function OneStop() {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch {}
+    posthog.capture("theme_toggled", { theme: next });
+  }
+
+  // Footer opt-out from recording (read by instrumentation-client.ts on the next visit).
+  const recordingOff = useSyncExternalStore(noop, () => readOptOut(), () => false);
+  const [, rerender] = useState(0);
+  function stopRecording() {
+    posthog.capture("recording_opted_out");
+    posthog.opt_out_capturing();
+    posthog.stopSessionRecording();
+    try { localStorage.setItem("noRecording", "1"); } catch {}
+    rerender((n) => n + 1);
   }
 
   const set = (k: keyof Form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
   function show(r: Result) {
+    if (!r.hits.length) posthog.capture("no_results", { via: r.via });
     setResult(r);
     setView("list");
     requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
   function searchFilters() {
-    show({ hits: search(formToFilters(form)), via: "filters" });
+    const hits = search(formToFilters(form));
+    posthog.capture("search_submitted", { ...form, result_count: hits.length });
+    show({ hits, via: "filters" });
   }
 
   async function searchAI() {
@@ -78,11 +94,20 @@ export default function OneStop() {
     const ctrl = (aiAbort.current = new AbortController());
     setAiLoading(true);
     setAiError(false);
+    const started = performance.now();
     try {
       const res = await fetch("/api/interpret", { method: "POST", body: JSON.stringify({ query: prompt }), signal: ctrl.signal });
-      if (!res.ok) { setAiError(true); return; }
+      if (!res.ok) { setAiError(true); posthog.capture("ai_search_failed", { status: res.status }); return; }
       const data = await res.json();
       const { filters, hits } = searchInterpreted(data.filters);
+      // Only the understood filters are sent – never the typed text. Keywords are words copied from that text
+      // (they can be a name or a health detail), so only their number goes out.
+      const { keywords, ...understood } = filters;
+      posthog.capture("ai_search_completed", {
+        mode: data.mode, ...understood, keyword_count: keywords.length,
+        keywords_dropped: keywords.length < (data.filters.keywords?.length ?? 0),
+        result_count: hits.length, duration_ms: Math.round(performance.now() - started),
+      });
       setForm(filtersToForm(filters)); // so the user can adjust and re-run a classic search
       show({ hits, via: "ai", filters, aiMode: data.mode });
     } catch (e) {
@@ -118,7 +143,7 @@ export default function OneStop() {
               <span className="sr-only dark:hidden">{t.toDark}</span><span className="hidden dark:sr-only dark:block">{t.toLight}</span>
             </Button>
             <Button variant="outline" className="press h-9 px-3" lang={lang === "de" ? "en" : "de"} aria-label={t.switchLabel}
-              onClick={() => setLang(lang === "de" ? "en" : "de")}>
+              onClick={() => { posthog.capture("language_switched", { to: lang === "de" ? "en" : "de" }); setLang(lang === "de" ? "en" : "de"); }}>
               {t.switchTo}
             </Button>
           </div>
@@ -196,7 +221,7 @@ export default function OneStop() {
                 )}
               </div>
               {result && result.hits.length > 0 && !aiLoading && (
-                <Button variant="outline" className="press h-11 gap-2 px-4 text-base" onClick={() => setView(view === "list" ? "map" : "list")}>
+                <Button variant="outline" className="press h-11 gap-2 px-4 text-base" onClick={() => { posthog.capture("view_toggled", { view: view === "list" ? "map" : "list" }); setView(view === "list" ? "map" : "list"); }}>
                   {view === "list" ? <><MapIcon className="size-4" aria-hidden /> {t.mapView}</> : <><List className="size-4" aria-hidden /> {t.listView}</>}
                 </Button>
               )}
@@ -218,7 +243,7 @@ export default function OneStop() {
             ) : (
               <ul className="mt-6 space-y-4">
                 {result!.hits.map((h, i) => (
-                  <OfferRow key={h.offer.id} t={t} hit={h} index={i} />
+                  <OfferRow key={h.offer.id} t={t} hit={h} index={i} via={result!.via} />
                 ))}
               </ul>
             )}
@@ -230,6 +255,8 @@ export default function OneStop() {
         <nav className="mx-auto flex max-w-3xl gap-6 px-4 py-6 text-sm sm:px-6" aria-label={t.imprint}>
           <Link href="/impressum" className="underline underline-offset-4 hover:text-primary">{t.imprint}</Link>
           <Link href="/datenschutz" className="underline underline-offset-4 hover:text-primary">{t.privacy}</Link>
+          {recordingOff ? <span className="text-muted-foreground">{t.recordingOff}</span>
+            : <button type="button" onClick={stopRecording} className="underline underline-offset-4 hover:text-primary">{t.stopRecording}</button>}
         </nav>
       </footer>
     </>
@@ -292,7 +319,7 @@ function UpcomingEvents({ t, offerId, color }: { t: Dict; offerId: string; color
         <span className="text-[0.7rem] font-semibold uppercase">{fmt(e.date, { month: "short" })}</span>
       </time>
       <div className="min-w-0 self-center">
-        <a href={e.url} target="_blank" rel="noopener noreferrer" className="font-semibold leading-snug underline-offset-4 hover:text-primary hover:underline">
+        <a href={e.url} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture("event_date_clicked", { offer_id: offerId, date: e.date })} className="font-semibold leading-snug underline-offset-4 hover:text-primary hover:underline">
           {e.title}<span className="sr-only"> {t.newWindow}</span>
         </a>
         {(e.time || e.location) && (
@@ -307,7 +334,7 @@ function UpcomingEvents({ t, offerId, color }: { t: Dict; offerId: string; color
       <h4 className="text-sm font-bold">{t.upcoming}</h4>
       <ul className="divide-y">{next.slice(0, SHOWN).map(row)}</ul>
       {next.length > SHOWN && (
-        <details className="group">
+        <details className="group" onToggle={(ev) => ev.currentTarget.open && posthog.capture("more_dates_opened", { offer_id: offerId })}>
           <summary className="flex min-h-11 cursor-pointer list-none items-center border-t text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">{t.moreDates(next.length - SHOWN)}</span>
             <span className="hidden group-open:inline">{t.fewerDates}</span>
@@ -326,7 +353,7 @@ function UpcomingEvents({ t, offerId, color }: { t: Dict; offerId: string; color
 }
 
 // Card like the flyer's numbered sections: header bar takes the next step of the colour stream.
-function OfferRow({ t, hit, index }: { t: Dict; hit: Hit; index: number }) {
+function OfferRow({ t, hit, index, via }: { t: Dict; hit: Hit; index: number; via: Result["via"] }) {
   const { offer: o, provider: p } = hit;
   const issues = [...(o.issues ?? []), ...p.issues];
   const region = o.format === "online" ? "online" : (o.region ?? p.region);
@@ -348,7 +375,8 @@ function OfferRow({ t, hit, index }: { t: Dict; hit: Hit; index: number }) {
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           <Button asChild variant="outline" className="press h-11 gap-2 px-4 text-base">
-            <a href={o.url ?? p.url} target="_blank" rel="noopener noreferrer">
+            <a href={o.url ?? p.url} target="_blank" rel="noopener noreferrer"
+              onClick={() => posthog.capture("offer_clicked", { offer_id: o.id, provider_id: p.id, rank: index + 1, via })}>
               {t.viewOffer} <ExternalLink className="size-4" aria-hidden /><span className="sr-only">{t.newWindow}</span>
             </a>
           </Button>
@@ -365,4 +393,9 @@ function OfferRow({ t, hit, index }: { t: Dict; hit: Hit; index: number }) {
       </div>
     </li>
   );
+}
+
+const noop = () => () => {};
+function readOptOut() {
+  try { return localStorage.getItem("noRecording") === "1"; } catch { return false; }
 }

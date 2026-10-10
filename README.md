@@ -22,6 +22,8 @@ npm run dev
 
 Optional: put `OPENAI_API_KEY=...` (uses `gpt-5.4-mini`) or `AI_GATEWAY_API_KEY=...` in `.env.local` to turn on AI interpretation.
 
+Optional: put `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=phc_...` (PostHog US Cloud project) in `.env.local` and in the hosting environment to turn on usage analytics and session recording. Without it nothing is sent. Events go through `/ingest` (rewrites in `next.config.ts`); typed text is masked and the AI search text is never sent. Visitors can opt out via the footer link.
+
 ## Upcoming events
 
 ```bash
