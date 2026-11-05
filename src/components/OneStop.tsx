@@ -252,11 +252,14 @@ export default function OneStop() {
       </main>
 
       <footer className="border-t">
-        <nav className="mx-auto flex max-w-3xl gap-6 px-4 py-6 text-sm sm:px-6" aria-label={t.imprint}>
+        <nav className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-6 text-sm sm:px-6" aria-label={t.imprint}>
           <Link href="/impressum" className="underline underline-offset-4 hover:text-primary">{t.imprint}</Link>
           <Link href="/datenschutz" className="underline underline-offset-4 hover:text-primary">{t.privacy}</Link>
           {recordingOff ? <span className="text-muted-foreground">{t.recordingOff}</span>
             : <button type="button" onClick={stopRecording} className="underline underline-offset-4 hover:text-primary">{t.stopRecording}</button>}
+          <Link href="/quellen" className="group -my-3 ml-auto inline-flex min-h-11 items-center">
+            <span className="rounded-md border px-2.5 py-1 text-xs font-medium group-hover:text-primary">{t.sources}</span>
+          </Link>
         </nav>
       </footer>
     </>

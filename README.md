@@ -30,7 +30,13 @@ Optional: put `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=phc_...` (PostHog US Cloud proj
 npm run events
 ```
 
-Reads each provider's events page (`scripts/scrape-events.mts`) and writes `src/data/events.json`. The AI only extracts: an event is kept only if its title and date appear on the page, and its link only if it sits next to the title. Results show the next three dates once per provider, with the page and check date. Re-run it regularly (e.g. nightly).
+Reads each provider's events page (list: `src/data/sources.ts`) and writes `src/data/events.json`. The AI only extracts: an event is kept only if its title and date appear on the page, and its link only if it sits next to the title. Results show the next three dates once per provider, with the page and check date. Re-run it regularly (e.g. nightly).
+
+## Sources page
+
+The small **Quellen** button in the footer opens `/quellen`: after a password it lists every provider and offer with its tags, topics, target groups, link, the pages the scraper reads, the last check date and the number of upcoming events. It reads the same data the app and the scraper use, so it cannot drift from them.
+
+Put `SOURCES_PASSWORD=...` in `.env.local` and in the hosting environment. Without it the page stays locked. The password is checked on the server (`/api/sources`), with 10 wrong tries per visitor per 10 minutes. It keeps this view private, not the data: offers and tags are already in the site's public JavaScript.
 
 ## Deploy to Vercel
 
