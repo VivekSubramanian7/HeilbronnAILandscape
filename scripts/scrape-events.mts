@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { aiModel } from "../src/lib/ai.ts";
+import { pageText } from "./page-text.mts";
 
 // Offer id → pages to read. First link per offer comes from LernKompass_Daten_20261007.ods (institute + link per offer);
 // later links are the providers' dedicated event pages, kept from the earlier per-provider list.
@@ -62,20 +63,6 @@ const schema = z.object({
 });
 
 const MONTHS = ["januar|january|jan", "februar|february|feb", "märz|maerz|march|mär|mar", "april|apr", "mai|may", "juni|june|jun", "juli|july|jul", "august|aug", "september|sept|sep", "oktober|october|okt|oct", "november|nov", "dezember|december|dez|dec"];
-
-// Page text with links kept inline, so the model can cite them.
-function pageText(html: string, base: string) {
-  const links = new Set<string>();
-  const text = html
-    .replace(/<(script|style|noscript|svg|head)[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<a\b[^>]*href="([^"#][^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
-      try { const u = new URL(href.replace(/&amp;/g, "&"), base).href; links.add(u); return ` ${inner} (link: ${u}) `; } catch { return inner; }
-    })
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, "&").replace(/&#8211;|&ndash;/g, "–").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
-    .replace(/\s+/g, " ");
-  return { text, links };
-}
 
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
