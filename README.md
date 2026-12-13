@@ -52,3 +52,7 @@ On Vercel the AI Gateway authenticates via OIDC automatically. No key is needed 
 
 `src/data/catalog.ts`. Values are normalised from the CSV only; uncertain values are listed in `issues` and shown to users, never guessed.
 Not yet available: dates matched to individual offers (events are per provider), gender filter beyond the "Frauen" target group, and automatic sync with provider websites.
+
+## Angebotsfinder
+
+Uli's Angebotsfinder is served at `/finder` (`public/finder`, route in `next.config.ts`); its data lives in Supabase (`supabase/`).
