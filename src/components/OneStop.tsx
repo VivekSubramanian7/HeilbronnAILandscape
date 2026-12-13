@@ -159,6 +159,11 @@ export default function OneStop() {
             <p className="mt-2 text-lg">{t.intro}</p>
           </div>
           {lang === "de" && <p className="mt-3 text-sm text-muted-foreground">{t.contentNote}</p>}
+          {/* Uli's Angebotsfinder is a static page (public/finder), so a plain link, not next/link */}
+          <a href="/finder" className="mt-3 inline-block py-2.5 font-semibold text-primary underline underline-offset-4 hover:no-underline"
+            onClick={() => posthog.capture("finder_opened")}>
+            {t.finder} <span aria-hidden>→</span>
+          </a>
         </section>
 
         {/* Classic search */}
