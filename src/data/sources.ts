@@ -42,3 +42,13 @@ export const SOURCES: Record<string, string[]> = {
   startupcity: ["https://startupcity-heilbronn.de/events/"],
   woment: ["https://www.cosmos-hn.de/veranstaltungen/"],
 };
+
+// Angebotsfinder: pilot offer id → Uli's AngebotID. scripts/finder-events.mts reads these offers' SOURCES pages
+// nightly and writes the events into Supabase. An offer missing here has no matching Angebot in the finder.
+export const FINDER_OFFERS: Record<string, number> = {
+  "vhs-ki-gespraeche": 76, "vhs-kurse": 76, "exp-mitmachen": 0, "exp-ki-pavillon": 1, "exp-jfz-kurse": 2, stabi: 77,
+  "kic-kurse": 46, "kic-weiterbildung": 46, "kic-hub-regional": 47, "aim-paedagogen": 11, "aim-kinder": 11, "aim-eltern": 11,
+  "hhn-studium": 23, "hhn-jugend": 24, "hhn-schulen": 25, "senioren-weiterbildung": 21, "senioren-beratung": 78,
+  "tum-events": 5, "tum-ai-pioneers": 6, "aai-online": 55, "aai-praesenz": 55, "aai-meetup": 55, "fh-quanten": 66,
+  "42": 79, "uih-workshops": 49, "hoh-kinder": 73, "hoh-weiterbildung": 73, aitraqc: 59, startupcity: 53, woment: 31,
+};

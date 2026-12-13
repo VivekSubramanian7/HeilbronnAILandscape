@@ -9,7 +9,8 @@
     "lint": "eslint",
     "events": "node --env-file=.env.local scripts/scrape-events.mts",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/register.mjs --test \"tests/*.test.ts\"",
-    "test:ai": "node --env-file=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/register.mjs scripts/eval-ai.mts"
+    "test:ai": "node --env-file=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/register.mjs scripts/eval-ai.mts",
+    "finder-events": "node --env-file-if-exists=.env.local scripts/finder-events.mts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.83",
@@ -35,6 +36,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.6",
+    "playwright": "^1.66.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<!-- Konzeptions-/Testphase (30.11.2026): Suchmaschinen aussperren. Zum Freigeben diese Kommentarzeile und die naechste Zeile loeschen. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angebotsfinder</title>
+<link rel="manifest" href="/finder/manifest.json">
+<meta name="theme-color" content="#1f4e9c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Angebotsfinder">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/finder/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/finder/icon-192.png">
+<script>
+  // Farbschema der Leseversion (Kundenversion): gleiche Erkennung wie LESEVERSION weiter unten
+  (function () {
+    var q = location.search, web = /^https?:$/.test(location.protocol) && ["localhost", "127.0.0.1"].indexOf(location.hostname) < 0;
+    var lese = /[?&]pflege\b/.test(q) ? false : /[?&]lese\b/.test(q) ? true : web;
+    if (lese) document.documentElement.classList.add("lese-farben");
+    var DESIGN_NEU = true;   // Design „frisch & farbig“ (01.12.2026), nur Leseversion – false = bisheriges Aussehen; ?altdesign = bisheriges Aussehen zum Vergleich
+    if (lese && DESIGN_NEU && !/[?&]altdesign\b/.test(q)) document.documentElement.classList.add("design-neu");
+    // Spalten im Filterbereich (02.12.2026): Handy (bis 640 px) und Tablet (Touch-Gerät ab 641 px). PC unverändert 3.
+    var FILTER_SPALTEN_HANDY = 1;    // 1 oder 2 (bis 02.12.: 2)
+    var FILTER_SPALTEN_TABLET = 2;   // 2 oder 3 (bis 02.12.: 3; seit 02.12.: 2); zum Ausprobieren ohne Änderung: ?tablet2 bzw. ?tablet3
+    var fsT = /[?&]tablet2\b/.test(q) ? 2 : /[?&]tablet3\b/.test(q) ? 3 : FILTER_SPALTEN_TABLET;
+    document.documentElement.classList.add("fs-handy-" + FILTER_SPALTEN_HANDY, "fs-tablet-" + fsT);
+  })();
+</script>
+<style>
+  :root {
+    --ink: #1c2b28;
+    --paper: #f6f4ee;
+    --panel: #ffffff;
+    --forest: #27463f;
+    --forest-dark: #1a322d;
+    --gold: #b8853a;
+    --gold-dark: #96691f;
+    --line: #d8d3c4;
+    --muted: #6b6558;
+    --danger: #a3432f;
+    --radius: 10px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;  /* serifenlos seit 05.11.2026 (vorher Iowan Old Style/Georgia) */
+  }
+
+  body {
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+    min-height: 100%;
+  }
+
+  h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 650; letter-spacing: -0.01em; margin: 0; }
+
+  .ui-label, button, select, input, .chip, .meta {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background: linear-gradient(90deg, #1f4e9c 0%, #b3263a 100%);
+    color: #ffffff;
+    padding: calc(18px + var(--safe-top)) 20px 18px;
+    padding-top: calc(18px + var(--safe-top));
+  }
+  header .inner { max-width: 980px; margin: 0 auto; }
+  header h1 { font-size: 1.7rem; letter-spacing: 0.01em; }
+  header h1 .h1-zusatz { font-size: 0.55em; font-weight: 500; letter-spacing: 0; opacity: 0.92; white-space: nowrap; }   /* Zusatz rechts neben „Angebotsfinder“ (14.11.2026) */
+  @media (max-width: 520px) { header h1 .h1-zusatz { display: block; white-space: normal; margin-top: 2px; } }
+  header p { margin: 4px 0 0; color: rgba(255,255,255,0.88); font-size: 0.95rem; }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+
+  /* ---------- Load panel ---------- */
+  .load-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .load-panel .status { font-size: 0.92rem; color: var(--muted); }
+  .load-panel .status strong { color: var(--ink); }
+
+  .btn {
+    appearance: none;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+    transition: transform 0.08s ease, filter 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: linear-gradient(90deg, #1f4e9c 0%, #b3263a 100%); color: #ffffff; border: none; }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-secondary { background: transparent; color: var(--forest); border: 1.5px solid var(--forest); }
+  .btn-secondary:hover { background: rgba(39,70,63,0.06); }
+  .btn-text { background: none; color: var(--forest); font-weight: 600; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; }
+
+  input[type="file"] { display: none; }
+
+  /* ---------- Filters ---------- */
+  .filters {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .filters h2 { font-size: 1.1rem; margin-bottom: 14px; color: var(--forest-dark); }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 640px) {
+    .filter-grid { grid-template-columns: repeat(2, 1fr); }
+    html.fs-handy-1 .filter-grid { grid-template-columns: 1fr; gap: 12px; }   /* FILTER_SPALTEN_HANDY */
+  }
+  @media (min-width: 641px) and (pointer: coarse) {
+    html.fs-tablet-2 .filter-grid { grid-template-columns: repeat(2, 1fr); }   /* FILTER_SPALTEN_TABLET */
+  }
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field .ext-check { display: flex; align-items: flex-start; gap: 7px; margin-top: 6px; font-size: 0.82rem; font-weight: 400; color: var(--muted); cursor: pointer; line-height: 1.3; }
+  .field .ext-check input { width: 17px; height: 17px; flex: none; margin: 0; accent-color: var(--forest); }
+  .field .ext-check.inactive { display: none; }
+  .field.ext-zu .ext-check { display: none; }   /* eingeklappt (ERWEITERT_EINKLAPPEN) */
+  .ext-btn { flex: none; margin-left: auto; width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed var(--line); background: none; color: var(--forest); font-size: 1.05rem; font-weight: 700; line-height: 1; padding: 0; cursor: pointer; }
+  .ext-btn[aria-expanded="true"] { border-style: solid; border-color: var(--forest); }
+  .ext-btn.ext-btn-an { background: var(--forest); border-color: var(--forest); color: #fff; }
+  .field.field-nm .label-row label, .field.field-nm select { font-style: italic; }   /* n:m-Filter kursiv */
+  .field select option.facette-null { color: #9aa0a6; }   /* Facettensuche: Werte ohne Treffer */
+  /* Kurzbeschreibungen der Filter (ⓘ) */
+  .filters-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filters-head h2 { margin-bottom: 0; }
+  .info-all { background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; color: var(--forest); cursor: pointer; }
+  .info-all[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+  .field .label-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+  .field .label-row label { margin-bottom: 0; }
+  .info-btn { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); background: none; color: var(--forest); font-size: 0.85rem; font-weight: 700; line-height: 1; cursor: pointer; padding: 0; }
+  .info-btn[aria-expanded="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+  .filter-hint { font-size: 0.82rem; line-height: 1.35; color: var(--ink); background: var(--paper); border-left: 3px solid var(--gold); border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; }
+  .filter-hint-all { grid-column: 1 / -1; }
+  select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+  select:focus, .btn:focus-visible, button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 1px;
+  }
+
+  /* Suchhilfe „Was suchen Sie?“ (Prototyp 11.11.2026) */
+  .suchhilfe { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .suchhilfe > label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .suchhilfe .sh-sub { font-weight: 400; }
+  .suchhilfe .sh-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .suchhilfe .sh-knoepfe { display: flex; gap: 8px; flex: 0 0 auto; flex-wrap: nowrap; }   /* „Filter setzen“ + „Zurücksetzen“ (RESET_OBEN) bleiben zusammen */
+  .filter-actions[hidden] { display: none; }
+  @media (max-width: 640px) {   /* Handy: beide Knöpfe teilen sich die Zeile unter dem Suchfeld; bei sehr schmalen Geräten untereinander */
+    .suchhilfe .sh-knoepfe.mit-reset { flex: 1 1 100%; flex-wrap: wrap; }
+    .suchhilfe .sh-knoepfe.mit-reset .btn { flex: 1 1 0; white-space: nowrap; }
+    html.design-neu .suchhilfe .sh-knoepfe.mit-reset .btn { padding-left: 12px; padding-right: 12px; }
+  }
+  .suchhilfe input[type="search"] { flex: 1 1 260px; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; font-size: 1rem; color: var(--ink); font-family: inherit; }
+  .suchhilfe input[type="search"]:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .sh-result { margin-top: 10px; font-size: 0.86rem; line-height: 1.45; color: var(--ink); }
+  .sh-line { margin: 4px 0; }
+  .sh-lbl { font-weight: 600; }
+  .sh-chip { display: inline-block; margin: 2px 4px 2px 0; padding: 3px 9px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+  .sh-q { color: var(--muted); }
+  .sh-note { color: var(--muted); }
+  .sh-hint { color: var(--muted); font-style: italic; font-size: 0.82rem; }
+  .null-hilfe { margin-top: 14px; text-align: left; display: inline-block; font-size: 0.9rem; }
+  .null-hilfe .nh-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
+  .null-hilfe button { font-size: 0.85rem; padding: 6px 12px; min-height: 0; }
+  .filter-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Results ---------- */
+  .results-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .results-head h2 { font-size: 1.1rem; color: var(--forest-dark); }
+  /* Ergebnis-Kopf bleibt beim Herunterscrollen oben stehen (12.11.2026); Karten laufen darunter weg.
+     Rückbau: diesen Block löschen. */
+  .results-head {
+    position: -webkit-sticky; position: sticky;
+    top: var(--safe-top);
+    z-index: 20;                      /* unter dem Pop-up (z-index 50) */
+    background: var(--paper);         /* deckt die darunter weglaufenden Karten ab (beide Farbschemata) */
+    padding: 8px 0;
+    margin-bottom: 4px;
+    transition: box-shadow 0.15s ease;
+  }
+  .results-head .rh-hinweis { flex-basis: 100%; margin: 0; }
+  .results-head .rh-hinweis[hidden] { display: none; }
+  .results-head.stuck { box-shadow: 0 6px 8px -6px rgba(0,0,0,0.25); }
+  .results-count { font-size: 0.9rem; color: var(--muted); font-family: -apple-system, sans-serif; }
+
+  .result-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .result-card:hover { background: #fbfaf5; border-left-color: var(--forest); }
+  .result-card h3 { font-size: 1.05rem; color: var(--ink); margin-bottom: 4px; }
+  /* Nummer rechts auf der Karte (13.11.2026, Schalter NR_KOMPAKT) */
+  .result-card h3.h3-nr-rechts { display: flex; align-items: flex-start; gap: 10px; }
+  .result-card h3.h3-nr-rechts .h3-name { flex: 1; min-width: 0; }
+  .nr.nr-rechts { flex: none; margin: 2px 0 0 auto; font-size: 0.68rem; font-weight: 600; padding: 0 5px; opacity: 0.85; vertical-align: 0; }
+  /* Website auf der Ergebniskarte (04.11.2026; abschaltbar über SHOW_WEBSITE_ON_CARDS) */
+  .result-card .card-web { font-size: 0.85rem; font-family: -apple-system, "Segoe UI", sans-serif; margin: -2px 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .result-card .card-web a { color: var(--forest); text-decoration: underline; text-underline-offset: 2px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* Knopf „Details ›“ rechts neben der Website (09.11.2026) – öffnet die Detailansicht; Abstand zur Website gegen Fehltippen */
+  .result-card .card-web { display: flex; align-items: center; gap: 16px; justify-content: space-between; margin: 0 0 6px; }
+  .card-details-btn { flex: none; font: 600 0.85rem -apple-system, "Segoe UI", sans-serif; padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--forest); background: transparent; color: var(--forest); cursor: pointer; }
+  .card-details-btn:hover { background: var(--forest); color: #fff; }
+  .result-card .desc {
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-family: -apple-system, sans-serif;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .result-card .tags {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 0.76rem;
+    padding: 3px 9px;
+    border-radius: 100px;
+    background: #eef1e9;
+    color: var(--forest-dark);
+    border: 1px solid #dde3d4;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-family: -apple-system, sans-serif;
+  }
+  .empty-state .big { font-size: 1.1rem; color: var(--ink); margin-bottom: 6px; font-family: inherit; font-weight: 600; }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,24,20,0.55);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 14px;
+    overflow-y: auto;
+    z-index: 50;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--panel);
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    padding: 0;
+    margin-top: calc(10px + var(--safe-top));
+    overflow: hidden;
+  }
+  .modal-head {
+    background: linear-gradient(90deg, #1f4e9c 0%, #b3263a 100%) !important;
+    background: var(--forest);
+    color: #f1ece0;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .modal-head h3 { font-size: 1.25rem; }
+  .modal-close {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #f1ece0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .modal-body { padding: 20px 22px 24px; }
+  .detail-row { margin-bottom: 14px; }
+  .detail-row .dl { font-size: 0.78rem; font-weight: 600; color: var(--muted); font-family: -apple-system, sans-serif; margin-bottom: 2px; }
+  .detail-row .dv { font-size: 0.97rem; line-height: 1.5; font-family: -apple-system, sans-serif; white-space: pre-wrap; }
+  .detail-row .dv a { color: var(--forest-dark); }
+  .detail-row .dv.empty { color: var(--muted); font-style: italic; }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .hidden { display: none !important; }
+
+  /* ---------- Bearbeitungsmodus ---------- */
+  .btn-danger { background: transparent; color: var(--danger); border: 1.5px solid var(--danger); }
+  .btn-danger:hover { background: rgba(163,67,47,0.06); }
+  .btn-save-db.dirty { background: var(--danger); color: #fff; }
+  .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .modal-actions .spacer { flex: 1; }
+  .edit-form .fgroup { margin-bottom: 14px; }
+  .edit-form .fgroup > label, .edit-form .fgroup > .glabel { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; font-family: -apple-system, "Segoe UI", sans-serif; }
+  .edit-form input[type="text"], .edit-form textarea {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px;
+    font-size: 0.98rem; color: var(--ink); background: #fff; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .edit-form textarea { min-height: 70px; resize: vertical; line-height: 1.45; }
+  .edit-form input:focus, .edit-form textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .edit-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .edit-form .row2 { grid-template-columns: 1fr; } }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .checks label {
+    display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; min-height: 40px;
+    border: 1.5px solid var(--line); border-radius: 100px; background: #fff; cursor: pointer;
+    font-size: 0.9rem; font-family: -apple-system, "Segoe UI", sans-serif; user-select: none;
+  }
+  .checks label:has(input:checked) { background: #eef1e9; border-color: var(--forest); color: var(--forest-dark); font-weight: 600; }
+  .checks input { width: 18px; height: 18px; accent-color: var(--forest); margin: 0; }
+  .form-hint { font-size: 0.85rem; color: var(--muted); font-family: -apple-system, sans-serif; margin: -4px 0 14px; }
+  .pair-box { background: #f7f6f0; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 2px; margin-bottom: 14px; }
+  .pair-box .pair-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--forest); font-family: -apple-system, "Segoe UI", sans-serif; margin-bottom: 10px; }
+  .ki-box { border: 1.5px dashed #6b7fb8; background: #f2f4fa; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+  .ki-box .pair-title { color: #1f4e9c; }
+  .ki-box .ki-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ki-box textarea { width: 100%; min-height: 120px; margin-top: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; padding: 8px; border: 1.5px solid var(--line); border-radius: 8px; }
+  .ki-msg { margin-top: 10px; font-size: 0.88rem; font-family: -apple-system, "Segoe UI", sans-serif; line-height: 1.45; }
+  .ki-msg.ok { color: #1f6b3a; } .ki-msg.err { color: var(--danger); }
+  .ki-msg ul { margin: 6px 0 0 18px; padding: 0; }
+  .ki-sugg { margin-top: 6px; padding: 8px 10px; background: #eef2fb; border-left: 3px solid #1f4e9c; border-radius: 6px; font-size: 0.88rem; font-family: -apple-system, "Segoe UI", sans-serif; }
+  .ki-sugg .txt { white-space: pre-wrap; margin: 3px 0 6px; color: var(--ink); }
+  .ki-sugg button { font-size: 0.82rem; padding: 4px 10px; min-height: 30px; margin-right: 6px; border-radius: 6px; border: 1px solid #1f4e9c; background: #fff; color: #1f4e9c; cursor: pointer; }
+  .ki-sugg button.primary { background: #1f4e9c; color: #fff; }
+  .checks label.ki-proposed { outline: 2px solid #1f4e9c; outline-offset: 1px; }
+  .ki-filled { background: #f2f6ff !important; }
+  .offline-status { font-size: 0.85rem; color: var(--muted); margin-top: -4px; }
+  .offline-status:empty { display: none; }
+  .offline-status .ok { color: #1f6b3a; font-weight: 600; }
+  .ki-box-t { margin-top: 4px; margin-bottom: 12px; }
+  .ki-sugg label.tchk input[type="radio"] { width: 17px; height: 17px; }
+  .termin-chip { background: #eaf0fb; border-color: #c9d6f0; color: #1f4e9c; }
+  .termin-list { display: flex; flex-direction: column; gap: 8px; }
+  .termin-row { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.92rem; line-height: 1.45; }
+  .termin-row .when { font-weight: 700; color: #1f4e9c; }
+  .termin-row .meta { color: var(--muted); font-size: 0.85rem; }
+  .termin-row a { color: #1f4e9c; }
+  /* Termine direkt auf der Ergebniskarte (NEU 06.11.2026; Umschalter „Termine auf den Karten“, Einstellungen TERMINE_AUF_KARTEN_…) */
+  .results-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .termin-toggle { background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; color: var(--forest); cursor: pointer; font-family: -apple-system, "Segoe UI", sans-serif; }
+  .termin-toggle[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+  /* zwei Umschalter „📅 Termine“ und „🔗 Links“ (17.11.2026): bleiben immer nebeneinander, auch am Handy */
+  .rt-knoepfe { display: inline-flex; flex-wrap: nowrap; gap: 6px; white-space: nowrap; }
+  .rt-knoepfe .termin-toggle[hidden] { display: none; }
+  .card-termine { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.88rem; line-height: 1.4; }
+  .card-termine .ct-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 0 10px; padding: 3px 0; }
+  .card-termine .ct-when { font-weight: 700; color: #1f4e9c; white-space: nowrap; }
+  .card-termine .ct-what a { color: #1f4e9c; text-decoration: underline; text-underline-offset: 2px; }
+  .card-termine .ct-meta { color: var(--muted); font-size: 0.82rem; }
+  .card-termine .ct-more, .card-termine .ct-none { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+  @media (max-width: 640px) { .card-termine .ct-row { grid-template-columns: 1fr; } }
+  .termin-hinweis { color: var(--muted); font-size: 0.82rem; font-style: italic; margin: 0 0 10px; }
+  /* vorübergehend: Webadresse des Termins sichtbar (Schalter TERMIN_LINK_ANZEIGEN) */
+  .termin-url { font-family: ui-monospace, Consolas, monospace; font-size: 0.74rem; color: var(--muted); overflow-wrap: anywhere; margin-top: 1px; }
+  .termin-url a { color: var(--muted); }
+  .ted { border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 8px; }
+  .ted.ki-new { border-color: #1f4e9c; box-shadow: 0 0 0 1px #1f4e9c inset; }
+  .ted.past { opacity: 0.6; }
+  .ted summary { cursor: pointer; padding: 10px 12px; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.92rem; list-style: none; display: flex; gap: 8px; align-items: center; }
+  .ted summary::before { content: "▸"; color: var(--muted); }
+  .ted[open] summary::before { content: "▾"; }
+  .ted .ted-body { padding: 4px 12px 12px; }
+  .ted .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .ted .row3 { grid-template-columns: 1fr; } }
+  .edit-form input[type="date"], .edit-form input[type="time"], .edit-form .ted select {
+    width: 100%; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; font-size: 0.95rem; background: #fff; color: var(--ink);
+  }
+  .ki-sugg label.tchk { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; cursor: pointer; }
+  .ki-sugg label.tchk input { margin-top: 3px; width: 17px; height: 17px; accent-color: #1f4e9c; }
+  .nr { display: inline-block; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.78rem; font-weight: 700; color: var(--muted); background: #f1efe7; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; margin-right: 8px; vertical-align: 2px; font-variant-numeric: tabular-nums; }
+  .nr-head { display: block; width: fit-content; margin: 0 0 6px; background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.35); color: #fff; }
+  .warn-chip { background: #fbeee9; border-color: #efcfc5; color: var(--danger); }
+  .zv-chip { background: #fdf3e1; border-color: #ecd6ae; color: #7a5413; }
+  .zv-check { display: inline-flex; align-items: center; gap: 8px; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.95rem; cursor: pointer; margin: 2px 0 14px; }
+  .zv-check input { width: 18px; height: 18px; accent-color: var(--forest); }
+  /* ---------- Sammelimport Termine ---------- */
+  .si-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 4px 0 10px; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.92rem; }
+  .si-group { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--forest); font-family: -apple-system, "Segoe UI", sans-serif; margin: 16px 0 8px; }
+  .si-item { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.92rem; line-height: 1.45; }
+  .si-item.warn { border-left: 4px solid var(--danger); }
+  .si-item.unl { background: #fdf8f6; }
+  .si-chk { display: flex; gap: 10px; align-items: center; font-weight: 600; cursor: pointer; }
+  .si-chk input { width: 20px; height: 20px; accent-color: var(--forest); flex-shrink: 0; }
+  .si-sub { margin-left: 30px; }
+  .si-counts { color: var(--muted); }
+  .si-counts .si-n { color: #1f6b3a; font-weight: 700; }
+  .si-counts .si-e { color: var(--danger); font-weight: 700; }
+  .si-warn { color: var(--danger); margin-top: 4px; }
+  .si-note { color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+  .si-note a { color: #1f4e9c; word-break: break-all; }
+  .si-mode { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .si-mode label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .si-mode input { width: 17px; height: 17px; accent-color: #1f4e9c; }
+  .si-det summary { cursor: pointer; color: #1f4e9c; margin-top: 6px; }
+  .si-sec { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin: 10px 0 2px; }
+  .si-modehint { font-size: 0.8rem; color: var(--muted); font-style: italic; margin-bottom: 2px; }
+  .si-t { display: flex; gap: 8px; align-items: flex-start; margin: 3px 0; cursor: pointer; }
+  .si-t input { width: 17px; height: 17px; margin-top: 2px; accent-color: #1f4e9c; flex-shrink: 0; }
+  .si-t.si-gone:has(input:checked:not(:disabled)) span { text-decoration: line-through; color: var(--danger); }
+  .si-t.si-keep { color: var(--muted); cursor: default; padding-left: 25px; }
+  .si-ort { color: var(--muted); }
+  .si-quiet { display: flex; flex-direction: column; gap: 4px; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.88rem; color: var(--ink); }
+  .si-quiet em { color: var(--muted); }
+  .si-hint { cursor: help; color: #1f4e9c; }
+  .si textarea#siText { width: 100%; min-height: 90px; margin-top: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; padding: 8px; border: 1.5px solid var(--line); border-radius: 8px; }
+  /* ---------- Datenpflege ---------- */
+  .pf { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 20px; }
+  .pf h2 { font-size: 1.1rem; margin-bottom: 4px; color: var(--forest-dark); }
+  .pf .form-hint { margin: 0 0 14px; }
+  .pf-bar { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .pf-bar { grid-template-columns: 1fr; } }
+  .pf-count { font-size: 0.9rem; color: var(--muted); font-family: -apple-system, sans-serif; margin-bottom: 8px; }
+  .pf-row { display: grid; grid-template-columns: 58px 1fr auto; gap: 4px 10px; align-items: center; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; background: #fff; cursor: pointer; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.92rem; }
+  .pf-row:hover { background: #fbfaf5; border-color: var(--forest); }
+  .pf-row .nr { margin: 0; text-align: center; }
+  .pf-row .pf-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+  .pf-row .pf-date { color: var(--muted); font-size: 0.82rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pf-row .pf-tags { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 5px; }
+  .pf-row .chip { font-size: 0.72rem; padding: 2px 8px; }
+  .pf-row.inaktiv { background: #f1f0ec; }
+  .pf-row.inaktiv .pf-name { color: var(--muted); text-decoration: line-through; }
+  .off-chip { background: #e8e6df; border-color: #cfccc2; color: #555; }
+  #pfBtn.active { background: var(--forest); color: #fff; }
+  /* Leseversion (Webspace) / Pflegeversion (Laptop) – NEU 04.11.2026 */
+  body.lese .nur-pflege, body.pflege .nur-lese { display: none !important; }
+  body.ohne-daten #filterSection, body.ohne-daten #resultsSection { display: none !important; }
+  .lese-footer { max-width: 980px; margin: -28px auto 28px; padding: 0 16px; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .lese-footer a, .lese-footer .linklike { color: inherit; text-decoration: underline; cursor: pointer; }
+  .lese-footer .sep { margin: 0 6px; }
+  .stand-alt { color: var(--danger); }
+
+  /* ============================================================
+     Farbschema Leseversion (Kundenversion), NEU 05.11.2026:
+     Blau / Grau / Rot passend zur Überschrift (#1f4e9c → #b3263a).
+     Pflegeversion behält das bisherige Schema (Grün/Gold/Beige).
+     ============================================================ */
+  html.lese-farben {
+    --ink: #1b2533;          /* Text: dunkles Blaugrau */
+    --paper: #eef1f6;        /* Seitenhintergrund: kühles Hellgrau */
+    --panel: #ffffff;
+    --forest: #1f4e9c;       /* Hauptfarbe: Blau der Überschrift */
+    --forest-dark: #163a78;
+    --gold: #b3263a;         /* Akzent: Rot der Überschrift */
+    --gold-dark: #8e1d2e;
+    --line: #d3dae5;         /* Linien: Hellgrau-Blau */
+    --muted: #5b6778;        /* Nebentext: Mittelgrau */
+    --danger: #b3263a;
+  }
+  html.lese-farben .result-card { border-left-color: #1f4e9c; box-shadow: 0 1px 2px rgba(27,37,51,0.05); }
+  html.lese-farben .card-details-btn { border-color: #1f4e9c; color: #1f4e9c; }
+  html.lese-farben .card-details-btn:hover { background: #1f4e9c; color: #fff; }
+  html.lese-farben .result-card:hover { background: #f6f8fc; border-left-color: #b3263a; }
+  html.lese-farben .chip:not(.warn-chip):not(.off-chip):not(.zv-chip):not(.termin-chip) { background: #e8eef8; border-color: #cfdcf0; color: #163a78; }
+  html.lese-farben .chip.termin-chip { background: #f8e9ec; border-color: #ecc9cf; color: #8e1d2e; }
+  html.lese-farben .filter-hint { background: #f3f6fb; border-left-color: #b3263a; }
+  html.lese-farben select:focus, html.lese-farben input:focus { outline-color: #7d9fd6; }
+  html.lese-farben .btn-secondary:hover { background: rgba(31,78,156,0.07); }
+  html.lese-farben .modal-head, html.lese-farben .modal-close { color: #ffffff; }
+  html.lese-farben .pair-box { background: #f4f6fa; }
+  /* Kasten „Eckdaten“ im Pop-up (13.11.2026, Schalter EINFACHE_FILTER_IM_POPUP) – 2 Spalten, auch am Handy */
+  .eck-box { padding-bottom: 12px; }
+  .result-card .tags:not(:has(.chip)) { display: none; }   /* leere Chip-Zeile auf der Karte ausblenden */
+  .eck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .eck-zelle .dl { font-size: 0.78rem; font-weight: 600; color: var(--muted); font-family: -apple-system, "Segoe UI", sans-serif; margin-bottom: 4px; }
+  .eck-zelle .chip { display: inline-block; }
+  .eck-leer { font-size: 0.9rem; color: var(--muted); font-style: italic; font-family: -apple-system, "Segoe UI", sans-serif; }
+  html.lese-farben .nr { background: #e9edf3; border-color: #d3dae5; }
+  html.lese-farben .nr-head { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.35); color: #fff; }
+  html.lese-farben .filters h2, html.lese-farben .results-head h2 { color: #163a78; }
+  html.lese-farben .filters, html.lese-farben .load-panel { box-shadow: 0 1px 3px rgba(27,37,51,0.06); }
+
+  /* ============================================================
+     DESIGN „frisch & farbig“ (01.12.2026) – nur Leseversion.
+     Schalter: DESIGN_NEU im <script> oben im <head> (ca. Zeile 23).
+     Vergleich: ?altdesign an die Adresse hängen = bisheriges Aussehen.
+     Rückbau: diesen Block + die zwei Zeilen im Kopf-Skript löschen.
+     Kopfzeile und Verlaufs-Knöpfe (btn-primary) bleiben unverändert.
+     ============================================================ */
+  html.lese-farben.design-neu {
+    --paper: #f4f2fb;
+    --line: #e3e0f0;
+    --ink: #1d1b33;
+    --muted: #5f5c78;
+    --radius: 18px;
+    --f-zg: #0e9f8e;  --f-th: #7b3fe4;  --f-vk: #e08a00;  --f-tf: #1c8ce3;
+    --f-re: #2f9e44;  --f-ko: #e8590c;  --f-fm: #d6336c;  --f-te: #b3263a;
+  }
+  html.lese-farben.design-neu body {
+    background:
+      radial-gradient(900px 500px at 0% 0%, rgba(31,78,156,0.10), transparent 60%),
+      radial-gradient(800px 600px at 100% 20%, rgba(179,38,58,0.08), transparent 60%),
+      radial-gradient(700px 500px at 30% 100%, rgba(14,159,142,0.08), transparent 60%),
+      #f4f2fb;
+    background-attachment: fixed;
+  }
+  /* Kästen: weich, ohne harte Linien, mit Schatten */
+  html.design-neu .filters, html.design-neu .load-panel {
+    border: none; border-radius: 22px;
+    box-shadow: 0 1px 2px rgba(40,30,90,0.05), 0 8px 28px -8px rgba(40,30,90,0.14);
+  }
+  html.design-neu .load-panel { background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); padding: 10px 18px; }
+  html.design-neu .load-panel .status strong { color: #2f9e44; }
+  html.design-neu .load-panel .status strong::before { content: "● "; font-size: 0.8em; }
+  html.design-neu .filters h2, html.design-neu .results-head h2 { font-size: 1.3rem; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); }
+  /* Suchhilfe: großes rundes Suchfeld */
+  html.design-neu .suchhilfe { border-bottom: none; background: linear-gradient(135deg, rgba(31,78,156,0.07), rgba(179,38,58,0.07)); border-radius: 16px; padding: 14px; }
+  html.design-neu .suchhilfe input[type="search"] { border-radius: 999px; border: 2px solid transparent; padding-left: 44px; min-height: 50px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%237b3fe4' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") 16px center no-repeat;
+    box-shadow: 0 2px 10px -4px rgba(40,30,90,0.25); }
+  html.design-neu .suchhilfe input[type="search"]:focus { outline: none; border-color: #7b3fe4; }
+  html.design-neu .suchhilfe .btn, html.design-neu .filter-actions .btn { border-radius: 999px; padding-left: 22px; padding-right: 22px; }
+  /* Filter: jede Gruppe mit eigener Farbe */
+  html.design-neu .field:has(#flt_Zielgruppe) { --fc: var(--f-zg); }
+  html.design-neu .field:has(#flt_Thema) { --fc: var(--f-th); }
+  html.design-neu .field:has(#flt_Vorkenntnisse) { --fc: var(--f-vk); }
+  html.design-neu .field:has(#flt_Teilnahmeform) { --fc: var(--f-tf); }
+  html.design-neu .field:has(#flt_Region) { --fc: var(--f-re); }
+  html.design-neu .field:has(#flt_Kosten) { --fc: var(--f-ko); }
+  html.design-neu .field:has(#flt_Angebotsformat) { --fc: var(--f-fm); }
+  html.design-neu .field:has(#flt_Termine) { --fc: var(--f-te); }
+  html.design-neu .field .label-row label { color: var(--ink); font-size: 0.84rem; display: inline-flex; align-items: center; gap: 7px; }
+  html.design-neu .field .label-row label::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--fc, #7b3fe4); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc, #7b3fe4) 20%, transparent); }
+  html.design-neu .field select { border-radius: 12px; border: 1.5px solid transparent; background-color: #f5f4fa; transition: background 0.15s, border-color 0.15s; }
+  html.design-neu .field select:hover { background-color: #efedf7; }
+  html.design-neu .field select:focus { outline: none; border-color: var(--fc, #7b3fe4); background-color: #fff; }
+  /* gesetzter Filter: farbig hinterlegt */
+  html.design-neu .field:not(:has(option[value=""]:checked)) select { background-color: color-mix(in srgb, var(--fc) 12%, #fff); border-color: var(--fc); color: color-mix(in srgb, var(--fc) 75%, #000); font-weight: 600; }
+  html.design-neu .info-btn { border: none; background: color-mix(in srgb, var(--fc, #7b3fe4) 12%, #fff); color: var(--fc, #7b3fe4); width: 24px; height: 24px; }
+  html.design-neu .info-btn[aria-expanded="true"] { background: var(--fc, #7b3fe4); color: #fff; }
+  html.design-neu .ext-btn { border: 1.5px dashed color-mix(in srgb, var(--fc, #7b3fe4) 55%, #fff); background: #fff; color: var(--fc, #7b3fe4); width: 24px; height: 24px; }
+  html.design-neu .ext-btn[aria-expanded="true"] { border-style: solid; border-color: var(--fc, #7b3fe4); }
+  html.design-neu .ext-btn.ext-btn-an { background: var(--fc, #7b3fe4); color: #fff; }
+  html.design-neu .field .ext-check input { accent-color: var(--fc, #7b3fe4); }
+  html.design-neu .filter-hint { background: color-mix(in srgb, var(--fc, #7b3fe4) 8%, #fff); border-left-color: var(--fc, #7b3fe4); border-radius: 8px; }
+  html.design-neu .info-all { border: none; background: #f0eefa; color: #5b3cc4; }
+  html.design-neu .btn-secondary { border-radius: 999px; border: 1.5px solid #d9d4f0; color: #3b2f8f; background: #fff; }
+  /* Ergebnis-Kopf */
+  html.design-neu .results-head { background: transparent; }
+  html.design-neu .results-head.stuck { background: rgba(244,242,251,0.85); backdrop-filter: blur(10px); }
+  html.design-neu .results-count { background: #fff; padding: 4px 12px; border-radius: 999px; font-weight: 600; color: var(--ink); box-shadow: 0 1px 4px rgba(40,30,90,0.12); }
+  html.design-neu .termin-toggle { border: none; background: #fff; color: #3b2f8f; box-shadow: 0 1px 4px rgba(40,30,90,0.12); }
+  html.design-neu .termin-toggle[aria-pressed="true"] { background: linear-gradient(90deg, #1f4e9c, #b3263a); color: #fff; }
+  /* Karten: abgerundet, schwebend, wechselnde Akzentfarbe */
+  html.design-neu .result-card { --ac: #1f4e9c; position: relative; border: none; border-radius: 18px; padding: 16px 18px 16px 24px; margin-bottom: 14px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(40,30,90,0.05), 0 6px 20px -8px rgba(40,30,90,0.16); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  html.design-neu .result-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, var(--ac), color-mix(in srgb, var(--ac) 45%, #fff)); }
+  html.design-neu .result-card:nth-child(6n+1) { --ac: #7b3fe4; }
+  html.design-neu .result-card:nth-child(6n+2) { --ac: #0e9f8e; }
+  html.design-neu .result-card:nth-child(6n+3) { --ac: #e8590c; }
+  html.design-neu .result-card:nth-child(6n+4) { --ac: #1c8ce3; }
+  html.design-neu .result-card:nth-child(6n+5) { --ac: #d6336c; }
+  html.design-neu .result-card:nth-child(6n+6) { --ac: #2f9e44; }
+  html.design-neu .result-card:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 2px 4px rgba(40,30,90,0.06), 0 14px 30px -10px rgba(40,30,90,0.25); }
+  html.design-neu .result-card h3 { font-size: 1.12rem; font-weight: 700; }
+  html.design-neu .result-card .card-web a { color: var(--ac); text-decoration: none; font-weight: 600; }
+  html.design-neu .card-details-btn { border: none !important; background: color-mix(in srgb, var(--ac) 12%, #fff) !important; color: var(--ac) !important; padding: 6px 14px; }
+  html.design-neu .card-details-btn:hover { background: var(--ac) !important; color: #fff !important; }
+  html.design-neu .nr.nr-rechts { background: transparent; border: none; color: #a09cb8; }
+  html.design-neu .result-card .desc { color: #4a4766; }
+  html.design-neu .chip { border: none !important; font-weight: 600; padding: 4px 11px; }
+  html.design-neu .chip.termin-chip { background: linear-gradient(90deg, #e8eefb, #fbe8ec) !important; color: #7a1f3d !important; }
+  html.design-neu .chip.termin-chip::before { content: "📅 "; }
+  html.design-neu .chip.zv-chip { background: #fff3d6 !important; color: #8a5a00 !important; }
+  html.design-neu .card-termine { border-top: none; background: #f7f6fc; border-radius: 12px; padding: 10px 12px; }
+  html.design-neu .card-termine .ct-when { color: var(--ac); }
+  html.design-neu .card-termine .ct-what a { color: var(--ink); }
+  /* Detailansicht (Pop-up) */
+  html.design-neu .modal { border-radius: 24px; box-shadow: 0 30px 60px -20px rgba(20,10,60,0.45); }
+  html.design-neu .modal-overlay { background: rgba(30,20,70,0.45); backdrop-filter: blur(4px); }
+  html.design-neu .modal-close { background: rgba(255,255,255,0.22); }
+  html.design-neu .pair-box { border: none; border-radius: 16px; background: #f6f5fb; }
+  html.design-neu .pair-box .pair-title { color: #5b3cc4; }
+  html.design-neu .eck-box { background: linear-gradient(135deg, #eef3ff, #fdf0f3); }
+  html.design-neu .eck-zelle .chip { background: #fff !important; color: var(--ink) !important; box-shadow: 0 1px 3px rgba(40,30,90,0.12); }
+  html.design-neu .termin-row { border: none; border-radius: 12px; box-shadow: 0 1px 4px rgba(40,30,90,0.10); }
+  html.design-neu .detail-tags .chip:not(.warn-chip):not(.off-chip):not(.zv-chip):not(.termin-chip) { background: #ece8fb !important; color: #4b2fb0 !important; }
+  html.design-neu .lese-footer { color: #77738f; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <h1>Angebotsfinder <span class="h1-zusatz">(KI- &amp; Quanten-Ökosystem Heilbronn-Franken)</span></h1>
+    <p>Bildungs- und Beratungsangebote nach Kriterien durchsuchen</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="load-panel">
+    <div class="status" id="dbStatus">Noch keine Datenbank geladen — es werden Beispieldaten angezeigt.</div>
+    <div class="status offline-status" id="offlineStatus"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-secondary nur-pflege" id="newBtn">+ Neues Angebot</button>
+      <button class="btn btn-secondary nur-pflege" id="siBtn">Termine für mehrere Angebote einfügen</button>
+      <button class="btn btn-secondary nur-pflege" id="pfBtn">Datenpflege</button>
+    </div>
+  </div>
+
+  <section class="filters" id="filterSection">
+    <div class="filters-head">
+      <h2>Angebote eingrenzen</h2>
+      <button type="button" class="info-all" id="infoAllBtn" aria-pressed="false">ⓘ Erklärungen zeigen</button>
+    </div>
+    <div class="suchhilfe" id="suchhilfe" hidden>
+      <label for="suchText">Was suchen Sie? <span class="sh-sub">– Stichworte genügen, daraus werden die Filter gesetzt</span></label>
+      <div class="sh-row">
+        <input type="search" id="suchText" placeholder="z. B. kostenloser KI-Kurs für Senioren in Heilbronn" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <span class="sh-knoepfe" id="shKnoepfe"><button class="btn btn-primary" id="suchTextBtn" type="button">Filter setzen</button></span>
+      </div>
+      <div class="sh-result" id="suchErgebnis" hidden></div>
+    </div>
+    <div class="filter-grid" id="filterGrid">
+      <!-- 6 selects injected by JS -->
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-primary" id="searchBtn">Suchen</button>
+      <button class="btn btn-secondary" id="resetBtn">Zurücksetzen</button>
+    </div>
+  </section>
+
+  <section id="resultsSection">
+    <div class="results-head">
+      <h2>Ergebnisse</h2>
+      <div class="results-tools">
+        <span class="results-count" id="resultsCount"></span>
+        <span class="rt-knoepfe">
+          <button type="button" class="termin-toggle" id="terminToggle" aria-pressed="false" title="Termine auf den Karten: kommende Termine direkt unter jedem Angebot anzeigen">📅 Termine</button>
+          <button type="button" class="termin-toggle" id="linkToggle" aria-pressed="false" title="Webadresse unter jedem Termin anzeigen (Karten und Details) – zum Nachvollziehen, woher ein Termin stammt">🔗 Links</button>
+        </span>
+      </div>
+      <div class="termin-hinweis rh-hinweis" id="terminHinweisKopf" hidden></div>
+    </div>
+    <div id="resultsList"></div>
+  </section>
+
+  <section class="pf hidden" id="pfSection">
+    <h2>Datenpflege</h2>
+    <p class="form-hint">Alle Angebote nach Nr., auch inaktive. Antippen öffnet das Bearbeiten-Formular. Inaktive Angebote erscheinen nicht in der Suche.</p>
+    <div class="pf-bar">
+      <div class="field">
+        <label for="pfFilter">Prüf-Filter</label>
+        <select id="pfFilter">
+          <option value="">Alle Angebote</option>
+          <option value="kosten">Kosten „keine Angabe oder auf Anfrage“ / leer</option>
+          <option value="inaktiv">Inaktiv</option>
+          <option value="web">Webseite fehlt</option>
+          <option value="zgtext">Zielgruppen-Originaltext leer</option>
+          <option value="zg">Ohne Zielgruppe (Filterbegriff)</option>
+          <option value="fm">Ohne Angebotsformat (Filterbegriff)</option>
+          <option value="th">Ohne Thema (Filterbegriff)</option>
+          <option value="fest">Kriterium nicht festgelegt (Kosten, Teilnahmeform, Region, Vorkenntnisse)</option>
+          <option value="keinT">Ohne Termine</option>
+          <option value="keinKT">Ohne kommende Termine</option>
+          <option value="alt">Seit über 6 Monaten nicht aktualisiert</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pfSort">Reihenfolge</label>
+        <select id="pfSort">
+          <option value="nr">Nr. aufsteigend</option>
+          <option value="nrdesc">Nr. absteigend</option>
+          <option value="name">Anbieter A–Z</option>
+          <option value="akt">Älteste Aktualisierung zuerst</option>
+        </select>
+      </div>
+    </div>
+    <div class="pf-count" id="pfCount"></div>
+    <div id="pfList"></div>
+  </section>
+
+</main>
+
+<footer class="lese-footer nur-lese" id="leseFooter">
+  Zusammenstellung ohne Gewähr. Die Beschreibungen sind Kurzfassungen nach Angaben der Anbieter; maßgeblich sind deren Webseiten.
+  <br><span id="footerLinks"></span>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Angebot</h3>
+      <button class="modal-close" id="modalClose" aria-label="Schließen">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Angebotsfinder
+   Daten aus Supabase (Postgres). Jede Aktion ist ein Aufruf:
+   app_start(), search_offers(), get_offer(); Pflege zusätzlich
+   save_offer(), import_events() und DELETE auf "Angebot".
+   Filterregeln stehen nur in der Datenbank (private.matches).
+   Erwartetes Schema (wie im ERD der Base-Datenbank):
+     Angebot(AngebotID, Anbieter, AngebotsWebseite, Kontakt,
+             Ortsadresse, FoerdererTraeger, Anbieterprofil,
+             AufgabenUndZiele, Angebotsbeschreibung,
+             TeilnahmeformID, RegionID, KostenID, VorkenntnisseID,
+             Aktiv, LetzteAktualisierung, ZielgruppenOriginal)
+     Kosten(KostenID, Bezeichnung)
+     Teilnahmeform(TeilnahmeformID, Bezeichnung)
+     Region(RegionID, Bezeichnung)
+     Vorkenntnisse(VorkenntnisseID, Bezeichnung)
+     Zielgruppe(ZielgruppeID, Bezeichnung)
+     Angebotsformat(FormatID, Bezeichnung)
+     Angebot_Zielgruppe(AngebotID, ZielgruppeID)
+     Angebot_Angebotsformat(AngebotID, AngebotsformatID)
+     Thema(ThemaID, Bezeichnung, Sortierung)          – neu 12.10.2026
+     Angebot_Thema(AngebotID, ThemaID)                – fehlt sie, wird sie beim Laden angelegt
+   ============================================================ */
+
+const FILTERS = [
+  { key: "Kosten",         table: "Kosten",         pk: "KostenID",         fk: "KostenID",         type: "1n" },
+  { key: "Teilnahmeform",  table: "Teilnahmeform",  pk: "TeilnahmeformID",  fk: "TeilnahmeformID",  type: "1n" },
+  { key: "Region",         table: "Region",         pk: "RegionID",         fk: "RegionID",         type: "1n", searchLabel: "Region (Ort des Angebots)" },
+  { key: "Vorkenntnisse",  table: "Vorkenntnisse",  pk: "VorkenntnisseID",  fk: "VorkenntnisseID",  type: "1n", searchLabel: "Vorkenntnisse" },
+  { key: "Zielgruppe",     table: "Zielgruppe",     pk: "ZielgruppeID",     link: "Angebot_Zielgruppe",     linkFk: "ZielgruppeID", type: "nm" },
+  { key: "Angebotsformat", table: "Angebotsformat", pk: "FormatID",         link: "Angebot_Angebotsformat", linkFk: "AngebotsformatID", type: "nm" },
+  { key: "Thema",          table: "Thema",          pk: "ThemaID",          link: "Angebot_Thema",          linkFk: "ThemaID",          type: "nm" },
+];
+// Anordnung der Suchfilter nach Wichtigkeit (04.11.2026), 3 je Zeile:
+// Zeile 1 Zielgruppe · Thema · Vorkenntnisse – Zeile 2 Teilnahmeform · Region · Kosten – Zeile 3 Angebotsformat · Termine
+// (Reihenfolge im Bearbeiten-Formular bleibt unverändert)
+const SEARCH_ORDER = ["Zielgruppe", "Thema", "Vorkenntnisse", "Teilnahmeform", "Region", "Kosten", "Angebotsformat"];
+const SEARCH_FILTERS = SEARCH_ORDER.map(k => FILTERS.find(f => f.key === k));
+
+
+// Erweiterte Suche je Filter (Häkchen unter dem Auswahlfeld).
+// Ohne Häkchen: strenge Suche wie in Base (nur genau der gewählte Wert).
+const EXT = {
+  Region:        { text: "auch überregionale Angebote zeigen", col: ["Region", "UebergeordneteRegionID"] },
+  Teilnahmeform: { text: "auch „Präsenz und online“ zeigen",   col: ["Teilnahmeform", "Kombiniert"] },
+  Vorkenntnisse: { text: "auch Angebote mit geringeren Vorkenntnissen zeigen", col: ["Vorkenntnisse", "Stufe"] },
+};
+function extOn(key) { const el = document.getElementById("ext_" + key); return !!(el && el.checked); }
+function updateExtVisibility() {
+  Object.keys(EXT).forEach(k => {
+    const box = document.getElementById("extwrap_" + k);
+    if (!box) return;
+    const usable = !!meta;
+    box.classList.toggle("inactive", !usable);
+  });
+}
+// Häkchen der erweiterten Suche einklappen (probeweise 02.12.2026, Rückmeldung „Filterbereich überladen“):
+// Statt der Häkchen steht neben dem ⓘ ein kleiner Knopf „≈“ (Suche erweitern), der das Häkchen aufklappt.
+// Ein angehaktes Häkchen bleibt immer sichtbar (auch wenn die Suchhilfe es setzt), der Knopf ist dann gefüllt.
+// false = Häkchen wie bisher immer sichtbar, kein „≈“-Knopf.
+const ERWEITERT_EINKLAPPEN = true;
+function syncExtKnoepfe() {
+  if (!ERWEITERT_EINKLAPPEN) return;
+  Object.keys(EXT).forEach(k => {
+    const box = document.getElementById("extwrap_" + k);
+    const wrap = box ? box.closest(".field") : null;
+    const btn = document.getElementById("extbtn_" + k);
+    if (!wrap || !btn) return;
+    const an = extOn(k);
+    const sichtbar = an || wrap.classList.contains("ext-offen");
+    wrap.classList.toggle("ext-zu", !sichtbar);
+    btn.setAttribute("aria-expanded", sichtbar ? "true" : "false");
+    btn.classList.toggle("ext-btn-an", an);
+    btn.title = an ? "Erweiterte Suche ist eingeschaltet" : (sichtbar ? "Erweiterte Suche ausblenden" : "Suche erweitern");
+  });
+}
+
+/* ============================================================
+   Leseversion / Pflegeversion (NEU 04.11.2026)
+   - Vom Webspace geöffnet (https://…)      → Leseversion (ohne Anmeldung).
+   - index.html?pflege                      → Pflegeversion, mit Anmeldung (Rolle „editor“).
+   - Auf localhost ohne Angabe                → Pflegeversion.
+   ============================================================ */
+const SUPABASE_URL = "https://qtwuutjjfmhiipyorbri.supabase.co";
+const SUPABASE_KEY = "sb_publishable_5p_qOXxNNnFY7m1qlQ7Jeg_a9cIBbXI";   // öffentlicher Schlüssel; Rechte regelt die Datenbank (RLS)
+const IMPRESSUM_URL = "/impressum";                            // z. B. "https://www.aboroma.de/impressum.html" – leer = kein Link
+const DATENSCHUTZ_URL = "/datenschutz";                          // z. B. "https://www.aboroma.de/datenschutz.html" – leer = kein Link
+const STAND_ALT_TAGE = 90;                      // ab diesem Alter Hinweis „Stand ist älter als 3 Monate“
+const URL_PARAM = new URLSearchParams(location.search);
+const IM_WEB = /^https?:$/.test(location.protocol) && !["localhost", "127.0.0.1"].includes(location.hostname);
+const LESEVERSION = URL_PARAM.has("pflege") ? false : URL_PARAM.has("lese") ? true : IM_WEB;
+document.body.classList.add(LESEVERSION ? "lese" : "pflege");
+
+function formatStand(stamp) {
+  const m = String(stamp || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+  if (!m) return "";
+  return `${m[3]}.${m[2]}.${m[1]}` + (m[4] ? `, ${m[4]}:${m[5]} Uhr` : "");
+}
+function standAlterTage(stamp) {
+  const m = String(stamp || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return 0;
+  return Math.floor((Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) / 86400000);
+}
+
+let meta = null;      // app_start(): Filterlisten, Suchwörter, Datenstand
+let ed = null;        // nur Pflege: alle Angebote mit Verknüpfungen und Terminen
+let lastSearch = null;
+let edTermine = [];
+let session = JSON.parse(sessionStorage.getItem("af_session") || "null");
+
+// Ein Aufruf an Supabase (PostgREST). body = undefined → GET.
+async function api(path, body, method = body === undefined ? "GET" : "POST") {
+  const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json" };
+  if (session) headers.Authorization = "Bearer " + session.access_token;
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  if (r.status === 401 && session) { abmelden(); throw new Error("Anmeldung abgelaufen – bitte neu anmelden."); }
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "HTTP " + r.status);
+  return r.status === 204 ? null : r.json();
+}
+const rpc = (fn, args = {}) => api("rpc/" + fn, args);
+const bez = (table, id) => (lookup(table).find(v => v[0] === id) || [])[1];
+async function ladeMeta() { meta = await rpc("app_start"); }
+async function ladePflegeDaten() {
+  ed = await api("Angebot?select=*,zg:Angebot_Zielgruppe(ZielgruppeID),fm:Angebot_Angebotsformat(AngebotsformatID)," +
+                 "th:Angebot_Thema(ThemaID),Termin(*)&order=AngebotID");
+}
+// nach jeder Änderung: Datenstand, Pflegedaten und Treffer neu holen
+async function nachAenderung() {
+  await Promise.all([ladeMeta(), ladePflegeDaten()]);
+  zeigeStand();
+  runSearch();
+}
+
+const dbStatus = document.getElementById("dbStatus");
+const filterGrid = document.getElementById("filterGrid");
+const resultsList = document.getElementById("resultsList");
+const resultsCount = document.getElementById("resultsCount");
+
+// Kurzbeschreibungen je Filter (ⓘ neben der Beschriftung; neu 13.10.2026)
+const FILTER_HINTS = {
+  _alle:          "Mehrere Filter zusammen: Ein Angebot muss alle gewählten Bedingungen erfüllen. „Alle“ = keine Einschränkung.",
+  Kosten:         "Was kostet die Teilnahme? Ein Wert je Angebot; gefunden wird nur genau die gewählte Angabe („kostenlos“ zeigt nicht „teils kostenlos“).",
+  Teilnahmeform:  "Vor Ort oder online? Ein Wert je Angebot. Häkchen: auch Angebote, die beides anbieten.",
+  Region:         "Wo findet das Angebot statt – nicht: für wen? Ein Wert je Angebot. Häkchen: auch größere und darin liegende Regionen (z. B. bundesweit).",
+  Vorkenntnisse:  "Welches Vorwissen setzt das Angebot mindestens voraus? Ein Wert je Angebot. Häkchen: auch Angebote mit geringeren Anforderungen, passende zuerst.",
+  Zielgruppe:     "Für wen ist das Angebot gedacht? Ein Angebot kann mehrere Zielgruppen haben; es wird gefunden, wenn die gewählte dabei ist.",
+  Angebotsformat: "Wie wird es angeboten (Vortrag, Workshop, Kurs …)? Bis zu 4 Formate je Angebot; gefunden, wenn das gewählte dabei ist.",
+  Thema:          "Worum geht es inhaltlich? Bis zu 4 Themen je Angebot. Koordinierende oder allgemein informierende Anbieter haben kein Thema und erscheinen nur bei „Alle“.",
+  Termine:        "Nur Angebote mit mindestens einem eingetragenen Termin im gewählten Zeitraum („alle kommenden Termine“ = ohne zeitliche Grenze), nach dem nächsten Termin sortiert. Angebote ohne festes Datum erscheinen hier nicht.",
+};
+function addFilterInfo(wrap, key, label) {
+  const row = document.createElement("div");
+  row.className = "label-row";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "info-btn";
+  btn.textContent = "i";
+  btn.setAttribute("aria-label", "Erklärung zu " + label.textContent);
+  btn.setAttribute("aria-expanded", "false");
+  const hint = document.createElement("div");
+  hint.className = "filter-hint";
+  hint.id = "hint_" + key;
+  hint.hidden = true;
+  hint.textContent = (FILTER_HINTS[key] || "").replace("Häkchen:", ERWEITERT_EINKLAPPEN ? "Mit ≈ erweitern:" : "Häkchen:");
+  btn.setAttribute("aria-controls", hint.id);
+  btn.addEventListener("click", () => setHint(btn, hint, hint.hidden));
+  row.appendChild(label);
+  row.appendChild(btn);
+  wrap.appendChild(row);
+  wrap.appendChild(hint);
+}
+function setHint(btn, hint, show) {
+  hint.hidden = !show;
+  btn.setAttribute("aria-expanded", show ? "true" : "false");
+}
+function setAllHints(show) {
+  document.querySelectorAll("#filterGrid .info-btn").forEach(b => setHint(b, document.getElementById(b.getAttribute("aria-controls")), show));
+  const all = document.getElementById("hint__alle");
+  if (all) all.hidden = !show;
+  const ab = document.getElementById("infoAllBtn");
+  ab.setAttribute("aria-pressed", show ? "true" : "false");
+  ab.textContent = show ? "ⓘ Erklärungen ausblenden" : "ⓘ Erklärungen zeigen";
+}
+document.getElementById("infoAllBtn").addEventListener("click", e => setAllHints(e.currentTarget.getAttribute("aria-pressed") !== "true"));
+
+// Filter mit mehreren Werten je Angebot (n:m: Zielgruppe, Thema, Angebotsformat) optisch abheben (30.11.2026):
+// Beschriftung und Auswahlfeld kursiv. RÜCKBAU: false.
+const NM_FILTER_KURSIV = true;
+function buildFilterUI() {
+  filterGrid.innerHTML = "";
+  const allHint = document.createElement("div");
+  allHint.className = "filter-hint filter-hint-all";
+  allHint.id = "hint__alle";
+  allHint.hidden = true;
+  allHint.textContent = FILTER_HINTS._alle;
+  filterGrid.appendChild(allHint);
+  SEARCH_FILTERS.forEach(f => {
+    const wrap = document.createElement("div");
+    wrap.className = "field" + (NM_FILTER_KURSIV && f.type === "nm" ? " field-nm" : "");
+    const label = document.createElement("label");
+    label.setAttribute("for", "flt_" + f.key);
+    label.textContent = f.searchLabel || f.key;
+    const select = document.createElement("select");
+    select.id = "flt_" + f.key;
+    select.innerHTML = `<option value="">Alle</option>`;
+    addFilterInfo(wrap, f.key, label);
+    wrap.appendChild(select);
+    if (EXT[f.key]) {
+      const ext = document.createElement("label");
+      ext.className = "ext-check inactive";
+      ext.id = "extwrap_" + f.key;
+      ext.innerHTML = `<input type="checkbox" id="ext_${f.key}"><span>${EXT[f.key].text}</span>`;
+      wrap.appendChild(ext);
+      if (ERWEITERT_EINKLAPPEN) {
+        const eb = document.createElement("button");
+        eb.type = "button";
+        eb.className = "ext-btn";
+        eb.id = "extbtn_" + f.key;
+        eb.textContent = "≈";
+        eb.setAttribute("aria-label", "Suche erweitern: " + EXT[f.key].text);
+        eb.setAttribute("aria-controls", "extwrap_" + f.key);
+        eb.addEventListener("click", () => {
+          if (extOn(f.key)) return;              // angehakt: bleibt offen, Abwählen über das Häkchen
+          wrap.classList.toggle("ext-offen");
+          syncExtKnoepfe();
+        });
+        const row = wrap.querySelector(".label-row");
+        row.insertBefore(eb, row.querySelector(".info-btn"));
+        wrap.classList.add("ext-zu");
+      }
+    }
+    filterGrid.appendChild(wrap);
+  });
+  const wrap = document.createElement("div");
+  wrap.className = "field";
+  const tLabel = document.createElement("label");
+  tLabel.setAttribute("for", "flt_Termine");
+  tLabel.textContent = "Termine";
+  addFilterInfo(wrap, "Termine", tLabel);
+  wrap.insertAdjacentHTML("beforeend", `
+    <select id="flt_Termine">
+      <option value="">Alle</option>
+      <option value="28">in den nächsten 4 Wochen</option>
+      <option value="90">in den nächsten 3 Monaten</option>
+      <option value="any">alle kommenden Termine</option>
+    </select>`);
+  filterGrid.appendChild(wrap);
+  if (document.getElementById("infoAllBtn").getAttribute("aria-pressed") === "true") setAllHints(true);
+}
+
+function populateFilterOptions() {
+  FILTERS.forEach(f => {
+    const select = document.getElementById("flt_" + f.key);
+    const current = select.value;
+    select.innerHTML = `<option value="">Alle</option>`;
+    try {
+      const stufe = f.key === "Vorkenntnisse" && hasColumn("Vorkenntnisse", "Stufe");
+      lookup(f.table, f.pk).forEach(([v, t], i) => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = stufe ? (i === 0 ? "keine" : t) : t;
+        select.appendChild(opt);
+      });
+    } catch (e) {
+      console.warn(`Tabelle ${f.table} nicht gefunden`, e);
+    }
+    select.value = current;
+  });
+  updateExtVisibility();
+  if (typeof refreshSuchwoerter === "function") refreshSuchwoerter();
+}
+
+// Gesetzte Filter und Häkchen der erweiterten Suche – mehr braucht search_offers() nicht
+function aktuelleFilter() {
+  const f = {}, ext = {};
+  [...SEARCH_ORDER, "Termine"].forEach(k => { const v = document.getElementById("flt_" + k).value; if (v !== "") f[k] = v; });
+  Object.keys(EXT).forEach(k => { if (extOn(k)) ext[k] = true; });
+  return { f, ext };
+}
+
+/* ============================================================
+   Facettensuche (30.11.2026, Stufe 1)
+   - Hinter jedem Wert der Auswahllisten steht, wie viele Angebote es mit diesem Wert
+     zusammen mit den übrigen gesetzten Filtern gäbe, z. B. „Robotik (5)“; bei „Alle“ die Zahl ohne diesen Filter.
+     Das Häkchen der erweiterten Suche wird mitgerechnet.
+   - Werte ohne Treffer sind grau und nicht wählbar (FACETTEN_NULL_SPERREN); der gerade gewählte Wert bleibt immer wählbar.
+   - SOFORT_SUCHEN: jede Änderung eines Filters zeigt sofort die Ergebnisse, der Knopf „Suchen“ entfällt.
+   - FACETTEN_ALLE_NUR_BEI_AUSWAHL: „Alle“ zeigt nur bei gewähltem Wert eine Zahl (= Treffer ohne diesen Filter).
+   RÜCKBAU: Schalter auf false – dann wie vorher (Listen ohne Zahlen, Knopf „Suchen“).
+   ============================================================ */
+const FACETTEN_ANZEIGEN = true;
+const FACETTEN_NULL_SPERREN = true;
+const SOFORT_SUCHEN = true;
+// „Alle“ nur dann mit Zahl, wenn in diesem Filter ein Wert gewählt ist (probeweise 30.11.2026) – sonst stünde
+// in jeder geschlossenen Liste dieselbe Zahl wie in der Ergebniszeile. false = „Alle (N)“ immer mit Zahl.
+const FACETTEN_ALLE_NUR_BEI_AUSWAHL = true;
+// Zahl VOR die Bezeichnung (02.12.2026): „(5) Robotik“ statt „Robotik (5)“ – bei langen Werten bleibt die Zahl
+// auch im schmalen Handy-Auswahlfeld sichtbar. false = Zahl wieder hinten.
+const FACETTEN_ZAHL_VORN = true;
+function optText(o) { return o.dataset.t !== undefined ? o.dataset.t : o.textContent; }
+function updateFacetten(facets) {
+  [...SEARCH_ORDER, "Termine"].forEach(k => {
+    const sel = document.getElementById("flt_" + k);
+    if (!sel) return;
+    [...sel.options].forEach(o => {
+      if (o.dataset.t === undefined) o.dataset.t = o.textContent;
+      if (!FACETTEN_ANZEIGEN) { o.textContent = o.dataset.t; o.disabled = false; o.classList.remove("facette-null"); return; }
+      if (o.value === "" && sel.value === "" && FACETTEN_ALLE_NUR_BEI_AUSWAHL) { o.textContent = o.dataset.t; o.disabled = false; return; }
+      const n = facets && facets[k] ? facets[k][o.value] ?? null : null;
+      if (n === null) { o.textContent = o.dataset.t; o.disabled = false; return; }
+      o.textContent = FACETTEN_ZAHL_VORN ? `(${n}) ${o.dataset.t}` : `${o.dataset.t} (${n})`;
+      const leer = n === 0 && o.value !== "" && o.value !== sel.value;
+      o.disabled = FACETTEN_NULL_SPERREN && leer;
+      o.classList.toggle("facette-null", leer);
+    });
+  });
+}
+(function initSofortSuchen() {
+  if (!SOFORT_SUCHEN) return;
+  const btn = document.getElementById("searchBtn");
+  if (btn) btn.hidden = true;
+  document.getElementById("filterGrid").addEventListener("change", ev => {
+    if (ev.target.matches("select, input[type=checkbox]")) runSearch();
+  });
+})();
+// Hinweis bei 0 Treffern: wie viele Angebote es ohne jeweils einen der gesetzten Filter wären
+function nullTrefferHilfe() {
+  const aktiv = [...SEARCH_ORDER, "Termine"].filter(k => { const el = document.getElementById("flt_" + k); return el && el.value !== ""; });
+  if (!aktiv.length) return "";
+  const zeilen = [];
+  aktiv.forEach(k => {
+    {
+      const n = (lastSearch && lastSearch.without[k]) || 0;
+      if (n > 0) {
+        const sel = document.getElementById("flt_" + k);
+        const wert = sel.options[sel.selectedIndex] ? optText(sel.options[sel.selectedIndex]) : "";
+        const lbl = (FILTERS.find(f => f.key === k) || {}).searchLabel || k;
+        zeilen.push({ n, html: `<div class="nh-row"><span>Ohne <strong>${escapeHtml(lbl)}</strong> „${escapeHtml(wert)}“: ${n} ${n === 1 ? "Angebot" : "Angebote"}</span><button type="button" class="btn btn-secondary" data-nh="${k}">Filter entfernen</button></div>` });
+      }
+    }
+  });
+  if (!zeilen.length) return aktiv.length > 1 ? `<div class="null-hilfe">Auch ohne einen einzelnen der gewählten Filter gibt es keine Treffer – bitte weniger Filter bzw. Stichworte wählen.</div>` : "";
+  zeilen.sort((a, b) => b.n - a.n);
+  return `<div class="null-hilfe">${zeilen.map(z => z.html).join("")}</div>`;
+}
+document.getElementById("resultsList").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-nh]");
+  if (!b) return;
+  const k = b.dataset.nh;
+  document.getElementById("flt_" + k).value = "";
+  const ext = document.getElementById("ext_" + k); if (ext) ext.checked = false;
+  runSearch();
+});
+
+let suchLauf = 0;
+async function runSearch() {
+  if (!meta) return;
+  if (pfOpen) renderPflege();
+  const lauf = ++suchLauf;
+  let res;
+  try { res = await rpc("search_offers", aktuelleFilter()); }
+  catch (e) {
+    resultsList.innerHTML = `<div class="empty-state"><div class="big">Abfrage fehlgeschlagen</div>${escapeHtml(e.message)}</div>`;
+    resultsCount.textContent = "";
+    return;
+  }
+  if (lauf !== suchLauf) return;   // inzwischen wurde neu gesucht
+  lastSearch = res;
+  updateFacetten(res.facets);
+  syncExtKnoepfe();
+  renderResults(res.offers);
+}
+
+// Website als eigene Zeile unter dem Anbieternamen auf der Ergebniskarte (04.11.2026).
+// RÜCKBAU: auf false setzen – dann sieht die Karte wieder aus wie vorher.
+const SHOW_WEBSITE_ON_CARDS = true;
+
+// Einfache Filter (Vorkenntnisse, Teilnahmeform, Region, Kosten) nicht mehr als Chips auf der Ergebniskarte,
+// sondern im Pop-up (Detailansicht) als Kasten „Eckdaten“ vor „Themen“ (13.11.2026 – Karten kürzer fürs Handy).
+// RÜCKBAU: auf false setzen – dann stehen die vier Chips wieder auf der Karte und der Kasten im Pop-up entfällt.
+const EINFACHE_FILTER_IM_POPUP = true;
+
+// Datensatz-Nummer auf der Ergebniskarte kompakt (13.11.2026): ohne „Nr.“, kleiner, rechts neben dem Namen –
+// der Name des Angebots steht damit vorne. RÜCKBAU: auf false setzen – dann wieder „Nr. 79“ links vor dem Namen.
+// (Detailansicht und Bearbeiten-Formular sind davon nicht betroffen.)
+const NR_KOMPAKT = true;
+const EINFACHE_FILTER_REIHE = ["Vorkenntnisse", "Teilnahmeform", "Region", "Kosten"];   // Reihenfolge im Kasten
+function shortUrl(u) { return String(u).replace(/^https?:\/\//i, "").replace(/\/$/, ""); }
+
+// Termine direkt auf der Ergebniskarte (06.11.2026). Umschalter über der Ergebnisliste; die Wahl merkt sich jedes Gerät.
+// TERMINE_AUF_KARTEN_STANDARD = Einstellung beim ersten Öffnen (false = Karten wie bisher).
+// TERMINE_AUF_KARTEN_KNOPF = false blendet den Umschalter aus (dann gilt immer der Standard).
+// TERMINE_AUF_KARTEN_MAX = höchstens so viele Termine je Karte, der Rest als „+ N weitere“.
+const TERMINE_AUF_KARTEN_STANDARD = false;
+const TERMINE_AUF_KARTEN_KNOPF = true;
+const TERMINE_AUF_KARTEN_MAX = 3;
+const TAK_KEY = "angebotsfinder_termineAufKarten";
+let termineAufKarten = TERMINE_AUF_KARTEN_STANDARD;
+if (TERMINE_AUF_KARTEN_KNOPF) {
+  try { const v = localStorage.getItem(TAK_KEY); if (v === "1" || v === "0") termineAufKarten = v === "1"; } catch (e) {}
+}
+let lastRows = null;
+(function initTerminToggle() {
+  const b = document.getElementById("terminToggle");
+  if (!b) return;
+  if (!TERMINE_AUF_KARTEN_KNOPF) { b.hidden = true; return; }
+  b.setAttribute("aria-pressed", String(termineAufKarten));
+  b.addEventListener("click", () => {
+    termineAufKarten = !termineAufKarten;
+    b.setAttribute("aria-pressed", String(termineAufKarten));
+    try { localStorage.setItem(TAK_KEY, termineAufKarten ? "1" : "0"); } catch (e) {}
+    if (lastRows) renderResults(lastRows);
+  });
+})();
+// VORÜBERGEHEND (09.11.2026): Webadresse jedes Termins zusätzlich sichtbar anzeigen (Ergebniskarten und Detailansicht),
+// damit man sieht, woher der Termin stammt. Seit 17.11.2026 über den Umschalter „🔗 Links“ neben „📅 Termine“.
+// TERMIN_LINK_ANZEIGEN = false: Knopf aus und nie Webadressen (Testphase beendet).
+// TERMIN_LINK_STANDARD = Startzustand beim ersten Öffnen; danach merkt sich jedes Gerät die Wahl.
+const TERMIN_LINK_ANZEIGEN = true;
+const TERMIN_LINK_STANDARD = false;
+const TLK_KEY = "angebotsfinder_terminLinks";
+let terminLinksAn = TERMIN_LINK_STANDARD;
+try { const v = localStorage.getItem(TLK_KEY); if (v === "1" || v === "0") terminLinksAn = v === "1"; } catch (e) {}
+(function initLinkToggle() {
+  const b = document.getElementById("linkToggle");
+  if (!b) return;
+  if (!TERMIN_LINK_ANZEIGEN) { b.hidden = true; return; }
+  b.setAttribute("aria-pressed", String(terminLinksAn));
+  b.addEventListener("click", () => {
+    terminLinksAn = !terminLinksAn;
+    b.setAttribute("aria-pressed", String(terminLinksAn));
+    try { localStorage.setItem(TLK_KEY, terminLinksAn ? "1" : "0"); } catch (e) {}
+    if (lastRows) renderResults(lastRows);
+  });
+})();
+// Hinweis bei den Terminen (Detailansicht; bei „Termine auf den Karten“ einmal über der Trefferliste). Leer ("") = kein Hinweis.
+const TERMIN_HINWEIS = "Termine zur Orientierung – genaue Angaben und Anmeldung auf der Webseite des Anbieters.";
+function terminLinkZeile(url) {
+  if (!TERMIN_LINK_ANZEIGEN || !terminLinksAn) return "";
+  if (!url) return `<div class="termin-url">🔗 (kein Link gespeichert)</div>`;
+  const kurz = String(url).replace(/^https?:\/\//i, "");
+  return `<div class="termin-url">🔗 <a href="${escapeAttr(url)}" target="_blank" rel="noopener">${escapeHtml(kurz)}</a></div>`;
+}
+const WOTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+function kurzDatum(iso) {
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return "";
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return `${WOTAG[d.getDay()]} ${m[3]}.${m[2]}.${m[1] !== String(new Date().getFullYear()) ? m[1] : ""}`;
+}
+function cardTermineHtml(list) {
+  if (!list || !list.length) return `<div class="card-termine"><div class="ct-none">Keine anstehenden Termine bekannt</div></div>`;
+  const shown = list.slice(0, TERMINE_AUF_KARTEN_MAX);
+  const rest = list.length - shown.length;
+  return `<div class="card-termine">${shown.map(t => `
+    <div class="ct-row">
+      <div class="ct-when">${escapeHtml(kurzDatum(t.Datum))}${t.Beginn ? ", " + escapeHtml(t.Beginn) : ""}</div>
+      <div><span class="ct-what">${t.Link ? `<a href="${escapeAttr(t.Link)}" target="_blank" rel="noopener">${escapeHtml(t.Titel || "Termin")}</a>` : escapeHtml(t.Titel || "Termin")}</span>
+        ${[t._tf, t.Ort && t.Ort !== t._tf ? t.Ort : "", t._ko].filter(Boolean).length ? `<span class="ct-meta"> · ${[t._tf, t.Ort && t.Ort !== t._tf ? t.Ort : "", t._ko].filter(Boolean).map(escapeHtml).join(" · ")}</span>` : ""}
+        ${terminLinkZeile(t.Link)}</div>
+    </div>`).join("")}
+    ${rest > 0 ? `<div class="ct-more">+ ${rest} weitere${rest === 1 ? "r Termin" : " Termine"} – siehe „Details“</div>` : ""}
+  </div>`;
+}
+
+function renderResults(rows) {
+  lastRows = rows;
+  const termMap = termineAufKarten ? new Map(rows.map(r => [r.id, r.termine])) : null;
+  const nA = new Set(rows.map(r => String(r.key || "").toLowerCase())).size;
+  resultsCount.textContent = (rows.length === 1 ? "1 Angebot" : rows.length + " Angebote") +
+    (rows.length ? ` von ${nA} ${nA === 1 ? "Anbieter" : "Anbietern"}` : "");
+  // Hinweis „Termine zur Orientierung …“ steht seit 12.11.2026 im oben stehenden Ergebnis-Kopf (bleibt beim Scrollen sichtbar)
+  const thk = document.getElementById("terminHinweisKopf");
+  if (thk) { thk.textContent = TERMIN_HINWEIS; thk.hidden = !(termMap && TERMIN_HINWEIS && rows.length); }
+  if (rows.length === 0) {
+    resultsList.innerHTML = `<div class="empty-state"><div class="big">Keine Angebote gefunden</div>Andere Kriterien wählen oder „Zurücksetzen" nutzen.${nullTrefferHilfe()}</div>`;
+    return;
+  }
+  resultsList.innerHTML = "";
+  rows.forEach(row => {
+    const { id, anbieter, website, beschreibung, zugang, kosten, teilnahmeform, region, vorkenntnisse } = row;
+    const card = document.createElement("div");
+    card.className = "result-card";
+    card.innerHTML = `
+      ${NR_KOMPAKT
+        ? `<h3 class="h3-nr-rechts"><span class="h3-name">${escapeHtml(anbieter || "Ohne Namen")}</span><span class="nr nr-rechts" title="Nr. ${id}">${id}</span></h3>`
+        : `<h3><span class="nr">Nr. ${id}</span>${escapeHtml(anbieter || "Ohne Namen")}</h3>`}
+      <div class="card-web">${SHOW_WEBSITE_ON_CARDS && /^https?:\/\//i.test(website || "") ? `<a href="${escapeAttr(website)}" target="_blank" rel="noopener">${escapeHtml(shortUrl(website))}</a>` : "<span></span>"}<button type="button" class="card-details-btn">Details ›</button></div>
+      <div class="desc">${escapeHtml(beschreibung || "")}</div>
+      <div class="tags">
+        ${!EINFACHE_FILTER_IM_POPUP && kosten ? `<span class="chip">${escapeHtml(kosten)}</span>` : ""}
+        ${!EINFACHE_FILTER_IM_POPUP && teilnahmeform ? `<span class="chip">${escapeHtml(teilnahmeform)}</span>` : ""}
+        ${!EINFACHE_FILTER_IM_POPUP && region ? `<span class="chip">${escapeHtml(region)}</span>` : ""}
+        ${!EINFACHE_FILTER_IM_POPUP && vorkenntnisse ? `<span class="chip">${escapeHtml(vorkenntnisse)}</span>` : ""}
+        ${zugang ? `<span class="chip zv-chip">mit Zugangsvoraussetzungen</span>` : ""}
+        ${!termMap && row.next ? `<span class="chip termin-chip">nächster Termin: ${escapeHtml(formatDate(row.next))}</span>` : ""}
+        ${row.ohneZG ? `<span class="chip warn-chip">ohne Zielgruppe</span>` : ""}
+        ${row.ohneFM ? `<span class="chip warn-chip">ohne Format</span>` : ""}
+      </div>
+      ${termMap ? cardTermineHtml(termMap.get(id)) : ""}
+    `;
+    card.addEventListener("click", e => { if (e.target.closest(".card-web a, .card-termine a")) return; openDetail(id); });
+    resultsList.appendChild(card);
+  });
+}
+
+async function openDetail(id) {
+  let o;
+  try { o = await rpc("get_offer", { id }); }
+  catch (e) { alert("Angebot konnte nicht geladen werden:\n\n" + e.message); return; }
+  if (!o) return;
+  const { Anbieter: anbieter, AngebotsWebseite: website, Kontakt: kontakt, Ortsadresse: adresse, Angebotsbeschreibung: beschreibung,
+          ZielgruppenOriginal: zielgruppeOriginal, FoerdererTraeger: foerderer, Anbieterprofil: profil, AufgabenUndZiele: ziele,
+          LetzteAktualisierung: aktualisiert, Zugangsvoraussetzungen: zugang, Zielgruppen: zielgruppen, Formate: formate, Themen: themen } = o;
+
+  document.getElementById("modalTitle").innerHTML = `<span class="nr nr-head">Nr. ${Number(id)}</span>${escapeHtml(anbieter || "Angebot")}`;
+  document.getElementById("modalBody").innerHTML = `
+    ${!o.Aktiv ? `<div class="detail-row"><span class="chip off-chip">Inaktiv – erscheint nicht in der Suche</span></div>` : ""}
+    ${detailRow("Website", website ? `<a href="${escapeAttr(website)}" target="_blank" rel="noopener">${escapeHtml(website)}</a>` : "", true)}
+    ${terminDetailHtml(o.Termine)}
+    ${detailRow("Anbieterprofil", escapeHtml(profil))}
+    ${zugang ? detailRow("Zugangsvoraussetzungen", "Ja – Teilnahme setzt z. B. einen Abschluss oder eine Bewerbung voraus. Einzelheiten auf der Website.") : ""}
+    ${eckdatenHtml(o)}
+    <div class="pair-box">
+      <div class="pair-title">Themen</div>
+      ${detailRow("Filterbegriffe", themen.length ? `<div class="detail-tags">${themen.map(t => `<span class="chip">${escapeHtml(t)}</span>`).join("")}</div>` : "", true)}
+      ${detailRow("Aufgaben und Ziele", escapeHtml(ziele))}
+    </div>
+    <div class="pair-box">
+      <div class="pair-title">Zielgruppen</div>
+      ${detailRow("Filterbegriffe", zielgruppen.length ? `<div class="detail-tags">${zielgruppen.map(z => `<span class="chip">${escapeHtml(z)}</span>`).join("")}</div>` : "", true)}
+      ${detailRow("Laut Webseite (gekürzt)", escapeHtml(zielgruppeOriginal))}
+    </div>
+    <div class="pair-box">
+      <div class="pair-title">Angebotsformate</div>
+      ${detailRow("Filterbegriffe", formate.length ? `<div class="detail-tags">${formate.map(f => `<span class="chip">${escapeHtml(f)}</span>`).join("")}</div>` : "", true)}
+      ${detailRow("Angebotsbeschreibung (zusammengefasst)", escapeHtml(beschreibung))}
+    </div>
+    ${detailRow("Kontakt", escapeHtml(kontakt))}
+    ${detailRow("Adresse", escapeHtml(adresse))}
+    ${detailRow("Förderer / Träger", escapeHtml(foerderer))}
+    ${detailRow("Letzte Aktualisierung", escapeHtml(formatDate(aktualisiert)))}
+    <div class="modal-actions nur-pflege">
+      <button class="btn btn-primary" id="editBtn">Bearbeiten</button>
+      <span class="spacer"></span>
+      <button class="btn btn-danger" id="deleteBtn">Löschen</button>
+    </div>
+  `;
+  document.getElementById("editBtn").addEventListener("click", () => openEditor(id));
+  document.getElementById("deleteBtn").addEventListener("click", () => deleteAngebot(id, anbieter));
+  document.getElementById("modalOverlay").classList.add("open");
+}
+
+// Termine eines Angebots aus den Pflegedaten, mit Bezeichnungen, nach Datum und Beginn
+function loadTermine(id) {
+  const a = ed && ed.find(x => x.AngebotID === id);
+  return (a ? a.Termin : []).map(t => ({ ...t, _tf: bez("Teilnahmeform", t.TeilnahmeformID), _fm: bez("Angebotsformat", t.FormatID), _ko: bez("Kosten", t.KostenID) }))
+    .sort((x, y) => (x.Datum + (x.Beginn || "")).localeCompare(y.Datum + (y.Beginn || "")));
+}
+function timeSpan(t) { return t.Beginn ? (t.Beginn + (t.Ende ? "–" + t.Ende : "") + " Uhr") : ""; }
+
+function terminDetailHtml(all) {
+  const today = todayISO();
+  const next = all.filter(t => t.Datum && t.Datum >= today);
+  const past = all.length - next.length;
+  const list = next.map(t => `
+    <div class="termin-row">
+      <div><span class="when">${escapeHtml(formatDate(t.Datum))}${t.Beginn ? ", " + escapeHtml(timeSpan(t)) : ""}</span></div>
+      <div>${t.Link ? `<a href="${escapeAttr(t.Link)}" target="_blank" rel="noopener">${escapeHtml(t.Titel || "Termin")}</a>` : escapeHtml(t.Titel || "Termin")}</div>
+      ${terminLinkZeile(t.Link)}
+      <div class="meta">${[t._tf, t.Ort, t._fm, t._ko].filter(Boolean).map(escapeHtml).join(" · ")}</div>
+      ${t.Anmeldung ? `<div class="meta">Anmeldung: ${escapeHtml(t.Anmeldung)}</div>` : ""}
+      ${t.Beschreibung ? `<div>${escapeHtml(t.Beschreibung)}</div>` : ""}
+    </div>`).join("");
+  return `
+    <div class="pair-box">
+      <div class="pair-title">Nächste Termine</div>
+      ${next.length ? `<div class="termin-list" style="margin-bottom:12px">${list}</div>${TERMIN_HINWEIS ? `<div class="termin-hinweis">${escapeHtml(TERMIN_HINWEIS)}</div>` : ""}` : `<div class="detail-row"><div class="dv empty">Keine anstehenden Termine bekannt</div></div>`}
+      ${past ? `<div class="form-hint" style="margin:0 0 10px">${past} vergangene${past === 1 ? "r Termin" : " Termine"} ausgeblendet</div>` : ""}
+    </div>`;
+}
+
+// Kasten „Eckdaten“ im Pop-up: die vier einfachen Filter (je ein Wert) – nur bei EINFACHE_FILTER_IM_POPUP = true
+function eckdatenHtml(o) {
+  if (!EINFACHE_FILTER_IM_POPUP) return "";
+  const felder = EINFACHE_FILTER_REIHE.map(k => FILTERS.find(f => f.key === k)).filter(Boolean);
+  const zellen = felder.map(f => {
+    const wert = o[f.key] || "";
+    return `<div class="eck-zelle"><div class="dl">${escapeHtml(f.searchLabel || f.key)}</div>
+      <div class="dv">${wert ? `<span class="chip">${escapeHtml(wert)}</span>` : `<span class="eck-leer">Keine Angabe</span>`}</div></div>`;
+  }).join("");
+  return `<div class="pair-box eck-box"><div class="pair-title">Eckdaten</div><div class="eck-grid">${zellen}</div></div>`;
+}
+
+function detailRow(label, value, isHtml) {
+  const empty = !value || value.trim() === "";
+  return `
+    <div class="detail-row">
+      <div class="dl">${label}</div>
+      <div class="dv ${empty ? "empty" : ""}">${empty ? "Keine Angabe" : value}</div>
+    </div>
+  `;
+}
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function escapeAttr(str) { return escapeHtml(str).replace(/"/g, "&quot;"); }
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modalOverlay").addEventListener("click", (e) => {
+  if (e.target.id === "modalOverlay" && !document.querySelector(".edit-form")) closeModal();
+});
+
+document.getElementById("searchBtn").addEventListener("click", runSearch);
+document.getElementById("resetBtn").addEventListener("click", () => {
+  FILTERS.forEach(f => document.getElementById("flt_" + f.key).value = "");
+  Object.keys(EXT).forEach(k => { const el = document.getElementById("ext_" + k); if (el) el.checked = false; });
+  document.querySelectorAll("#filterGrid .field.ext-offen").forEach(w => w.classList.remove("ext-offen"));
+  document.getElementById("flt_Termine").value = "";
+  const st = document.getElementById("suchText"); if (st) st.value = "";
+  const se = document.getElementById("suchErgebnis"); if (se) se.hidden = true;
+  runSearch();
+});
+
+/* ============================================================
+   Suchhilfe „Was suchen Sie?“ (PROTOTYP 11.11.2026)
+   Freitext sucht NICHT selbst: er wird über die feste Wortliste (Tabelle Suchwort)
+   in die bekannten Filter übersetzt; danach läuft die normale strenge Suche.
+   Tabelle Suchwort(Wort, Filter, Wert, Erweitert):
+     Wort      „senior*“ = Wortanfang, „*kurs“ = Wortende, mehrere Wörter = feste Wortgruppe
+     Filter    Zielgruppe, Thema, Vorkenntnisse, Teilnahmeform, Region, Kosten, Angebotsformat, Termine
+     Wert      ID des Filterwerts (bei Termine: 28, 90 oder any)
+     Erweitert 1 = Häkchen der erweiterten Suche mitsetzen
+   Fehlt die Tabelle, wird das Feld nicht angezeigt.
+   Abschalten: SUCHHILFE_ANZEIGEN = false
+   ============================================================ */
+const SUCHHILFE_ANZEIGEN = true;
+// Wörter, die keinen Filter setzen und nicht als „nicht erkannt“ gemeldet werden
+const SUCH_FUELLWOERTER = new Set(("ich wir sie suche suchen sucht gesucht moechte moechten will wollen gibt es was wo wie wer welche welcher welches bitte gerne " +
+  "ein eine einen einem einer eines der die das den dem des und oder sowie fuer mit zu zum zur in im an am auf um ueber von vom bei nach aus ab als auch " +
+  "etwas mehr viel mal noch so sehr mich mir mein meine meinen meinem meiner unser unsere uns sich ist sind sein hat haben kann koennen gut gute guten " +
+  "angebot angebote angeboten thema themen bereich rund lernen wissen erfahren infos informationen interesse interessiert lieber gern moeglichst eher speziell besonders hilfe frage fragen " +
+  "leute man machen").split(" "));   // 02.12.2026: leute/man/machen ergänzt (sonst Tippfehler-Treffer „heute“, „mathe*“)
+// Wörter, die fast alle Angebote betreffen – bewusst ohne Filter
+const SUCH_ALLGEMEIN = new Set("ki ai kuenstliche kuenstlicher kuenstlichen intelligenz digital digitale digitalen digitaler digitalisierung".split(" "));
+const SUCH_VERNEINUNG = new Set("nicht kein keine keinen keiner keinem ohne".split(" "));
+
+let suchwoerter = [];   // [{wort, teile:[{t, art}], filter, wert, erweitert}]
+
+function suchNorm(s) {
+  return String(s || "").toLowerCase()
+    .replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+    .replace(/[„“”"'’‚‘«»().,;:!?\/\\]/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+function suchTokens(s) { return suchNorm(s).split(" ").map(t => t.replace(/^-+|-+$/g, "")).filter(t => /[a-z0-9]/.test(t)); }
+// wie suchTokens, aber mit Originalschreibweise (für die Anzeige „…“)
+function suchTokensOrig(s) {
+  return String(s || "").replace(/[„“”"'’‚‘«»().,;:!?\/\\]/g, " ").replace(/\s+/g, " ").trim().split(" ")
+    .map(t => t.replace(/^-+|-+$/g, "")).filter(t => /[a-z0-9äöüß]/i.test(t));
+}
+
+function refreshSuchwoerter() {
+  const box = document.getElementById("suchhilfe");
+  suchwoerter = [];
+  let ok = false;
+  try {
+    if (SUCHHILFE_ANZEIGEN && meta && meta.suchwort) {
+      meta.suchwort.forEach(([wort, filter, wert, erw]) => {
+        const teile = suchTokens(wort).map(t => t.length > 1 && t.endsWith("*") ? { t: t.slice(0, -1), art: "anfang" }
+                                              : t.length > 1 && t.startsWith("*") ? { t: t.slice(1), art: "ende" }
+                                              : { t, art: "genau" });
+        if (teile.length) suchwoerter.push({ wort, teile, filter, wert: String(wert), erweitert: Number(erw) === 1 });
+      });
+      ok = suchwoerter.length > 0;
+    }
+  } catch (e) { console.warn("Suchwort", e); }
+  if (box) box.hidden = !ok;
+  resetPlatz(ok);
+}
+
+/* ============================================================
+   „Zurücksetzen“ neben „Filter setzen“ (06.12.2026)
+   RESET_OBEN = true: der Knopf sitzt in der Zeile der Suchhilfe neben „Filter setzen“;
+   die Zeile unter den Filtern entfällt dann (sie enthielt nur noch diesen Knopf).
+   Ist die Suchhilfe unsichtbar (keine Wortliste), bleibt der Knopf unter den Filtern.
+   false = wie bisher unter den Filtern.
+   ============================================================ */
+const RESET_OBEN = true;
+function resetPlatz(suchhilfeSichtbar) {
+  const btn = document.getElementById("resetBtn");
+  const oben = document.getElementById("shKnoepfe");
+  const unten = document.querySelector(".filter-actions");
+  if (!btn || !oben || !unten) return;
+  if (RESET_OBEN && suchhilfeSichtbar) oben.appendChild(btn); else unten.appendChild(btn);
+  oben.classList.toggle("mit-reset", oben.contains(btn));
+  // Zeile unter den Filtern ausblenden, wenn darin kein sichtbarer Knopf mehr steht
+  unten.hidden = ![...unten.querySelectorAll("button")].some(b => !b.hidden);
+}
+
+function teilPasst(teil, tok) {
+  if (teil.art === "anfang") return tok.startsWith(teil.t);
+  if (teil.art === "ende") return tok.endsWith(teil.t) && tok.length > teil.t.length;
+  return tok === teil.t;
+}
+// Tippfehler: höchstens 1 Buchstabe anders (nur bei Wörtern ab 5 Buchstaben)
+function eineAbweichung(a, b) {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
+  let i = 0, j = 0, diff = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++diff > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++;
+    else if (a[i + 1] === b[j] && a[i] === b[j + 1]) { i += 2; j += 2; } // vertauschte Buchstaben
+    else { i++; j++; }
+  }
+  return diff + (a.length - i) + (b.length - j) <= 1;
+}
+
+function suchErkennen(text) {
+  // Bindestrich-Wörter (KI-Kurs) in Teile zerlegen, wenn die Wortliste das ganze Wort nicht kennt
+  let toks = [], orig = [];
+  const roh = suchTokens(text), rohOrig = suchTokensOrig(text);
+  const parallel = roh.length === rohOrig.length;
+  roh.forEach((t, i) => {
+    const o = parallel ? rohOrig[i] : t;
+    // 02.12.2026: nur ein Eintrag MIT Bindestrich (e-mail*, start-up*) hält das Wort zusammen; „startup*“ hält „Startup-Förderung“ nicht mehr zusammen
+    if (t.includes("-") && !suchwoerter.some(s => s.teile.length === 1 && s.teile[0].art !== "ende" && s.teile[0].t.includes("-") && teilPasst(s.teile[0], t))) {
+      const tn = t.split("-").filter(Boolean), to = o.split("-").filter(Boolean);
+      toks.push(...tn); orig.push(...(to.length === tn.length ? to : tn));
+    } else { toks.push(t); orig.push(o); }
+  });
+  const treffer = [];
+  suchwoerter.forEach(s => {
+    const n = s.teile.length;
+    for (let i = 0; i + n <= toks.length; i++) {
+      if (s.teile.every((teil, k) => teilPasst(teil, toks[i + k]))) treffer.push({ ...s, von: i, bis: i + n - 1, vermutlich: false });
+    }
+  });
+  // Tippfehler-Treffer nur für sonst unbekannte Wörter
+  const bedeckt = i => treffer.some(t => t.von <= i && i <= t.bis);
+  toks.forEach((tok, i) => {
+    if (bedeckt(i) || SUCH_FUELLWOERTER.has(tok) || SUCH_ALLGEMEIN.has(tok) || SUCH_VERNEINUNG.has(tok) || tok.length < 5) return;
+    const s = suchwoerter.find(s => s.teile.length === 1 && s.teile[0].art !== "ende" &&
+      (s.teile[0].art === "genau" ? eineAbweichung(tok, s.teile[0].t)
+                                 : s.teile[0].t.length >= 5 && eineAbweichung(tok.slice(0, s.teile[0].t.length), s.teile[0].t)));
+    if (s) suchwoerter.filter(x => x.wort === s.wort).forEach(x => treffer.push({ ...x, von: i, bis: i, vermutlich: true }));
+  });
+  // kürzere Treffer innerhalb einer längeren Wortgruppe entfallen („region heilbronn“ schlägt „heilbronn“).
+  // Seit 13.11.2026 auch über Filter hinweg („sicherheit im internet“ setzt nicht zusätzlich „internet“ → Digitaler Alltag);
+  // soll eine Wortgruppe mehrere Filter setzen, bekommt sie je Filter eine eigene Zeile in der Tabelle Suchwort.
+  const gefiltert = treffer.filter(t => !treffer.some(u => u !== t &&
+    u.von <= t.von && t.bis <= u.bis && (u.bis - u.von) > (t.bis - t.von)));
+  // Verneinung direkt davor („nicht online“) → nicht übernehmen
+  const verneint = [], gueltig = [];
+  gefiltert.forEach(t => {
+    const vorher = t.von > 0 ? toks[t.von - 1] : "";
+    const wortgruppeMitVerneinung = t.teile.length > 1 && SUCH_VERNEINUNG.has(toks[t.von]);
+    if (SUCH_VERNEINUNG.has(vorher) && !wortgruppeMitVerneinung) verneint.push(t); else gueltig.push(t);
+  });
+  // 02.12.2026: an derselben Stelle gewinnt der genauere Eintrag (genaues Wort vor Wortanfang, längerer Wortanfang vor kürzerem):
+  // „makerspace“ (Labor) schlägt „maker*“ (Workshop)
+  const genauigkeit = t => t.teile.reduce((s, x) => s + x.t.length + (x.art === "genau" ? 100 : 0), 0);
+  gueltig.sort((a, b) => a.von - b.von || genauigkeit(b) - genauigkeit(a));
+  // je Filter nur ein Wert (wie im Auswahlfeld): der zuerst genannte
+  const gewaehlt = new Map(), weitere = [];
+  gueltig.forEach(t => {
+    const g = gewaehlt.get(t.filter);
+    if (!g) gewaehlt.set(t.filter, t);
+    // 02.12.2026: ein Zeitraum („nächste Woche“) schlägt das allgemeine „Termine“ (any), auch wenn er später im Text steht
+    else if (t.filter === "Termine" && g.wert === "any" && t.wert !== "any") gewaehlt.set(t.filter, t);
+    else if (g.wert !== t.wert && !weitere.some(w => w.filter === t.filter && w.wert === t.wert)) weitere.push(t);
+  });
+  const textVon = t => orig.slice(t.von, t.bis + 1).join(" ");
+  const genutzt = new Set();
+  [...gueltig, ...verneint].forEach(t => { for (let i = t.von; i <= t.bis; i++) genutzt.add(i); if (verneint.includes(t) && t.von > 0) genutzt.add(t.von - 1); });
+  const allgemein = [], unbekannt = [];
+  toks.forEach((tok, i) => {
+    if (genutzt.has(i) || SUCH_FUELLWOERTER.has(tok) || SUCH_VERNEINUNG.has(tok)) return;
+    if (SUCH_ALLGEMEIN.has(tok)) { if (!allgemein.includes(tok)) allgemein.push(tok); }
+    else if (!/^\d+$/.test(tok) && !unbekannt.includes(orig[i])) unbekannt.push(orig[i]);
+  });
+  const vorWort = t => t.von > 0 ? orig[t.von - 1] : "";
+  return { gewaehlt, weitere, verneint, allgemein, unbekannt, textVon, vorWort };
+}
+
+function suchWertText(filter, wert) {
+  const sel = document.getElementById("flt_" + filter);
+  const opt = sel ? [...sel.options].find(o => o.value === String(wert)) : null;
+  return opt ? optText(opt) : String(wert);
+}
+function suchLabel(filter) { const f = FILTERS.find(x => x.key === filter); return (f && f.searchLabel) || filter; }
+const SUCH_FILTER_REIHE = [...SEARCH_ORDER, "Termine"];
+
+function suchhilfeAnwenden() {
+  const text = document.getElementById("suchText").value;
+  const out = document.getElementById("suchErgebnis");
+  if (!text.trim()) { out.hidden = true; return; }
+  const e = suchErkennen(text);
+  // alle Filter zurücksetzen, dann die erkannten setzen
+  FILTERS.forEach(f => document.getElementById("flt_" + f.key).value = "");
+  Object.keys(EXT).forEach(k => { const el = document.getElementById("ext_" + k); if (el) el.checked = false; });
+  document.querySelectorAll("#filterGrid .field.ext-offen").forEach(w => w.classList.remove("ext-offen"));
+  document.getElementById("flt_Termine").value = "";
+  const gesetzt = [];
+  SUCH_FILTER_REIHE.forEach(k => {
+    const t = e.gewaehlt.get(k);
+    if (!t) return;
+    const sel = document.getElementById("flt_" + k);
+    if (!sel || ![...sel.options].some(o => o.value === t.wert)) return;
+    sel.value = t.wert;
+    let ext = "";
+    if (t.erweitert && EXT[k]) {
+      const el = document.getElementById("ext_" + k);
+      const box = document.getElementById("extwrap_" + k);
+      if (el && box && !box.classList.contains("inactive")) { el.checked = true; ext = EXT[k].text; }
+    }
+    gesetzt.push({ k, t, ext });
+  });
+  const chipQ = t => `<span class="sh-q">„${escapeHtml(e.textVon(t))}“${t.vermutlich ? " (vermutlich)" : ""}</span>`;
+  let html = "";
+  if (gesetzt.length) {
+    html += `<div class="sh-line"><span class="sh-lbl">Erkannt und gesetzt:</span> ` + gesetzt.map(g =>
+      `<span class="sh-chip"><strong>${escapeHtml(suchLabel(g.k))}:</strong> ${escapeHtml(suchWertText(g.k, g.t.wert))}${g.ext ? ` <em>(+ ${escapeHtml(g.ext)})</em>` : ""} ${chipQ(g.t)}</span>`).join(" ") + `</div>`;
+  } else {
+    html += `<div class="sh-line"><span class="sh-lbl">Keine Filterbegriffe erkannt</span> – bitte die Filter unten direkt wählen.</div>`;
+  }
+  if (e.weitere.length) html += `<div class="sh-line sh-note"><span class="sh-lbl">Nicht übernommen (nur ein Wert je Filter):</span> ` +
+    e.weitere.map(t => `${escapeHtml(suchLabel(t.filter))}: ${escapeHtml(suchWertText(t.filter, t.wert))} ${chipQ(t)}`).join(" · ") + `</div>`;
+  if (e.verneint.length) html += `<div class="sh-line sh-note"><span class="sh-lbl">Verneinung nicht berücksichtigt:</span> ` +
+    [...new Set(e.verneint.map(t => `„${escapeHtml(e.vorWort(t))} ${escapeHtml(e.textVon(t))}“`))].join(" · ") + ` – bitte bei Bedarf den Filter von Hand wählen.</div>`;
+  if (e.allgemein.length) html += `<div class="sh-line sh-note"><span class="sh-lbl">Ohne Filter (betrifft fast alle Angebote):</span> ${e.allgemein.map(w => escapeHtml(w.toUpperCase() === "KI" ? "KI" : w)).join(", ")}</div>`;
+  if (e.unbekannt.length) html += `<div class="sh-line sh-note"><span class="sh-lbl">Nicht erkannt:</span> ${e.unbekannt.map(escapeHtml).join(", ")}</div>`;
+  html += `<div class="sh-line sh-hint">Die Eingabe setzt nur die Filter unten – dort lässt sich alles prüfen und ändern.</div>`;
+  out.innerHTML = html;
+  out.hidden = false;
+  runSearch();
+}
+document.getElementById("suchTextBtn").addEventListener("click", suchhilfeAnwenden);
+document.getElementById("suchText").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); suchhilfeAnwenden(); ev.target.blur(); } });
+document.getElementById("suchText").addEventListener("search", ev => { if (!ev.target.value) document.getElementById("suchErgebnis").hidden = true; });
+
+/* ============================================================
+   Bearbeitungsmodus
+   Änderungen werden sofort in der geöffneten Datenbank (im
+   Arbeitsspeicher) gemacht. Erst „Datenbank speichern“ schreibt
+   eine neue .sqlite-Datei in den Download-Ordner.
+   ============================================================ */
+
+const TEXT_FIELDS = [
+  { col: "Anbieter",             label: "Anbieter / Name des Angebots *", type: "input" },
+  { col: "AnbieterGruppe",       label: "Anbieter zusammengefasst (für die Zählung „X Angebote von Y Anbietern“)", type: "input", list: "dl_AnbieterGruppe",
+    hint: "Nur ausfüllen, wenn ein Anbieter mehrere Angebote hat – überall exakt gleich schreiben (z. B. „TUM“). Leer = Angebot zählt als eigener Anbieter." },
+  { col: "AngebotsWebseite",     label: "Website",                        type: "input" },
+  { col: "Angebotsbeschreibung", label: "Angebotsbeschreibung (zusammengefasst; erscheint auch auf der Ergebniskarte)", type: "textarea" },
+  { col: "Kontakt",              label: "Kontakt",                        type: "textarea" },
+  { col: "Ortsadresse",          label: "Adresse",                        type: "textarea" },
+  { col: "FoerdererTraeger",     label: "Förderer / Träger",              type: "textarea" },
+  { col: "Anbieterprofil",       label: "Anbieterprofil",                 type: "textarea" },
+  { col: "AufgabenUndZiele",     label: "Aufgaben und Ziele",             type: "textarea" },
+  { col: "ZielgruppenOriginal",  label: "Laut Webseite (gekürzt)",        type: "textarea" },
+];
+
+function hasColumn() { return true; }   // das Schema in Supabase ist fest
+function lookup(table) { return (meta && meta.lookups[table]) || []; }
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function formatDate(iso) {
+  if (!iso) return "";
+  const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : String(iso);
+}
+
+
+function openEditor(id) {
+  const isNew = id === null;
+  let rec = {};
+  let selZG = new Set(), selFM = new Set(), selTH = new Set();
+  if (!isNew) {
+    rec = ed.find(x => x.AngebotID === id);
+    if (!rec) return;
+    selTH = new Set(rec.th.map(x => x.ThemaID));
+    selZG = new Set(rec.zg.map(x => x.ZielgruppeID));
+    selFM = new Set(rec.fm.map(x => x.AngebotsformatID));
+  }
+
+  const textHtml = {};
+  TEXT_FIELDS.forEach(f => textHtml[f.col] = `
+    <div class="fgroup">
+      <label for="ed_${f.col}">${f.label}</label>
+      ${f.type === "input"
+        ? `<input type="text" id="ed_${f.col}" value="${escapeAttr(rec[f.col] ?? "")}"${f.list ? ` list="${f.list}" autocomplete="off"` : ""}>`
+        : `<textarea id="ed_${f.col}">${escapeHtml(rec[f.col] ?? "")}</textarea>`}
+      ${f.hint ? `<p class="form-hint">${f.hint}</p>` : ""}
+      ${f.list ? `<datalist id="${f.list}">${[...new Set(ed.map(x => String(x[f.col] ?? "").trim()).filter(Boolean))].sort().map(g => `<option value="${escapeAttr(g)}">`).join("")}</datalist>` : ""}
+    </div>`);
+
+  const selectHtml = FILTERS.filter(f => f.type === "1n").map(f => `
+    <div class="fgroup">
+      <label for="ed_${f.fk}">${f.key}</label>
+      <select id="ed_${f.fk}">
+        <option value="">– nicht festgelegt –</option>
+        ${lookup(f.table, f.pk).map(([v, t]) => `<option value="${v}" ${rec[f.fk] === v ? "selected" : ""}>${escapeHtml(t)}</option>`).join("")}
+      </select>
+    </div>`).join("");
+
+  const checksHtml = (title, name, table, pk, selected) => `
+    <div class="fgroup">
+      <div class="glabel">Filterbegriffe</div>
+      <div class="checks">
+        ${lookup(table, pk).map(([v, t]) => `<label><input type="checkbox" name="${name}" value="${v}" ${selected.has(v) ? "checked" : ""}>${escapeHtml(t)}</label>`).join("")}
+      </div>
+    </div>`;
+
+  document.getElementById("modalTitle").innerHTML = isNew
+    ? `Neues Angebot <span class="nr nr-head">Nr. wird beim Übernehmen vergeben</span>`
+    : `<span class="nr nr-head">Nr. ${Number(id)} · Bearbeiten</span>${escapeHtml(rec.Anbieter || "Angebot")}`;
+  document.getElementById("modalBody").innerHTML = `
+    <div class="edit-form">
+      <div class="ki-box">
+        <div class="pair-title">KI-Unterstützung</div>
+        <div class="ki-btns">
+          <button type="button" class="btn btn-secondary" id="kiCopy">KI-Auftrag kopieren</button>
+          <button type="button" class="btn btn-secondary" id="kiPasteToggle">KI-Ergebnis einfügen</button>
+        </div>
+        <div id="kiPasteArea" class="hidden">
+          <textarea id="kiPasteText" placeholder="Antwort der KI hier einfügen (Strg+V bzw. lange tippen → Einsetzen)"></textarea>
+          <div class="ki-btns" style="margin-top:8px">
+            <button type="button" class="btn btn-primary" id="kiApply">In Formular übernehmen</button>
+          </div>
+        </div>
+        <div id="kiMsg" class="ki-msg"></div>
+        <div id="kiPending" class="hidden" style="margin-top:10px">
+          <div class="ki-msg err" id="kiPendingText"></div>
+          <div class="ki-btns" style="margin-top:8px">
+            <button type="button" class="btn btn-primary" id="kiAcceptAll">Alle Vorschläge einsetzen</button>
+            <button type="button" class="btn btn-secondary" id="kiRejectAll">Alle verwerfen</button>
+          </div>
+        </div>
+      </div>
+      ${!isNew && hasColumn("Angebot", "Aktiv") ? `<label class="zv-check"><input type="checkbox" id="ed_Aktiv" ${rec.Aktiv === false ? "" : "checked"}> Aktiv (nicht angehakt = erscheint nicht in der Suche, bleibt aber in der Datenpflege)</label>` : ""}
+      ${textHtml.Anbieter}
+      ${textHtml.AnbieterGruppe}
+      ${textHtml.AngebotsWebseite}
+      ${textHtml.Anbieterprofil}
+      <div class="row2">${selectHtml}</div>
+      ${hasColumn("Angebot", "Zugangsvoraussetzungen") ? `<label class="zv-check"><input type="checkbox" id="ed_Zugangsvoraussetzungen" ${rec.Zugangsvoraussetzungen ? "checked" : ""}> Zugangsvoraussetzungen (z. B. Abschluss, Bewerbung, Auswahlverfahren)</label>
+      <p class="form-hint">Vorkenntnisse = niedrigster Einstieg ins Angebot. Formale Hürden wie Abschluss oder Bewerbung zusätzlich hier ankreuzen.</p>` : ""}
+      <div class="pair-box">
+        <div class="pair-title">Themen</div>
+        ${checksHtml("Themen", "ed_th", "Thema", "ThemaID", selTH)}
+        <p class="form-hint">Thema = worum es inhaltlich geht (höchstens 4 Hauptthemen). Wie es angeboten wird, steht unter Angebotsformate; für wen, unter Zielgruppen.</p>
+        ${textHtml.AufgabenUndZiele}
+      </div>
+      <div class="pair-box">
+        <div class="pair-title">Zielgruppen</div>
+        ${checksHtml("Zielgruppen", "ed_zg", "Zielgruppe", "ZielgruppeID", selZG)}
+        ${textHtml.ZielgruppenOriginal}
+      </div>
+      <div class="pair-box">
+        <div class="pair-title">Angebotsformate</div>
+        ${checksHtml("Angebotsformate", "ed_fm", "Angebotsformat", "FormatID", selFM)}
+        ${textHtml.Angebotsbeschreibung}
+      </div>
+      <div class="pair-box" id="edTermineWrap">
+        <div class="pair-title">Termine</div>
+        <div class="ki-box ki-box-t">
+          <div class="pair-title">KI-Unterstützung nur für Termine</div>
+          <div class="ki-btns">
+            <button type="button" class="btn btn-secondary" id="ktCopy">KI-Auftrag Termine kopieren</button>
+            <button type="button" class="btn btn-secondary" id="ktPasteToggle">Termine-Ergebnis einfügen</button>
+          </div>
+          <div id="ktPasteArea" class="hidden">
+            <textarea id="ktPasteText" placeholder="Antwort der KI auf den Termine-Auftrag hier einfügen"></textarea>
+            <div class="ki-btns" style="margin-top:8px">
+              <button type="button" class="btn btn-primary" id="ktApply">Termine prüfen</button>
+            </div>
+          </div>
+          <div id="ktMsg" class="ki-msg"></div>
+          <div id="ktPreview"></div>
+        </div>
+        <div id="edTermine"></div>
+        <div class="ki-btns" style="margin-bottom:12px">
+          <button type="button" class="btn btn-secondary" id="tAdd">+ Termin hinzufügen</button>
+          <button type="button" class="btn btn-secondary hidden" id="tPast">Vergangene entfernen</button>
+        </div>
+      </div>
+      ${textHtml.Kontakt}
+      ${textHtml.Ortsadresse}
+      ${textHtml.FoerdererTraeger}
+      <p class="form-hint">Beim Übernehmen wird „Letzte Aktualisierung“ automatisch auf heute gesetzt.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="edSave">Übernehmen</button>
+        <button class="btn btn-secondary" id="edCancel">Abbrechen</button>
+      </div>
+    </div>`;
+  document.getElementById("modalOverlay").classList.add("open");
+  document.querySelector(".modal-overlay").scrollTop = 0;
+  // Textfelder an die Länge ihres Inhalts anpassen
+  document.querySelectorAll(".edit-form textarea").forEach(t => {
+    const fit = () => { t.style.height = "auto"; t.style.height = Math.max(70, t.scrollHeight + 4) + "px"; };
+    fit(); t.addEventListener("input", fit);
+  });
+  document.getElementById("edCancel").addEventListener("click", () => isNew ? closeModal() : openDetail(id));
+  document.getElementById("edSave").addEventListener("click", () => saveEditor(id));
+  edTermine = isNew ? [] : loadTermine(id).map(t => ({ ...t }));
+  renderTerminEditor();
+  document.getElementById("tAdd").addEventListener("click", () => {
+    edTermine.unshift({ Titel: "", Datum: "", Beginn: "", Ende: "", TeilnahmeformID: null, Ort: "", FormatID: null, KostenID: null, Anmeldung: "", Link: "", Beschreibung: "", _open: true });
+    renderTerminEditor();
+  });
+  document.getElementById("tPast").addEventListener("click", () => {
+    const today = todayISO();
+    edTermine = edTermine.filter(t => !t.Datum || t.Datum >= today);
+    renderTerminEditor();
+  });
+  document.getElementById("kiCopy").addEventListener("click", kiCopyPrompt);
+  document.getElementById("ktCopy").addEventListener("click", ktCopyPrompt);
+  document.getElementById("ktPasteToggle").addEventListener("click", () => {
+    document.getElementById("ktPasteArea").classList.toggle("hidden");
+    document.getElementById("ktPasteText").focus();
+  });
+  document.getElementById("ktApply").addEventListener("click", ktApply);
+  document.getElementById("kiPasteToggle").addEventListener("click", () => {
+    document.getElementById("kiPasteArea").classList.toggle("hidden");
+    document.getElementById("kiPasteText").focus();
+  });
+  document.getElementById("kiApply").addEventListener("click", () => kiApply(id));
+  document.getElementById("kiAcceptAll").addEventListener("click", () => {
+    document.querySelectorAll(".ki-sugg:not(.ki-sugg-t)").forEach(b => b._accept && b._accept());
+    kiUpdatePending();
+  });
+  document.getElementById("kiRejectAll").addEventListener("click", () => {
+    document.querySelectorAll(".ki-sugg:not(.ki-sugg-t)").forEach(b => b.remove());
+    kiUpdatePending();
+  });
+}
+
+/* ============================================================
+   KI-Unterstützung: Auftrag kopieren / Ergebnis einfügen
+   ============================================================ */
+const KI_TEXT = ["Anbieter","AngebotsWebseite","Anbieterprofil","AufgabenUndZiele","ZielgruppenOriginal","Angebotsbeschreibung","Kontakt","Ortsadresse","FoerdererTraeger"];
+const KI_1N = { Kosten: "KostenID", Teilnahmeform: "TeilnahmeformID", Region: "RegionID", Vorkenntnisse: "VorkenntnisseID" };
+
+function kiMsg(html, cls) {
+  const m = document.getElementById("kiMsg");
+  m.className = "ki-msg " + (cls || "");
+  m.innerHTML = html;
+}
+
+function kiBuildPrompt() {
+  const list = (t, pk) => lookup(t, pk).map(v => "  - " + v[1]).join("\n");
+  const web = document.getElementById("ed_AngebotsWebseite").value.trim();
+  const name = document.getElementById("ed_Anbieter").value.trim();
+  return `Du hilfst bei der Pflege einer Datenbank mit Bildungs- und Beratungsangeboten (Schwerpunkt KI und Digitalisierung, Raum Heilbronn).
+
+AUFGABE
+Lies die unten angegebene Webseite (bei Bedarf auch relevante Unterseiten wie "Angebote", "Über uns", "Kontakt", "Impressum") und erstelle daraus EINEN Datensatz im unten vorgegebenen JSON-Format.
+
+REGELN
+1. Für Kosten, Teilnahmeform, Region und Vorkenntnisse wählst du jeweils GENAU EINEN Begriff, wörtlich aus den Listen unten. Für Zielgruppen wählst du alle passenden Begriffe, für Angebotsformate und für Themen jeweils HÖCHSTENS 4 (nur die Hauptformate bzw. Hauptthemen), ebenfalls wörtlich aus den Listen.
+2. Erfinde keine Begriffe. Passt keiner sicher, lass das Feld leer ("" bzw. []) und erkläre es unter "Hinweise".
+3. Fülle nur, was die Webseite belegt. Nichts raten. Unklares bleibt leer und wird unter "Hinweise" erwähnt.
+4. "ZielgruppenOriginal": wie die Webseite selbst ihre Zielgruppen benennt, möglichst nah am Wortlaut, kurz.
+5. "Angebotsbeschreibung": die konkreten Angebote in 1–4 kurzen Sätzen oder Stichpunkten (erscheint auf der Ergebniskarte).
+6. Kosten: Sind manche Angebote ausdrücklich kostenlos und andere kostenpflichtig, wähle "teils kostenlos". Ist zu den Kosten nichts belegt, wähle "keine Angabe oder auf Anfrage".
+7. Kontakt: bevorzugt allgemeine Kontaktdaten (Funktionsadresse, Telefon, Kontaktformular).
+8. Vorkenntnisse: das MINDESTNIVEAU, also der niedrigste Einstieg ins Angebot. Gibt es Angebote für Einsteiger und für Fortgeschrittene, wähle die Einsteiger-Stufe.
+9. "Zugangsvoraussetzungen": true, wenn die Teilnahme formale Hürden hat (z. B. Schul- oder Hochschulabschluss, Bewerbung, Auswahlverfahren, Mindestalter, Mitgliedschaft), sonst false. Die Hürden unter "Hinweise" kurz nennen.
+10. Teilnahmeform: "Präsenz und online", wenn es beides gibt (getrennte Angebote oder hybride Termine).
+11. Region = ORT des Angebots (wo es stattfindet), nicht für wen es gedacht ist. Wähle den kleinsten passenden Ort: Heilbronn Stadt und Landkreis (inkl. Neckarsulm usw.), Hohenlohe, sonst Region Heilbronn-Franken (auch wenn es an mehreren Orten der Region stattfindet), Land Baden-Württemberg, Bundesweit (außerhalb Baden-Württembergs oder an vielen Orten in Deutschland). Hat der Anbieter auch einen Standort in Heilbronn, an dem das Angebot stattfindet, wähle Heilbronn. Reine Online-Angebote: Sitz des Anbieters.
+12. Angebotsformat "Online-Angebot / Plattform" nur, wenn es online tatsächlich etwas zum Lernen oder Nutzen gibt (Kurse, Werkzeuge, Datenbanken) – nicht schon wegen einer Informations-Webseite.
+13. Themen = WORUM es inhaltlich geht, nicht wie es angeboten wird (das ist das Angebotsformat) und nicht für wen (das ist die Zielgruppe). Ein Thema nur wählen, wenn das Angebot sich ausdrücklich damit befasst. "KI-Grundlagen" nur bei Einstiegsangeboten (passt nicht zu Vorkenntnissen "Fortgeschrittene Kenntnisse" oder "Expertenwissen"). "Digitaler Alltag" = Umgang mit Internet, Smartphone, Online-Diensten im täglichen Leben.
+14. Antworte NUR mit dem JSON in einem Codeblock, ohne weiteren Text.
+
+BEGRIFFSLISTEN
+Kosten:
+${list("Kosten","KostenID")}
+Teilnahmeform:
+${list("Teilnahmeform","TeilnahmeformID")}
+Region:
+${list("Region","RegionID")}
+Vorkenntnisse:
+${list("Vorkenntnisse","VorkenntnisseID")}
+Zielgruppen:
+${list("Zielgruppe","ZielgruppeID")}
+Angebotsformate:
+${list("Angebotsformat","FormatID")}
+Themen:
+${list("Thema","ThemaID")}
+
+ANTWORTFORMAT
+{
+  "Anbieter": "",
+  "AngebotsWebseite": "",
+  "Anbieterprofil": "",
+  "AufgabenUndZiele": "",
+  "Kosten": "",
+  "Teilnahmeform": "",
+  "Region": "",
+  "Vorkenntnisse": "",
+  "Zugangsvoraussetzungen": false,
+  "Zielgruppen": [],
+  "ZielgruppenOriginal": "",
+  "Angebotsformate": [],
+  "Themen": [],
+  "Angebotsbeschreibung": "",
+  "Kontakt": "",
+  "Ortsadresse": "",
+  "FoerdererTraeger": "",
+  "Hinweise": ""
+}
+
+WEBSEITE
+${web || "(hier die Webadresse einfügen)"}${name ? "\nAnbieter laut Datenbank: " + name : ""}`;
+}
+
+async function copyText(text) {
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok = document.execCommand("copy"); ta.remove();
+    } catch (e) {}
+  }
+  return ok;
+}
+
+async function kiCopyPrompt() {
+  const text = kiBuildPrompt();
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok = document.execCommand("copy"); ta.remove();
+    } catch (e) {}
+  }
+  if (ok) {
+    const web = document.getElementById("ed_AngebotsWebseite").value.trim();
+    kiMsg(`✓ KI-Auftrag kopiert. Jetzt im KI-Chat einfügen${web ? "" : " und am Ende die Webadresse ergänzen"}, absenden und die Antwort hier über „KI-Ergebnis einfügen“ zurückholen.`, "ok");
+  } else {
+    kiMsg(`Automatisches Kopieren ist hier nicht möglich. Bitte den Text unten markieren und kopieren:<textarea readonly style="min-height:200px">${escapeHtml(text)}</textarea>`, "err");
+  }
+}
+
+function kiNorm(s) { return String(s ?? "").toLowerCase().replace(/[\u2010-\u2015]/g, "-").replace(/\s+/g, " ").trim(); }
+
+function kiParse(raw) {
+  let t = String(raw || "").replace(/```(?:json)?/gi, "").trim();
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("Kein Datenblock gefunden. Bitte die komplette Antwort der KI einfügen (sie beginnt mit { und endet mit }).");
+  t = t.slice(a, b + 1);
+  try { return JSON.parse(t); } catch (e) {}
+  // Notlösung: typografische Anführungszeichen als Trennzeichen (manche Programme ersetzen sie beim Kopieren)
+  try { return JSON.parse(t.replace(/[\u201C\u201D]/g, '"')); }
+  catch (e) { throw new Error("Die Antwort ist unvollständig oder beschädigt und kann nicht gelesen werden. Bitte erneut vollständig kopieren."); }
+}
+
+function kiSuggestBox(anchor, label, onAccept) {
+  const box = document.createElement("div");
+  box.className = "ki-sugg";
+  box.innerHTML = `<div><strong>KI-Vorschlag</strong> (abweichend vom bisherigen Eintrag):</div><div class="txt"></div>`;
+  box.querySelector(".txt").textContent = label;
+  const yes = document.createElement("button"); yes.type = "button"; yes.className = "primary"; yes.textContent = "Vorschlag einsetzen";
+  const no = document.createElement("button"); no.type = "button"; no.textContent = "Verwerfen";
+  box._accept = () => { onAccept(); box.remove(); kiUpdatePending(); };
+  yes.onclick = box._accept;
+  no.onclick = () => { box.remove(); kiUpdatePending(); };
+  box.append(yes, no);
+  anchor.after(box);
+}
+
+function kiUpdatePending() {
+  const n = document.querySelectorAll(".ki-sugg:not(.ki-sugg-t)").length;
+  const box = document.getElementById("kiPending");
+  if (!box) return;
+  box.classList.toggle("hidden", n === 0);
+  document.getElementById("kiPendingText").innerHTML = n
+    ? `<strong>${n} ${n === 1 ? "Vorschlag wartet" : "Vorschläge warten"} noch auf deine Entscheidung.</strong> Entweder unten in den blauen Kästen einzeln entscheiden oder hier alle auf einmal. Tipp: Was du behalten willst, zuerst unten einzeln „Verwerfen“, dann „Alle Vorschläge einsetzen“.`
+    : "";
+}
+
+function kiApply(id) {
+  document.querySelectorAll(".ki-sugg:not(.ki-sugg-t)").forEach(e => e.remove());
+  document.querySelectorAll(".ki-proposed").forEach(e => e.classList.remove("ki-proposed"));
+  document.querySelectorAll(".ki-filled").forEach(e => e.classList.remove("ki-filled"));
+  let data;
+  try { data = kiParse(document.getElementById("kiPasteText").value); }
+  catch (e) { kiMsg(escapeHtml(e.message), "err"); return; }
+
+  let filled = 0, suggested = 0;
+  const notes = [];
+
+  // Textfelder: leer → ausfüllen, abweichend → Vorschlag anzeigen
+  KI_TEXT.forEach(col => {
+    const v = data[col];
+    if (typeof v !== "string" || !v.trim()) return;
+    const el = document.getElementById("ed_" + col);
+    if (!el) return;
+    const cur = el.value.trim();
+    if (!cur) { el.value = v.trim(); el.classList.add("ki-filled"); el.dispatchEvent(new Event("input")); filled++; }
+    else if (kiNorm(cur) !== kiNorm(v)) {
+      kiSuggestBox(el, v.trim(), () => { el.value = v.trim(); el.classList.add("ki-filled"); el.dispatchEvent(new Event("input")); });
+      suggested++;
+    }
+  });
+
+  // Dropdowns
+  Object.entries(KI_1N).forEach(([key, fk]) => {
+    const v = data[key];
+    if (typeof v !== "string" || !v.trim()) return;
+    const sel = document.getElementById("ed_" + fk);
+    const opt = [...sel.options].find(o => o.value !== "" && kiNorm(o.text) === kiNorm(v));
+    if (!opt) { notes.push(`${key}: „${escapeHtml(v)}“ steht nicht in der Begriffsliste und wurde nicht übernommen.`); return; }
+    if (sel.value === "") { sel.value = opt.value; sel.classList.add("ki-filled"); filled++; }
+    else if (sel.value !== opt.value) {
+      kiSuggestBox(sel, opt.text, () => { sel.value = opt.value; sel.classList.add("ki-filled"); });
+      suggested++;
+    }
+  });
+
+  // Zugangsvoraussetzungen (ja/nein)
+  const zvBox = document.getElementById("ed_Zugangsvoraussetzungen");
+  if (zvBox && typeof data.Zugangsvoraussetzungen === "boolean" && zvBox.checked !== data.Zugangsvoraussetzungen) {
+    if (data.Zugangsvoraussetzungen && !zvBox.checked) { zvBox.checked = true; zvBox.closest("label").classList.add("ki-filled"); filled++; }
+    else { kiSuggestBox(zvBox.closest("label"), "Zugangsvoraussetzungen: nein", () => { zvBox.checked = false; }); suggested++; }
+  }
+  if (Array.isArray(data.Angebotsformate) && data.Angebotsformate.length > 4)
+    notes.push(`Die KI hat ${data.Angebotsformate.length} Angebotsformate genannt. Regel: höchstens 4 Hauptformate – bitte vor dem Übernehmen kürzen.`);
+  if (Array.isArray(data.Themen) && data.Themen.length > 4)
+    notes.push(`Die KI hat ${data.Themen.length} Themen genannt. Regel: höchstens 4 Hauptthemen – bitte vor dem Übernehmen kürzen.`);
+
+  // Ankreuzfelder
+  [["Zielgruppen", "ed_zg"], ["Angebotsformate", "ed_fm"], ["Themen", "ed_th"]].forEach(([key, name]) => {
+    const arr = Array.isArray(data[key]) ? data[key] : (typeof data[key] === "string" && data[key] ? data[key].split(/[;,]/) : []);
+    const boxes = [...document.querySelectorAll(`input[name="${name}"]`)];
+    const hits = [];
+    arr.forEach(v => {
+      const b = boxes.find(x => kiNorm(x.closest("label").textContent) === kiNorm(v));
+      if (b) hits.push(b); else if (String(v).trim()) notes.push(`${key}: „${escapeHtml(v)}“ steht nicht in der Begriffsliste und wurde nicht übernommen.`);
+    });
+    if (!hits.length) return;
+    const anyChecked = boxes.some(x => x.checked);
+    hits.forEach(b => b.closest("label").classList.add("ki-proposed"));
+    if (!anyChecked) { hits.forEach(b => b.checked = true); filled++; }
+    else {
+      const missing = hits.filter(b => !b.checked);
+      if (missing.length) {
+        const anchor = boxes[0].closest(".checks");
+        kiSuggestBox(anchor, "zusätzlich ankreuzen: " + missing.map(b => b.closest("label").textContent.trim()).join(", "),
+          () => missing.forEach(b => b.checked = true));
+        suggested++;
+      }
+    }
+  });
+
+  // Termine werden hier bewusst NICHT übernommen (eigener Bereich „KI-Unterstützung nur für Termine“)
+  if (Array.isArray(data.Termine) && data.Termine.length)
+    notes.push(`Die Antwort enthielt ${data.Termine.length} Termin${data.Termine.length === 1 ? "" : "e"}. ${data.Termine.length === 1 ? "Dieser wurde" : "Diese wurden"} hier nicht übernommen – Termine bitte über „KI-Auftrag Termine kopieren“ im Bereich Termine pflegen.`);
+
+  // Duplikat-Prüfung
+  const name = kiNorm(document.getElementById("ed_Anbieter").value);
+  const host = (u) => { try { return new URL(/^https?:/i.test(u) ? u : "https://" + u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+  const myHost = host(document.getElementById("ed_AngebotsWebseite").value.trim());
+  ed.forEach(({ AngebotID: oid, Anbieter: oname, AngebotsWebseite: oweb }) => {
+    if (oid === id) return;
+    if ((name && kiNorm(oname) === name) || (myHost && oweb && host(String(oweb).trim()) === myHost))
+      notes.push(`Möglicher Doppeleintrag: Es gibt bereits „${escapeHtml(oname)}“ (Nr. ${oid}).`);
+  });
+
+  if (typeof data.Hinweise === "string" && data.Hinweise.trim()) notes.unshift("Hinweis der KI: " + escapeHtml(data.Hinweise.trim()));
+
+  document.getElementById("kiPasteArea").classList.add("hidden");
+  document.getElementById("kiPasteText").value = "";
+  kiMsg(`✓ Übernommen: ${filled} leere${filled === 1 ? "s Feld" : " Felder"} ausgefüllt (blau hinterlegt)` +
+        (suggested ? `, ${suggested} abweichende${suggested === 1 ? "r Vorschlag" : " Vorschläge"} zur Entscheidung (blaue Kästen unter den Feldern)` : "") +
+        `. Blau umrandete Begriffe hat die KI vorgeschlagen.` +
+        (notes.length ? `<ul>${notes.map(n => `<li>${n}</li>`).join("")}</ul>` : ""), "ok");
+  kiUpdatePending();
+}
+
+/* ============================================================
+   KI-Unterstützung NUR für Termine (getrennt vom allgemeinen Auftrag)
+   ============================================================ */
+function ktMsg(html, cls) {
+  const m = document.getElementById("ktMsg");
+  m.className = "ki-msg " + (cls || "");
+  m.innerHTML = html;
+}
+
+function ktBuildPrompt() {
+  const list = (t, pk) => lookup(t, pk).map(v => "  - " + v[1]).join("\n");
+  const web = document.getElementById("ed_AngebotsWebseite").value.trim();
+  const name = document.getElementById("ed_Anbieter").value.trim();
+  return `KI-Auftrag NUR TERMINE.   Du hilfst bei der Pflege einer Datenbank mit Bildungs- und Beratungsangeboten (Schwerpunkt KI und Digitalisierung, Raum Heilbronn).
+
+AUFGABE
+Lies die unten angegebene Webseite und suche gezielt nach konkret datierten, KOMMENDEN Veranstaltungen. Prüfe dazu auch relevante Unterseiten wie "Termine", "Veranstaltungen", "Events", "Kalender", "Aktuelles", "News", "Angebote" oder "Bewerbung".
+Liefere AUSSCHLIESSLICH die Termine. Alle anderen Felder des Datensatzes bleiben unverändert und werden NICHT zurückgegeben.
+
+REGELN
+1. Heute ist der ${formatDate(todayISO())}. Nur Termine ab heute eintragen, vergangene weglassen.
+2. Nur Termine, die die Webseite mit konkretem Datum belegt. Nichts raten, nichts aus allgemeinem Wissen ergänzen.
+3. "Datum" im Format JJJJ-MM-TT, "Beginn"/"Ende" im Format HH:MM (leer, wenn nicht angegeben).
+4. "Teilnahmeform", "Format" und "Kosten" je Termin wörtlich aus den Listen unten wählen, jeweils GENAU EINEN Begriff. Passt keiner sicher oder fehlt die Angabe, bleibt das Feld leer.
+5. Wiederkehrende Termine (z. B. "jeden ersten Dienstag") als einzelne konkrete Termine eintragen, höchstens die nächsten drei; die Regel in "Beschreibung" nennen.
+6. Höchstens 10 Termine, die nächstliegenden zuerst.
+7. "Link" = Detailseite des Termins, falls vorhanden, sonst leer.
+8. "Anmeldung" = wie und wo man sich anmeldet (Link, E-Mail, Frist), falls angegeben.
+9. "Beschreibung" = 1–2 kurze Sätze zum Inhalt des Termins.
+10. Gibt es keine datierten kommenden Termine, ist "Termine" eine leere Liste [].
+11. Unter "Hinweise" kurz vermerken: welche Seiten geprüft wurden, ob Seiten nicht erreichbar waren, und welche Termine bewusst weggelassen wurden (z. B. vergangen oder ohne konkretes Datum).
+12. Antworte NUR mit dem JSON in einem Codeblock, ohne weiteren Text.
+
+BEGRIFFSLISTEN
+Kosten:
+${list("Kosten","KostenID")}
+Teilnahmeform:
+${list("Teilnahmeform","TeilnahmeformID")}
+Format:
+${list("Angebotsformat","FormatID")}
+
+ANTWORTFORMAT
+{
+  "Anbieter": "",
+  "Hinweise": "",
+  "Termine": [
+    {
+      "Titel": "",
+      "Datum": "",
+      "Beginn": "",
+      "Ende": "",
+      "Teilnahmeform": "",
+      "Ort": "",
+      "Format": "",
+      "Kosten": "",
+      "Anmeldung": "",
+      "Link": "",
+      "Beschreibung": ""
+    }
+  ]
+}
+
+WEBSEITE
+${web || "(hier die Webadresse einfügen)"}${name ? "\nAnbieter laut Datenbank: " + name : ""}`;
+}
+
+async function ktCopyPrompt() {
+  const text = ktBuildPrompt();
+  if (await copyText(text)) {
+    const web = document.getElementById("ed_AngebotsWebseite").value.trim();
+    ktMsg(`✓ KI-Auftrag Termine kopiert. Jetzt im KI-Chat einfügen${web ? "" : " und am Ende die Webadresse ergänzen"}, absenden und die Antwort hier über „Termine-Ergebnis einfügen“ zurückholen.`, "ok");
+  } else {
+    ktMsg(`Automatisches Kopieren ist hier nicht möglich. Bitte den Text unten markieren und kopieren:<textarea readonly style="min-height:200px">${escapeHtml(text)}</textarea>`, "err");
+  }
+}
+
+function ktApply() {
+  document.getElementById("ktPreview").innerHTML = "";
+  let data;
+  try { data = kiParse(document.getElementById("ktPasteText").value); }
+  catch (e) { ktMsg(escapeHtml(e.message), "err"); return; }
+  if (!Array.isArray(data.Termine)) { ktMsg("Die Antwort enthält keine Liste „Termine“. Wurde wirklich der Termine-Auftrag verwendet?", "err"); return; }
+
+  const notes = [];
+  const today = todayISO();
+  const toISO = (v) => {
+    v = String(v || "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    const m = v.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+    return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+  };
+  const toTime = (v) => { const m = String(v || "").match(/(\d{1,2})[:.](\d{2})/); return m ? m[1].padStart(2, "0") + ":" + m[2] : ""; };
+  const findId = (table, pk, text, label, titel) => {
+    if (!text || !String(text).trim()) return null;
+    const hit = lookup(table, pk).find(([, t]) => kiNorm(t) === kiNorm(text));
+    if (!hit) { notes.push(`„${escapeHtml(titel || "Termin")}“ – ${label}: „${escapeHtml(text)}“ steht nicht in der Begriffsliste und bleibt leer.`); return null; }
+    return hit[0];
+  };
+  const isSame = (e, t) => e.Datum === t.Datum && (kiNorm(e.Titel) === kiNorm(t.Titel) || (t.Beginn && e.Beginn === t.Beginn));
+
+  let skippedPast = 0, skippedNoDate = 0;
+  const fresh = [];
+  data.Termine.forEach(x => {
+    if (!x || typeof x !== "object") return;
+    const datum = toISO(x.Datum);
+    const titel = String(x.Titel || "").trim();
+    if (!datum) { if (titel || x.Datum) skippedNoDate++; return; }
+    if (datum < today) { skippedPast++; return; }
+    const t = { Titel: titel, Datum: datum, Beginn: toTime(x.Beginn), Ende: toTime(x.Ende),
+      TeilnahmeformID: findId("Teilnahmeform", "TeilnahmeformID", x.Teilnahmeform, "Teilnahmeform", titel),
+      Ort: String(x.Ort || "").trim(), FormatID: findId("Angebotsformat", "FormatID", x.Format, "Format", titel),
+      KostenID: findId("Kosten", "KostenID", x.Kosten, "Kosten", titel),
+      Anmeldung: String(x.Anmeldung || "").trim(), Link: String(x.Link || "").trim(), Beschreibung: String(x.Beschreibung || "").trim(), _ki: true };
+    if (fresh.some(e => isSame(e, t))) return;          // doppelt in der KI-Antwort
+    t._exists = edTermine.some(e => isSame(e, t));      // schon im Angebot vorhanden
+    fresh.push(t);
+  });
+  if (skippedPast) notes.push(`${skippedPast} vergangene${skippedPast === 1 ? "r Termin" : " Termine"} ignoriert.`);
+  if (skippedNoDate) notes.push(`${skippedNoDate} Termin${skippedNoDate === 1 ? "" : "e"} ohne lesbares Datum ignoriert.`);
+  if (typeof data.Hinweise === "string" && data.Hinweise.trim()) notes.unshift("Hinweis der KI: " + escapeHtml(data.Hinweise.trim()));
+  const notesHtml = notes.length ? `<ul>${notes.map(n => `<li>${n}</li>`).join("")}</ul>` : "";
+
+  document.getElementById("ktPasteArea").classList.add("hidden");
+  document.getElementById("ktPasteText").value = "";
+
+  if (!fresh.length) {
+    ktMsg(`Die KI hat keine kommenden Termine gefunden. Die bisherigen Termine bleiben unverändert.` + notesHtml, "ok");
+    return;
+  }
+
+  const existing = edTermine.length;
+  const existingFuture = edTermine.filter(t => !t.Datum || t.Datum >= today).length;
+  const box = document.createElement("div");
+  box.className = "ki-sugg ki-sugg-t";
+  box.innerHTML = `<div><strong>KI-Vorschlag:</strong> ${fresh.length} kommende${fresh.length === 1 ? "r Termin" : " Termine"} gefunden – bitte auswählen:</div>` +
+    fresh.map((t, i) => `<label class="tchk"><input type="checkbox" checked data-i="${i}"><span><strong>${escapeHtml(formatDate(t.Datum))}${t.Beginn ? " " + escapeHtml(t.Beginn) : ""}</strong> – ${escapeHtml(t.Titel || "ohne Titel")}${t._exists ? ` <em style="color:var(--muted)">(bereits vorhanden)</em>` : ""}</span></label>`).join("") +
+    (existing ? `<div style="margin:8px 0 4px"><strong>Bisherige Termine dieses Angebots (${existing}):</strong></div>
+      <label class="tchk"><input type="radio" name="ktMode" value="replace" checked><span><strong>Ersetzen</strong> – bisherige Termine entfernen, nur die ausgewählten behalten (empfohlen, räumt vergangene Termine mit auf)</span></label>
+      <label class="tchk"><input type="radio" name="ktMode" value="add"><span><strong>Ergänzen</strong> – bisherige Termine behalten (${existingFuture} kommend), neue hinzufügen; bereits vorhandene werden nicht doppelt angelegt</span></label>` : "");
+  const yes = document.createElement("button"); yes.type = "button"; yes.className = "primary"; yes.textContent = "Termine übernehmen";
+  const no = document.createElement("button"); no.type = "button"; no.textContent = "Verwerfen";
+  box._accept = () => {
+    const chosen = [...box.querySelectorAll("input[data-i]")].filter(c => c.checked).map(c => fresh[Number(c.dataset.i)]);
+    const mode = box.querySelector('input[name="ktMode"]:checked')?.value || "replace";
+    let added = 0;
+    if (mode === "replace") {
+      // bereits vorhandene Termine behalten ihre bisherigen (evtl. von Hand ergänzten) Angaben
+      edTermine = chosen.map(t => { const old = t._exists && edTermine.find(e => isSame(e, t)); if (old) return old; const c = { ...t }; delete c._exists; return c; });
+      added = chosen.length;
+    } else {
+      chosen.forEach(t => { if (!edTermine.some(e => isSame(e, t))) { const c = { ...t }; delete c._exists; edTermine.push(c); added++; } });
+    }
+    renderTerminEditor(); box.remove();
+    ktMsg(`✓ ${mode === "replace" && existing ? "Termine ersetzt" : "Termine ergänzt"}: ${added} Termin${added === 1 ? "" : "e"} übernommen (mit „KI“ markiert). Dauerhaft gespeichert wird erst mit „Übernehmen“ unten und danach „Datenbank speichern“.` + notesHtml, "ok");
+  };
+  yes.onclick = box._accept;
+  no.onclick = () => { box.remove(); ktMsg("Termin-Vorschläge verworfen. Die bisherigen Termine bleiben unverändert.", "ok"); };
+  box.append(yes, no);
+  document.getElementById("ktPreview").appendChild(box);
+  ktMsg(notesHtml ? notesHtml : "", "ok");
+}
+
+function renderTerminEditor() {
+  const box = document.getElementById("edTermine");
+  if (!box) return;
+  const today = todayISO();
+  edTermine.sort((a, b) => (a._open ? -1 : b._open ? 1 : 0) || String(a.Datum || "0").localeCompare(String(b.Datum || "0")) || String(a.Beginn || "").localeCompare(String(b.Beginn || "")));
+  const opts = (table, pk, sel) => `<option value="">–</option>` + lookup(table, pk).map(([v, t]) => `<option value="${v}" ${sel === v ? "selected" : ""}>${escapeHtml(t)}</option>`).join("");
+  box.innerHTML = edTermine.length ? "" : `<p class="form-hint" style="margin:0 0 10px">Noch keine Termine eingetragen.</p>`;
+  edTermine.forEach((t, i) => {
+    const past = t.Datum && t.Datum < today;
+    const d = document.createElement("details");
+    d.className = "ted" + (t._ki ? " ki-new" : "") + (past ? " past" : "");
+    if (t._open) d.open = true;
+    d.innerHTML = `
+      <summary><span><strong>${t.Datum ? escapeHtml(formatDate(t.Datum)) : "ohne Datum"}</strong>${t.Beginn ? " " + escapeHtml(t.Beginn) : ""} – ${escapeHtml(t.Titel || "neuer Termin")}${past ? " (vergangen)" : ""}${t._ki ? " · KI" : ""}</span></summary>
+      <div class="ted-body">
+        <div class="fgroup"><label>Titel</label><input type="text" data-f="Titel" value="${escapeAttr(t.Titel ?? "")}"></div>
+        <div class="row3">
+          <div class="fgroup"><label>Datum *</label><input type="date" data-f="Datum" value="${escapeAttr(t.Datum ?? "")}"></div>
+          <div class="fgroup"><label>Beginn</label><input type="time" data-f="Beginn" value="${escapeAttr(t.Beginn ?? "")}"></div>
+          <div class="fgroup"><label>Ende</label><input type="time" data-f="Ende" value="${escapeAttr(t.Ende ?? "")}"></div>
+        </div>
+        <div class="row3">
+          <div class="fgroup"><label>Teilnahmeform</label><select data-f="TeilnahmeformID" data-num="1">${opts("Teilnahmeform", "TeilnahmeformID", t.TeilnahmeformID)}</select></div>
+          <div class="fgroup"><label>Format</label><select data-f="FormatID" data-num="1">${opts("Angebotsformat", "FormatID", t.FormatID)}</select></div>
+          <div class="fgroup"><label>Kosten</label><select data-f="KostenID" data-num="1">${opts("Kosten", "KostenID", t.KostenID)}</select></div>
+        </div>
+        <div class="fgroup"><label>Ort</label><input type="text" data-f="Ort" value="${escapeAttr(t.Ort ?? "")}"></div>
+        <div class="fgroup"><label>Anmeldung</label><input type="text" data-f="Anmeldung" value="${escapeAttr(t.Anmeldung ?? "")}"></div>
+        <div class="fgroup"><label>Link</label><input type="text" data-f="Link" value="${escapeAttr(t.Link ?? "")}"></div>
+        <div class="fgroup"><label>Beschreibung</label><textarea data-f="Beschreibung">${escapeHtml(t.Beschreibung ?? "")}</textarea></div>
+        <button type="button" class="btn btn-danger" data-del="1">Termin löschen</button>
+      </div>`;
+    d.addEventListener("toggle", () => { t._open = d.open; });
+    d.querySelectorAll("[data-f]").forEach(el => el.addEventListener("input", () => {
+      const v = el.value;
+      t[el.dataset.f] = el.dataset.num ? (v === "" ? null : Number(v)) : v;
+    }));
+    d.querySelectorAll("select[data-f]").forEach(el => el.addEventListener("change", () => {
+      t[el.dataset.f] = el.value === "" ? null : Number(el.value);
+    }));
+    d.querySelector("[data-del]").addEventListener("click", () => {
+      if (!confirm(`Termin „${t.Titel || formatDate(t.Datum) || "ohne Titel"}“ entfernen?`)) return;
+      edTermine.splice(edTermine.indexOf(t), 1); renderTerminEditor();
+    });
+    box.appendChild(d);
+  });
+  const hasPast = edTermine.some(t => t.Datum && t.Datum < today);
+  document.getElementById("tPast").classList.toggle("hidden", !hasPast);
+}
+
+async function saveEditor(id) {
+  if (edTermine.some(t => !t.Datum)) { alert("Mindestens ein Termin hat kein Datum. Bitte Datum eintragen oder den Termin löschen."); return; }
+  const pending = document.querySelectorAll(".ki-sugg").length;
+  if (pending && !confirm(`${pending} KI-${pending === 1 ? "Vorschlag ist" : "Vorschläge sind"} noch nicht entschieden und ${pending === 1 ? "wird" : "werden"} NICHT übernommen.\n\nTrotzdem speichern?\n\n(Abbrechen → zurück zum Formular, dort „Alle Vorschläge einsetzen“ oder einzeln entscheiden.)`)) return;
+  const isNew = id === null;
+  const val = {};
+  TEXT_FIELDS.forEach(f => {
+    const v = document.getElementById("ed_" + f.col).value;
+    val[f.col] = v.trim() === "" ? null : v;
+  });
+  if (!val.Anbieter) { alert("Bitte einen Anbieter bzw. Namen eintragen."); return; }
+  FILTERS.filter(f => f.type === "1n").forEach(f => {
+    const v = document.getElementById("ed_" + f.fk).value;
+    val[f.fk] = v === "" ? null : Number(v);
+  });
+  const zg = [...document.querySelectorAll('input[name="ed_zg"]:checked')].map(c => Number(c.value));
+  const fm = [...document.querySelectorAll('input[name="ed_fm"]:checked')].map(c => Number(c.value));
+  const th = [...document.querySelectorAll('input[name="ed_th"]:checked')].map(c => Number(c.value));
+  const zvBox = document.getElementById("ed_Zugangsvoraussetzungen");
+  if (zvBox) val.Zugangsvoraussetzungen = zvBox.checked;
+  const akBox = document.getElementById("ed_Aktiv");
+  if (akBox) val.Aktiv = akBox.checked;
+
+  const hints = [];
+  if (!zg.length) hints.push("keine Zielgruppe");
+  if (!fm.length) hints.push("kein Angebotsformat");
+  if (fm.length > 4) hints.push(`${fm.length} Angebotsformate (Regel: höchstens 4 Hauptformate)`);
+  if (th.length > 4) hints.push(`${th.length} Themen (Regel: höchstens 4 Hauptthemen)`);
+  FILTERS.filter(f => f.type === "1n").forEach(f => { if (val[f.fk] === null) hints.push(f.key + " nicht festgelegt"); });
+  if (hints.length && !confirm("Hinweis: " + hints.join(", ") + ".\n\nFehlende Begriffe: Bei der Suche nach diesen Kriterien wird das Angebot nicht gefunden. Zu viele Formate oder Themen: Die Suche trennt schlechter.\n\nTrotzdem übernehmen?")) return;
+
+  if (hasColumn("Angebot", "LetzteAktualisierung")) val.LetzteAktualisierung = todayISO();
+  if (isNew) val.Aktiv = true;
+  try {
+    id = await rpc("save_offer", { o: { ...val, AngebotID: id, Zielgruppen: zg, Formate: fm, Themen: th,
+      Termine: edTermine.map(t => ({ Titel: t.Titel || null, Datum: t.Datum, Beginn: t.Beginn || null, Ende: t.Ende || null,
+        TeilnahmeformID: t.TeilnahmeformID ?? null, Ort: t.Ort || null, FormatID: t.FormatID ?? null, KostenID: t.KostenID ?? null,
+        Anmeldung: t.Anmeldung || null, Link: t.Link || null, Beschreibung: t.Beschreibung || null, Automatisch: !!t.Automatisch })) } });
+  } catch (e) {
+    alert("Speichern fehlgeschlagen:\n\n" + e.message);
+    return;
+  }
+  await nachAenderung();
+  openDetail(id);
+}
+
+async function deleteAngebot(id, name) {
+  if (!confirm(`„${name || "Dieses Angebot"}“ wirklich löschen?\n\nDas lässt sich nicht rückgängig machen.`)) return;
+  try { await api("Angebot?AngebotID=eq." + Number(id), undefined, "DELETE"); }
+  catch (e) { alert("Löschen fehlgeschlagen:\n\n" + e.message); return; }
+  closeModal();
+  nachAenderung();
+}
+
+
+function closeModal() { document.getElementById("modalOverlay").classList.remove("open"); }
+
+/* ============================================================
+   Sammelimport Termine
+   Eine JSON-Datei mit Terminen für viele Angebote (je mit AngebotID)
+   prüfen, pro Angebot und pro Termin abhaken, dann übernehmen.
+   ============================================================ */
+const SI_TYP = "Angebotsfinder-Termine";
+let siPlan = [];
+
+function siMsg(html, cls) { const m = document.getElementById("siMsg"); if (m) { m.className = "ki-msg " + (cls || ""); m.innerHTML = html; } }
+function siToISO(v) {
+  v = String(v ?? "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const m = v.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+}
+function siToTime(v) { const m = String(v ?? "").match(/(\d{1,2})[:.](\d{2})/); return m ? m[1].padStart(2, "0") + ":" + m[2] : ""; }
+function siSame(e, t) { return e.Datum === t.Datum && (kiNorm(e.Titel) === kiNorm(t.Titel) || (!!t.Beginn && e.Beginn === t.Beginn)); }
+function siWhen(t) {
+  const wd = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  const d = new Date(t.Datum + "T12:00:00");
+  return (isNaN(d) ? "" : wd[d.getDay()] + " ") + formatDate(t.Datum) + (t.Beginn ? " " + t.Beginn : "");
+}
+function siParse(raw) {
+  let t = String(raw || "").replace(/```(?:json)?/gi, "").trim();
+  const iO = t.indexOf("{"), iA = t.indexOf("[");
+  const a = (iA >= 0 && (iO < 0 || iA < iO)) ? iA : iO;
+  const b = Math.max(t.lastIndexOf("}"), t.lastIndexOf("]"));
+  if (a < 0 || b <= a) throw new Error("Kein Datenblock gefunden. Bitte die komplette Sammeldatei einfügen (sie beginnt mit { und endet mit }).");
+  t = t.slice(a, b + 1);
+  try { return JSON.parse(t); } catch (e) {}
+  try { return JSON.parse(t.replace(/[“”]/g, '"')); }
+  catch (e) { throw new Error("Die Datei ist unvollständig oder beschädigt und kann nicht gelesen werden (" + escapeHtml(e.message) + ")."); }
+}
+
+function siBuildPrompt() {
+  const list = (t, pk) => lookup(t, pk).map(v => "  - " + v[1]).join("\n");
+  const rows = ed.filter(a => a.Aktiv).map(a => [a.AngebotID, a.Anbieter, a.AngebotsWebseite]);
+  const angebote = rows.map(([id, n, w]) => `${id} | ${n || ""} | ${w || "(keine Webseite eingetragen)"}`).join("\n");
+  return `KI-AUFTRAG: TERMINE ALLER ANGEBOTE AKTUALISIEREN (SAMMELDATEI)
+Du hilfst bei der Pflege einer Datenbank mit Bildungs- und Beratungsangeboten (Schwerpunkt KI und Digitalisierung, Raum Heilbronn).
+
+AUFGABE
+Lies für JEDES Angebot der Liste unten die Webseite und suche gezielt nach konkret datierten, KOMMENDEN Veranstaltungen. Prüfe dazu auch relevante Unterseiten wie "Termine", "Veranstaltungen", "Events", "Kalender", "Aktuelles", "News", "Angebote" oder "Bewerbung".
+Liefere das Ergebnis als EINE JSON-Datei (Dateiname z. B. AF_Termine_JJJJ-MM-TT.json). Prüfe vor der Ausgabe, dass die Datei gültiges JSON ist.
+
+REGELN
+1. Heute ist der ${formatDate(todayISO())}. Nur Termine ab heute eintragen, vergangene weglassen.
+2. Nur Termine, die die Webseite mit konkretem Datum belegt. Nichts raten, nichts aus allgemeinem Wissen ergänzen.
+3. "Datum" im Format JJJJ-MM-TT, "Beginn"/"Ende" im Format HH:MM (leer, wenn nicht angegeben).
+4. "Teilnahmeform", "Format" und "Kosten" je Termin wörtlich aus den Listen unten wählen, jeweils GENAU EINEN Begriff. Passt keiner sicher oder fehlt die Angabe, bleibt das Feld leer.
+5. Wiederkehrende Termine als einzelne konkrete Termine eintragen, höchstens die nächsten drei; die Regel in "Beschreibung" nennen.
+6. Höchstens 10 Termine je Angebot, die nächstliegenden zuerst.
+7. "Link" = Detailseite des Termins, falls vorhanden. "Anmeldung" = wie/wo/bis wann, falls angegeben. "Beschreibung" = 1–2 kurze Sätze.
+8. JEDES Angebot der Liste erscheint genau einmal in "Angebote", mit unveränderter "AngebotID" und "Anbieter" – auch ohne Termine (dann "Termine": []).
+9. "Status":
+   - "ok" = Webseite gelesen (auch wenn keine Termine gefunden wurden)
+   - "nicht lesbar" = Webseite nicht erreichbar, leer, "in Bearbeitung" oder Termine werden erst im Browser nachgeladen. Dann "Termine": [] und in "Hinweise" kurz den Grund nennen.
+10. "Hinweise" je Angebot: welche Seiten geprüft wurden und welche Termine bewusst weggelassen wurden.
+11. Keine Angebote hinzufügen, keine anderen Felder der Datenbank zurückgeben.
+
+BEGRIFFSLISTEN
+Kosten:
+${list("Kosten", "KostenID")}
+Teilnahmeform:
+${list("Teilnahmeform", "TeilnahmeformID")}
+Format:
+${list("Angebotsformat", "FormatID")}
+
+DATEIFORMAT
+{
+  "Typ": "${SI_TYP}",
+  "Version": 1,
+  "Stand": "JJJJ-MM-TT",
+  "Angebote": [
+    {
+      "AngebotID": 0,
+      "Anbieter": "",
+      "Status": "ok",
+      "Hinweise": "",
+      "Termine": [
+        {
+          "Titel": "",
+          "Datum": "",
+          "Beginn": "",
+          "Ende": "",
+          "Teilnahmeform": "",
+          "Ort": "",
+          "Format": "",
+          "Kosten": "",
+          "Anmeldung": "",
+          "Link": "",
+          "Beschreibung": ""
+        }
+      ]
+    }
+  ]
+}
+
+ANGEBOTE (AngebotID | Anbieter | Webseite), ${rows.length} Stück
+${angebote}`;
+}
+
+function openSammelimport() {
+  siPlan = [];
+  document.getElementById("modalTitle").textContent = "Termine für mehrere Angebote einfügen";
+  document.getElementById("modalBody").innerHTML = `
+    <div class="edit-form si">
+      <p class="form-hint" style="margin:0 0 14px">Liest eine Sammeldatei (JSON) mit Terminen für viele Angebote ein. Vor dem Übernehmen wird pro Angebot angezeigt, was sich ändert – alles lässt sich einzeln abwählen.</p>
+      <div class="ki-box">
+        <div class="pair-title">1. Auftrag für die KI (bei Bedarf)</div>
+        <div class="ki-btns"><button type="button" class="btn btn-secondary" id="siCopy">Auftrag für Sammeldatei kopieren</button></div>
+        <div id="siCopyMsg" class="ki-msg"></div>
+      </div>
+      <div class="ki-box">
+        <div class="pair-title">2. Sammeldatei einlesen</div>
+        <div class="ki-btns">
+          <label class="btn btn-secondary" for="siFile">JSON-Datei wählen</label>
+          <input type="file" id="siFile">
+        </div>
+        <textarea id="siText" placeholder="… oder den Inhalt der Datei hier einfügen (Strg+A, Strg+C, Strg+V)"></textarea>
+        <div class="ki-btns" style="margin-top:8px"><button type="button" class="btn btn-primary" id="siCheck">Termine prüfen</button></div>
+        <div id="siMsg" class="ki-msg"></div>
+      </div>
+      <div id="siResult"></div>
+      <div class="modal-actions" id="siCloseBar">
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-secondary" id="siClose">Schließen</button>
+      </div>
+    </div>`;
+  document.getElementById("modalOverlay").classList.add("open");
+  document.querySelector(".modal-overlay").scrollTop = 0;
+  document.getElementById("siClose").addEventListener("click", siClose);
+  document.getElementById("siCopy").addEventListener("click", async () => {
+    const text = siBuildPrompt();
+    const m = document.getElementById("siCopyMsg");
+    if (await copyText(text)) { m.className = "ki-msg ok"; m.innerHTML = "✓ Auftrag kopiert (mit Liste aller aktiven Angebote). Im KI-Chat einfügen; die gelieferte .json-Datei dann hier einlesen."; }
+    else { m.className = "ki-msg err"; m.innerHTML = `Automatisches Kopieren ist hier nicht möglich. Bitte den Text markieren und kopieren:<textarea readonly style="min-height:200px">${escapeHtml(text)}</textarea>`; }
+  });
+  document.getElementById("siFile").addEventListener("change", (e) => {
+    const file = e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { document.getElementById("siText").value = reader.result; siCheck(file.name); };
+    reader.onerror = () => siMsg("Die Datei konnte nicht gelesen werden.", "err");
+    reader.readAsText(file, "utf-8");
+  });
+  document.getElementById("siCheck").addEventListener("click", () => siCheck(""));
+}
+
+function siClose() {
+  if (siPlan.length && !confirm("Die geprüften Termine wurden noch nicht übernommen.\n\nTrotzdem schließen?")) return;
+  siPlan = [];
+  closeModal();
+}
+
+function siCheck(fileName) {
+  document.getElementById("siResult").innerHTML = "";
+  siPlan = [];
+  let data;
+  try { data = siParse(document.getElementById("siText").value); }
+  catch (e) { siMsg(e.message, "err"); return; }
+  let entries;
+  if (Array.isArray(data)) entries = data;
+  else if (data && Array.isArray(data.Angebote)) entries = data.Angebote;
+  else if (data && data.AngebotID !== undefined && Array.isArray(data.Termine)) entries = [data];
+  else { siMsg("Die Datei enthält keine Liste „Angebote“. Ist das wirklich eine Sammeldatei für Termine?", "err"); return; }
+  if (data && data.Typ && data.Typ !== SI_TYP) { siMsg(`Unbekannter Dateityp „${escapeHtml(data.Typ)}“ – erwartet wird „${SI_TYP}“.`, "err"); return; }
+
+  const today = todayISO();
+  const maps = {};
+  [["Teilnahmeform", "TeilnahmeformID"], ["Angebotsformat", "FormatID"], ["Kosten", "KostenID"]].forEach(([t, pk]) => {
+    maps[t] = new Map(lookup(t, pk).map(([v, b]) => [kiNorm(b), v]));
+  });
+  const nameOf = new Map();
+  ed.forEach(a => nameOf.set(a.AngebotID, { n: a.Anbieter, w: a.AngebotsWebseite }));
+
+  // gleiche AngebotID mehrfach in der Datei → zusammenführen
+  const byId = new Map();
+  const bad = [];
+  entries.forEach((x, i) => {
+    if (!x || typeof x !== "object") return;
+    const id = Number(x.AngebotID);
+    if (x.AngebotID === undefined || x.AngebotID === null || x.AngebotID === "" || !Number.isInteger(id)) { bad.push(`Eintrag ${i + 1}${x.Anbieter ? " („" + escapeHtml(x.Anbieter) + "“)" : ""} hat keine gültige AngebotID und wird übersprungen.`); return; }
+    if (byId.has(id)) {
+      const p = byId.get(id);
+      p.raw.Termine = [...(p.raw.Termine || []), ...(Array.isArray(x.Termine) ? x.Termine : [])];
+      p.dup = true;
+      if (x.Hinweise) p.raw.Hinweise = [p.raw.Hinweise, x.Hinweise].filter(Boolean).join(" / ");
+    } else byId.set(id, { raw: { ...x, Termine: Array.isArray(x.Termine) ? [...x.Termine] : [] }, dup: false });
+  });
+
+  byId.forEach(({ raw, dup }, id) => {
+    const p = { id, fileName: String(raw.Anbieter || "").trim(), hinweise: String(raw.Hinweise || "").trim(), notes: [], warn: [],
+      neu: [], unv: [], entf: [], past: [], known: nameOf.has(id), unlesbar: false, mode: "replace", checked: false };
+    const db0 = nameOf.get(id);
+    p.dbName = db0 ? db0.n : ""; p.web = db0 ? db0.w : "";
+    const st = String(raw.Status || "").trim();
+    p.unlesbar = raw.Lesbar === false || /nicht\s*lesbar|unlesbar|nicht\s*erreichbar|fehler/i.test(st);
+    if (dup) p.notes.push("Kam in der Datei mehrfach vor – Termine wurden zusammengeführt.");
+    if (!p.known) { p.warn.push("Diese Nr. gibt es in der Datenbank nicht – wird übersprungen."); siPlan.push(p); return; }
+    if (p.fileName && p.dbName) {
+      const a = kiNorm(p.fileName), b = kiNorm(p.dbName);
+      const words = x => new Set(x.split(/[^a-z0-9äöüß]+/).filter(w => w.length >= 4 && !["gmbh", "ggmbh", "heilbronn", "campus", "stiftung", "zentrum"].includes(w)));
+      const wa = words(a), wb = words(b);
+      const shared = [...wa].some(w => wb.has(w)) || a.includes(b) || b.includes(a);
+      if (a !== b && !shared) p.warn.push(`Name in der Datei: „${escapeHtml(p.fileName)}“ – passt die Nr.? Bitte prüfen.`);
+    }
+    const existing = loadTermine(id);
+    const fresh = [];
+    let skippedPast = 0, skippedNoDate = 0;
+    raw.Termine.forEach(x => {
+      if (!x || typeof x !== "object") return;
+      const datum = siToISO(x.Datum);
+      const titel = String(x.Titel || "").trim();
+      if (!datum) { if (titel || x.Datum) skippedNoDate++; return; }
+      if (datum < today) { skippedPast++; return; }
+      const fid = (table, text, label) => {
+        if (!text || !String(text).trim()) return null;
+        const v = maps[table].get(kiNorm(text));
+        if (v === undefined) { p.notes.push(`„${escapeHtml(titel || "Termin")}“ – ${label} „${escapeHtml(text)}“ steht nicht in der Begriffsliste und bleibt leer.`); return null; }
+        return v;
+      };
+      const t = { Titel: titel, Datum: datum, Beginn: siToTime(x.Beginn), Ende: siToTime(x.Ende),
+        TeilnahmeformID: fid("Teilnahmeform", x.Teilnahmeform, "Teilnahmeform"), Ort: String(x.Ort || "").trim(),
+        FormatID: fid("Angebotsformat", x.Format, "Format"), KostenID: fid("Kosten", x.Kosten, "Kosten"),
+        Anmeldung: String(x.Anmeldung || "").trim(), Link: String(x.Link || "").trim(), Beschreibung: String(x.Beschreibung || "").trim() };
+      if (fresh.some(e => siSame(e, t))) return;
+      fresh.push(t);
+    });
+    if (skippedPast) p.notes.push(`${skippedPast} vergangene${skippedPast === 1 ? "r Termin" : " Termine"} in der Datei ignoriert.`);
+    if (skippedNoDate) p.notes.push(`${skippedNoDate} Termin${skippedNoDate === 1 ? "" : "e"} ohne lesbares Datum ignoriert.`);
+    fresh.forEach(t => { const old = existing.find(e => siSame(e, t)); if (old) p.unv.push(old); else p.neu.push({ ...t, _on: true }); });
+    existing.forEach(e => {
+      if (p.unv.includes(e)) return;
+      if (e.Datum && e.Datum < today) p.past.push(e);
+      else p.entf.push({ ...e, _on: true });
+    });
+    p.freshCount = fresh.length;
+    // Voreinstellung
+    if (p.unlesbar) {
+      p.mode = "add"; p.checked = false;
+    } else if (!fresh.length && p.entf.length) {
+      p.checked = false;
+      p.warn.push(`In der Datei stehen keine Termine – beim Ersetzen würden alle ${p.entf.length} kommenden Termine entfallen. Bitte auf der Webseite prüfen.`);
+    } else {
+      p.checked = !p.warn.length && (p.neu.length > 0 || p.entf.length > 0 || p.past.length > 0);
+    }
+    siPlan.push(p);
+  });
+
+  const inFile = new Set(siPlan.map(p => p.id));
+  const notInFile = [...nameOf.keys()].filter(i => !inFile.has(i)).length;
+  const head = [];
+  if (fileName) head.push(`Datei: <strong>${escapeHtml(fileName)}</strong>${data && data.Stand ? `, Stand ${escapeHtml(formatDate(data.Stand))}` : ""}`);
+  else if (data && data.Stand) head.push(`Stand der Datei: ${escapeHtml(formatDate(data.Stand))}`);
+  head.push(`${siPlan.length} Angebot${siPlan.length === 1 ? "" : "e"} in der Datei${notInFile ? `, ${notInFile} weitere kommen darin nicht vor (deren Termine bleiben unverändert)` : ""}.`);
+  bad.forEach(b => head.push(b));
+  siMsg(head.join("<br>"), bad.length ? "err" : "ok");
+  if (!siPlan.length) return;
+  siRender();
+}
+
+function siCounts(p) {
+  const neu = p.neu.filter(t => t._on).length;
+  const entf = p.mode === "replace" ? p.entf.filter(t => t._on).length : 0;
+  const past = p.mode === "replace" ? p.past.length : 0;
+  return { neu, entf, past, unv: p.unv.length, any: neu + entf + past > 0 };
+}
+
+function siRender() {
+  const box = document.getElementById("siResult");
+  const sortKey = p => !p.known ? 0 : p.warn.length ? 1 : p.unlesbar ? 2 : 3;
+  const changes = siPlan.filter(p => p.known && !p.unlesbar && (p.neu.length || p.entf.length || p.past.length || p.warn.length));
+  const problems = siPlan.filter(p => !p.known || p.unlesbar);
+  const quiet = siPlan.filter(p => !changes.includes(p) && !problems.includes(p));
+  changes.sort((a, b) => sortKey(a) - sortKey(b) || a.id - b.id);
+  problems.sort((a, b) => sortKey(a) - sortKey(b) || a.id - b.id);
+
+  box.innerHTML = `
+    <div class="si-toolbar">
+      <div class="si-total" id="siTotal"></div>
+      <div class="ki-btns">
+        <button type="button" class="btn btn-secondary" id="siAllOn">Alle anhaken</button>
+        <button type="button" class="btn btn-secondary" id="siAllOff">Alle abwählen</button>
+      </div>
+    </div>
+    ${changes.length ? `<div class="si-group">Angebote mit Änderungen (${changes.length})</div>` : ""}
+    <div id="siChanges"></div>
+    ${problems.length ? `<div class="si-group">Nicht lesbar oder unbekannt – bitte selbst prüfen (${problems.length})</div>` : ""}
+    <div id="siProblems"></div>
+    ${quiet.length ? `<div class="si-group">Ohne Änderung (${quiet.length})</div>
+      <div class="si-quiet">${quiet.map(p => `<span><span class="nr">Nr. ${p.id}</span>${escapeHtml(p.dbName || p.fileName)}${p.unv.length ? ` <em>(${p.unv.length} unverändert)</em>` : ` <em>(keine Termine)</em>`}${p.hinweise ? ` <span class="si-hint" title="${escapeAttr(p.hinweise)}">ⓘ</span>` : ""}</span>`).join("")}</div>` : ""}
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="siApply">Angehakte übernehmen</button>
+      <button type="button" class="btn btn-secondary" id="siDiscard">Verwerfen</button>
+    </div>`;
+  changes.forEach(p => document.getElementById("siChanges").appendChild(siItem(p)));
+  problems.forEach(p => document.getElementById("siProblems").appendChild(siItem(p)));
+  document.getElementById("siAllOn").onclick = () => { siPlan.forEach(p => { if (siSelectable(p)) p.checked = true; }); siRender(); };
+  document.getElementById("siAllOff").onclick = () => { siPlan.forEach(p => p.checked = false); siRender(); };
+  document.getElementById("siApply").onclick = siApply;
+  document.getElementById("siDiscard").onclick = () => { siPlan = []; box.innerHTML = ""; siMsg("Verworfen. In der Datenbank wurde nichts geändert.", "ok"); };
+  siUpdateTotal();
+}
+
+function siSelectable(p) { return p.known && (p.neu.length > 0 || p.entf.length > 0 || p.past.length > 0); }
+
+function siUpdateTotal() {
+  const el = document.getElementById("siTotal");
+  if (!el) return;
+  const sel = siPlan.filter(p => p.checked && siSelectable(p));
+  let neu = 0, entf = 0;
+  sel.forEach(p => { const c = siCounts(p); neu += c.neu; entf += c.entf + c.past; });
+  el.innerHTML = sel.length
+    ? `<strong>${sel.length} Angebot${sel.length === 1 ? "" : "e"} angehakt:</strong> ${neu} Termin${neu === 1 ? "" : "e"} neu, ${entf} entfernt`
+    : `<strong>Nichts angehakt.</strong>`;
+  const b = document.getElementById("siApply");
+  if (b) { b.disabled = !sel.length; b.style.opacity = sel.length ? "" : "0.5"; b.textContent = sel.length ? `Angehakte übernehmen (${sel.length})` : "Angehakte übernehmen"; }
+}
+
+function siItem(p) {
+  const el = document.createElement("div");
+  el.className = "si-item" + (!p.known || p.warn.length ? " warn" : "") + (p.unlesbar ? " unl" : "");
+  const sel = siSelectable(p);
+  const line = (t) => `${escapeHtml(siWhen(t))} – ${escapeHtml(t.Titel || "ohne Titel")}${t.Ort ? ` <span class="si-ort">· ${escapeHtml(t.Ort)}</span>` : ""}`;
+  const countsHtml = () => {
+    if (!p.known) return "";
+    const c = siCounts(p);
+    const parts = [`<span class="si-n">${c.neu} neu</span>`, `<span class="si-e">${c.entf} entfallen</span>`, `<span>${c.unv} unverändert</span>`];
+    if (c.past) parts.push(`<span>${c.past} vergangene werden entfernt</span>`);
+    return parts.join(" · ");
+  };
+  el.innerHTML = `
+    <label class="si-chk"><input type="checkbox" data-a ${p.checked && sel ? "checked" : ""} ${sel ? "" : "disabled"}>
+      <span><span class="nr">Nr. ${p.id}</span>${escapeHtml(p.dbName || p.fileName || "unbekannt")}</span></label>
+    <div class="si-sub">
+      ${p.unlesbar ? `<span class="chip warn-chip">nicht lesbar, bitte selbst prüfen</span> ` : ""}
+      ${p.known && sel ? `<span class="si-counts">${countsHtml()}</span>` : ""}
+      ${p.known && !sel ? `<span class="si-counts">keine Änderung – ${p.unv.length + p.entf.length + p.past.length ? `bisherige ${p.unv.length + p.entf.length + p.past.length} Termine bleiben` : "bisher keine Termine"}</span>` : ""}
+      ${p.warn.map(w => `<div class="si-warn">⚠ ${w}</div>`).join("")}
+      ${p.hinweise ? `<div class="si-note">Hinweis der KI: ${escapeHtml(p.hinweise)}</div>` : ""}
+      ${p.notes.map(n => `<div class="si-note">${n}</div>`).join("")}
+      ${p.unlesbar && p.web ? `<div class="si-note">Webseite: <a href="${escapeAttr(p.web)}" target="_blank" rel="noopener">${escapeHtml(p.web)}</a></div>` : ""}
+      ${sel && p.known ? `<div class="si-mode">
+        <label><input type="radio" name="siMode${p.id}" value="replace" ${p.mode === "replace" ? "checked" : ""}> Ersetzen</label>
+        <label><input type="radio" name="siMode${p.id}" value="add" ${p.mode === "add" ? "checked" : ""}> Ergänzen</label>
+      </div>` : ""}
+      ${sel ? `<details class="si-det"><summary>Einzelne Termine anzeigen</summary>
+        ${p.neu.length ? `<div class="si-sec">Neu – wird hinzugefügt</div>` + p.neu.map((t, i) => `<label class="si-t"><input type="checkbox" data-n="${i}" ${t._on ? "checked" : ""}><span>${line(t)}</span></label>`).join("") : ""}
+        ${p.entf.length ? `<div class="si-sec">Entfallen – steht nicht mehr in der Datei</div><div class="si-modehint">${p.mode === "replace" ? "Angehakt = wird entfernt" : "Bei „Ergänzen“ bleiben diese Termine erhalten"}</div>` +
+          p.entf.map((t, i) => `<label class="si-t si-gone"><input type="checkbox" data-e="${i}" ${t._on ? "checked" : ""} ${p.mode === "replace" ? "" : "disabled"}><span>${line(t)}</span></label>`).join("") : ""}
+        ${p.unv.length ? `<div class="si-sec">Unverändert – bleibt</div>` + p.unv.map(t => `<div class="si-t si-keep"><span>${line(t)}</span></div>`).join("") : ""}
+        ${p.past.length ? `<div class="si-sec">Vergangen</div><div class="si-modehint">${p.mode === "replace" ? "werden beim Ersetzen aufgeräumt" : "bleiben bei „Ergänzen“ erhalten"}</div>` + p.past.map(t => `<div class="si-t si-keep"><span>${line(t)}</span></div>`).join("") : ""}
+      </details>` : ""}
+    </div>`;
+  const refresh = () => {
+    const c = el.querySelector(".si-counts"); if (c) c.innerHTML = countsHtml();
+    siUpdateTotal();
+  };
+  const a = el.querySelector("[data-a]");
+  if (a) a.addEventListener("change", () => { p.checked = a.checked; siUpdateTotal(); });
+  el.querySelectorAll(`input[name="siMode${p.id}"]`).forEach(r => r.addEventListener("change", () => {
+    p.mode = r.value;
+    const det = el.querySelector(".si-det"); const wasOpen = det && det.open;
+    const fresh = siItem(p); el.replaceWith(fresh);
+    if (wasOpen) fresh.querySelector(".si-det").open = true;
+    siUpdateTotal();
+  }));
+  el.querySelectorAll("[data-n]").forEach(cb => cb.addEventListener("change", () => { p.neu[Number(cb.dataset.n)]._on = cb.checked; if (cb.checked && !p.checked) { p.checked = true; a.checked = true; } refresh(); }));
+  el.querySelectorAll("[data-e]").forEach(cb => cb.addEventListener("change", () => { p.entf[Number(cb.dataset.e)]._on = cb.checked; refresh(); }));
+  return el;
+}
+
+async function siApply() {
+  const sel = siPlan.filter(p => p.checked && siSelectable(p));
+  if (!sel.length) return;
+  const remove = [], add = [];
+  sel.forEach(p => {
+    if (p.mode === "replace") [...p.entf.filter(t => t._on), ...p.past].forEach(t => remove.push(t.TerminID));
+    p.neu.filter(t => t._on).forEach(t => add.push({ AngebotID: p.id, Titel: t.Titel || null, Datum: t.Datum, Beginn: t.Beginn || null,
+      Ende: t.Ende || null, TeilnahmeformID: t.TeilnahmeformID ?? null, Ort: t.Ort || null, FormatID: t.FormatID ?? null,
+      KostenID: t.KostenID ?? null, Anmeldung: t.Anmeldung || null, Link: t.Link || null, Beschreibung: t.Beschreibung || null }));
+  });
+  let added, removed;
+  try { ({ added, removed } = await rpc("import_events", { remove, add })); }
+  catch (e) {
+    alert("Übernehmen fehlgeschlagen – es wurde nichts geändert.\n\n" + e.message);
+    return;
+  }
+  const open = siPlan.filter(p => p.unlesbar || p.warn.length).map(p => `Nr. ${p.id} ${escapeHtml(p.dbName || p.fileName)}`);
+  siPlan = [];
+  nachAenderung();
+  document.getElementById("siResult").innerHTML = "";
+  document.getElementById("siText").value = "";
+  siMsg(`✓ Übernommen für ${sel.length} Angebot${sel.length === 1 ? "" : "e"}: ${added} Termin${added === 1 ? "" : "e"} hinzugefügt, ${removed} entfernt.` +
+    (open.length ? `<br><br>Bitte noch selbst prüfen:<ul>${open.map(o => `<li>${o}</li>`).join("")}</ul>` : ""), "ok");
+}
+
+document.getElementById("siBtn").addEventListener("click", openSammelimport);
+
+
+document.getElementById("newBtn").addEventListener("click", () => openEditor(null));
+
+/* ---------- Datenstand, Anmeldung (Pflege), Start ---------- */
+function zeigeStand() {
+  const st = formatStand(meta.stand);
+  let h = `<strong>Datenstand: ${st ? escapeHtml(st) : "unbekannt"}</strong> – aktuell vom Server.`;
+  if (meta.stand && standAlterTage(meta.stand) > STAND_ALT_TAGE) h += `<br><span class="stand-alt">Dieser Stand ist älter als 3 Monate – Termine und Angaben bitte auf den Webseiten der Anbieter prüfen.</span>`;
+  dbStatus.innerHTML = h;
+}
+function abmelden() { session = null; sessionStorage.removeItem("af_session"); location.reload(); }
+function zeigeAnmeldung(fehler) {
+  document.getElementById("modalTitle").textContent = "Anmelden zur Pflege";
+  document.getElementById("modalBody").innerHTML = `
+    <form class="edit-form" id="loginForm">
+      <div class="fgroup"><label for="lgMail">E-Mail</label><input type="email" id="lgMail" required autocomplete="username"></div>
+      <div class="fgroup"><label for="lgPw">Passwort</label><input type="password" id="lgPw" required autocomplete="current-password"></div>
+      ${fehler ? `<div class="ki-msg err">${escapeHtml(fehler)}</div>` : ""}
+      <div class="modal-actions"><button class="btn btn-primary">Anmelden</button></div>
+    </form>`;
+  document.getElementById("modalOverlay").classList.add("open");
+  document.getElementById("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: "POST",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: document.getElementById("lgMail").value, password: document.getElementById("lgPw").value }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return zeigeAnmeldung(j.error_description || j.msg || "Anmeldung fehlgeschlagen");
+    session = j;
+    sessionStorage.setItem("af_session", JSON.stringify(j));
+    closeModal();
+    start();
+  });
+}
+async function start() {
+  if (!LESEVERSION && !session) return zeigeAnmeldung();
+  document.body.classList.add("ohne-daten");
+  dbStatus.innerHTML = "Daten werden geladen …";
+  try { await Promise.all([ladeMeta(), LESEVERSION ? null : ladePflegeDaten()]); }
+  catch (e) {
+    console.warn("Daten nicht abrufbar", e);
+    dbStatus.innerHTML = `<strong>Noch keine Daten auf diesem Gerät.</strong> Grund: ${escapeHtml(navigator.onLine === false ? "ohne Internetverbindung" : "Server nicht erreichbar (keine Internetverbindung?)")}. Bitte die Seite einmal mit Internetverbindung öffnen.`;
+    return;
+  }
+  document.body.classList.remove("ohne-daten");
+  populateFilterOptions();
+  zeigeStand();
+  runSearch();
+}
+
+/* ============================================================
+   Datenpflege: alle Angebote nach Nr., mit Prüf-Filtern
+   ============================================================ */
+let pfOpen = false;
+function togglePflege(open) {
+  pfOpen = open;
+  document.getElementById("pfSection").classList.toggle("hidden", !open);
+  document.getElementById("filterSection").classList.toggle("hidden", open);
+  document.getElementById("resultsSection").classList.toggle("hidden", open);
+  const b = document.getElementById("pfBtn");
+  b.classList.toggle("active", open);
+  b.textContent = open ? "Zurück zur Suche" : "Datenpflege";
+  if (open) renderPflege(); else runSearch();
+  window.scrollTo(0, 0);
+}
+function renderPflege() {
+  if (!ed) return;
+  const list = document.getElementById("pfList");
+  const today = todayISO();
+  const d = new Date(); d.setMonth(d.getMonth() - 6);
+  const halfYear = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const recs = ed.map(a => {
+    const web = String(a.AngebotsWebseite ?? "").trim();
+    const kosten = bez("Kosten", a.KostenID);
+    const o = { id: a.AngebotID, name: a.Anbieter, aktiv: a.Aktiv, akt: a.LetzteAktualisierung, kosten,
+      kostenOffen: a.KostenID === null || /keine angabe/i.test(String(kosten || "")),
+      webFehlt: !/^https?:\/\//i.test(web),
+      zgText: !String(a.ZielgruppenOriginal ?? "").trim(), zg: a.zg.length, fm: a.fm.length, th: a.th.length,
+      nT: a.Termin.length, nKT: a.Termin.filter(t => t.Datum >= today).length,
+      offen: ["Kosten", "Teilnahmeform", "Region", "Vorkenntnisse"].filter(n => a[n + "ID"] === null) };
+    o.alt = !o.akt || String(o.akt) < halfYear;
+    return o;
+  });
+  const f = document.getElementById("pfFilter").value;
+  const test = {
+    kosten: o => o.kostenOffen, inaktiv: o => !o.aktiv, web: o => o.webFehlt, zgtext: o => o.zgText,
+    zg: o => !o.zg, fm: o => !o.fm, th: o => !o.th, fest: o => o.offen.length > 0, keinT: o => !o.nT, keinKT: o => !o.nKT, alt: o => o.alt,
+  }[f];
+  let shown = test ? recs.filter(test) : recs;
+  const s = document.getElementById("pfSort").value;
+  shown.sort(s === "nrdesc" ? (a, b) => b.id - a.id
+    : s === "name" ? (a, b) => String(a.name || "").trim().localeCompare(String(b.name || "").trim(), "de")
+    : s === "akt" ? (a, b) => String(a.akt || "").localeCompare(String(b.akt || "")) || a.id - b.id
+    : (a, b) => a.id - b.id);
+
+  const inaktiv = recs.filter(o => !o.aktiv).length;
+  document.getElementById("pfCount").textContent =
+    `${shown.length} von ${recs.length} Angeboten` + (inaktiv ? ` · davon insgesamt ${inaktiv} inaktiv` : "");
+  if (!shown.length) { list.innerHTML = `<div class="empty-state"><div class="big">Nichts zu tun</div>Kein Angebot erfüllt diesen Prüf-Filter.</div>`; return; }
+  const chip = (t, cls) => `<span class="chip ${cls || ""}">${escapeHtml(t)}</span>`;
+  list.innerHTML = shown.map(o => `
+    <div class="pf-row ${o.aktiv ? "" : "inaktiv"}" data-id="${o.id}">
+      <span class="nr">${o.id}</span>
+      <span class="pf-name">${escapeHtml(String(o.name || "Ohne Namen").trim())}</span>
+      <span class="pf-date">${o.akt ? escapeHtml(formatDate(o.akt)) : "nie aktualisiert"}</span>
+      <div class="pf-tags">
+        ${o.aktiv ? "" : chip("inaktiv", "off-chip")}
+        ${o.kostenOffen ? chip(o.kosten ? "Kosten: keine Angabe" : "Kosten fehlen", "warn-chip") : chip(o.kosten)}
+        ${o.webFehlt ? chip("Webseite fehlt", "warn-chip") : ""}
+        ${o.zgText ? chip("Zielgruppen-Text leer", "warn-chip") : ""}
+        ${o.zg ? "" : chip("ohne Zielgruppe", "warn-chip")}
+        ${o.fm ? "" : chip("ohne Format", "warn-chip")}
+        ${o.th ? "" : chip("ohne Thema", "warn-chip")}
+        ${o.offen.length ? chip("nicht festgelegt: " + o.offen.join(", "), "warn-chip") : ""}
+        ${o.nKT ? chip(o.nKT + (o.nKT === 1 ? " kommender Termin" : " kommende Termine"), "termin-chip") : o.nT ? chip("nur vergangene Termine") : ""}
+      </div>
+    </div>`).join("");
+}
+document.getElementById("pfBtn").addEventListener("click", () => togglePflege(!pfOpen));
+document.getElementById("pfFilter").addEventListener("change", renderPflege);
+document.getElementById("pfSort").addEventListener("change", renderPflege);
+document.getElementById("pfList").addEventListener("click", e => {
+  const row = e.target.closest(".pf-row");
+  if (row) openEditor(Number(row.dataset.id));
+});
+
+buildFilterUI();
+if (LESEVERSION) {
+  const links = [];
+  if (IMPRESSUM_URL) links.push(`<a href="${escapeHtml(IMPRESSUM_URL)}" target="_blank" rel="noopener">Impressum</a>`);
+  if (DATENSCHUTZ_URL) links.push(`<a href="${escapeHtml(DATENSCHUTZ_URL)}" target="_blank" rel="noopener">Datenschutz</a>`);
+  document.getElementById("footerLinks").innerHTML = links.map(l => l + '<span class="sep">·</span>').join("");
+}
+start();
+</script>
+<script>
+  // Schatten unter dem stehenden Ergebnis-Kopf nur, wenn er tatsächlich oben „klebt“ (12.11.2026)
+  (function () {
+    var h = document.querySelector(".results-head");
+    if (!h) return;
+    var tick = false;
+    function pruefen() {
+      tick = false;
+      var top = parseFloat(getComputedStyle(h).top) || 0;
+      h.classList.toggle("stuck", h.offsetParent !== null && window.scrollY > 0 && h.getBoundingClientRect().top <= top + 0.5);
+    }
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(pruefen); } }, { passive: true });
+    window.addEventListener("resize", pruefen);
+    // Umschalter „Termine auf den Karten“ weiter unten angetippt: Kartenhöhen ändern sich →
+    // Liste wieder ab dem ersten Treffer zeigen (Kopf bleibt oben stehen)
+    ["terminToggle", "linkToggle"].forEach(function (kid) {   // seit 17.11.2026 auch „🔗 Links“
+      var tt = document.getElementById(kid);
+      if (tt) tt.addEventListener("click", function () {
+        if (!h.classList.contains("stuck")) return;
+        setTimeout(function () {
+          var sec = document.getElementById("resultsSection");
+          var y = sec.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(h).top) || 0);
+          window.scrollTo(0, Math.max(0, y));
+        }, 0);
+      });
+    });
+    pruefen();
+  })();
+</script>
+</body>
+</html>

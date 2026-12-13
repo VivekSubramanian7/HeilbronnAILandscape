@@ -1,0 +1,21 @@
+# Nightly: update the Angebotsfinder's events from the providers' pages (scripts/finder-events.mts).
+# Needs repository variable SUPABASE_URL and secrets SUPABASE_SECRET_KEY and AI_GATEWAY_API_KEY.
+name: Finder events
+on:
+  schedule: [{ cron: "0 3 * * *" }]   # 04:00 Berlin (05:00 in summer)
+  workflow_dispatch:                   # "Run workflow" button for a manual run
+jobs:
+  events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium   # pages are read in a real browser
+      - run: npm run finder-events
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
