@@ -1,5 +1,4 @@
-// Reads one web page and returns the upcoming events written on it. Shared by scrape-events.mts (pilot)
-// and finder-events.mts (Angebotsfinder). The AI only extracts; an event is dropped unless its title is on
+// Reads one web page and returns the upcoming events written on it, for finder-events.mts. The AI only extracts; an event is dropped unless its title is on
 // the page with its date close by, and its link is one of the page's own links next to that title.
 import { generateText, Output } from "ai";
 import { z } from "zod";

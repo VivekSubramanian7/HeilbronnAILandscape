@@ -1,10 +1,10 @@
-// Nightly: reads the providers' pages (SOURCES) and updates the Angebotsfinder's events in Supabase.
+// Nightly: reads the providers' pages (FINDER_SOURCES) and updates the Angebotsfinder's events in Supabase.
 // Only events marked "Automatisch" are ever removed, and only when their title and date are gone from every
 // page of the offer; events editors entered stay. If any page of an offer fails, that offer only gains events.
 // The run fails (and GitHub sends an email) when half the pages or more could not be read, e.g. an expired AI key.
 // Run: npm run finder-events   (needs SUPABASE_URL, SUPABASE_SECRET_KEY and OPENAI_API_KEY or AI_GATEWAY_API_KEY)
 import { aiModel } from "../src/lib/ai.ts";
-import { SOURCES, FINDER_OFFERS } from "../src/data/sources.ts";
+import { FINDER_SOURCES } from "../src/data/sources.ts";
 import { scrape, check, norm, berlinToday, type Event } from "./extract-events.mts";
 import { closeBrowser } from "./page-text.mts";
 
@@ -26,9 +26,7 @@ type Angebot = { AngebotID: number; Anbieter: string; Angebotsbeschreibung: stri
 const today = berlinToday();
 const key = (date: string, title: string | null) => date + " " + norm(title ?? "");
 
-const urlsById = new Map<number, Set<string>>();
-for (const [offer, id] of Object.entries(FINDER_OFFERS))
-  for (const u of SOURCES[offer] ?? []) (urlsById.get(id) ?? urlsById.set(id, new Set()).get(id)!).add(u);
+const urlsById = new Map(Object.entries(FINDER_SOURCES).map(([id, urls]) => [Number(id), new Set(urls)]));
 const ids = [...urlsById.keys()].join(",");
 const offers = new Map<number, Angebot>((await db(`Angebot?select=AngebotID,Anbieter,Angebotsbeschreibung&AngebotID=in.(${ids})`)).map((a: Angebot) => [a.AngebotID, a]));
 const upcoming: Termin[] = await db(`Termin?select=TerminID,AngebotID,Datum,Titel,Automatisch&Datum=gte.${today}&AngebotID=in.(${ids})`);

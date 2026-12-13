@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Impressum – Heilbronner Wissenskompass" };
+export const metadata: Metadata = { title: "Impressum – Angebotsfinder" };
 
 export default function Impressum() {
   return (
@@ -15,7 +15,7 @@ export default function Impressum() {
       <p>[Name, Anschrift]</p>
       <h2>Hinweis zu den Angeboten</h2>
       <p>
-        Der Heilbronner Wissenskompass verweist auf Angebote externer Anbieter. Für deren Inhalte, Termine und Preise sind die jeweiligen
+        Der Angebotsfinder verweist auf Angebote externer Anbieter. Für deren Inhalte, Termine und Preise sind die jeweiligen
         Anbieter verantwortlich. Wir prüfen die Angaben sorgfältig, übernehmen aber keine Gewähr für Vollständigkeit und Aktualität.
       </p>
     </LegalPage>
