@@ -2,7 +2,7 @@
 export default function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mt-2 [&_p]:max-w-[70ch]">
-      <a href="/" className="text-sm text-primary underline underline-offset-4">← Angebotsfinder</a>
+      <a href="/" className="text-sm text-primary underline underline-offset-4">← WissenKompass</a>
       <h1 className="mt-6 text-3xl font-semibold tracking-tight">{title}</h1>
       <p className="rounded-lg border border-warn/50 px-4 py-3 text-sm text-warn">
         Entwurf – Angaben in [eckigen Klammern] fehlen noch; vor der Veröffentlichung rechtlich prüfen lassen.

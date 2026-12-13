@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Datenschutz – Angebotsfinder" };
+export const metadata: Metadata = { title: "Datenschutz – WissenKompass" };
 
 export default function Datenschutz() {
   return (
@@ -11,7 +11,7 @@ export default function Datenschutz() {
 
       <h2>2. Keine Anmeldung, keine Cookies, keine Analyse</h2>
       <p>
-        Sie können den Angebotsfinder ohne Anmeldung nutzen. Wir setzen keine Cookies, keine Analyse- oder Werbedienste ein.
+        Sie können den WissenKompass ohne Anmeldung nutzen. Wir setzen keine Cookies, keine Analyse- oder Werbedienste ein.
         Ihre Anzeigeeinstellungen (z. B. ob Termine eingeblendet werden) werden nur lokal in Ihrem Browser gespeichert
         (localStorage) und nicht an uns übertragen.
       </p>

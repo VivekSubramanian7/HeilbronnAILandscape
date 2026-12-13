@@ -1,6 +1,6 @@
 {
-  "name": "Angebotsfinder",
-  "short_name": "Angebotsfinder",
+  "name": "WissenKompass",
+  "short_name": "WissenKompass",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

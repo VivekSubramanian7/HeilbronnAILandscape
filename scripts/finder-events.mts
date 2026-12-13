@@ -1,4 +1,4 @@
-// Nightly: reads the providers' pages (FINDER_SOURCES) and updates the Angebotsfinder's events in Supabase.
+// Nightly: reads the providers' pages (FINDER_SOURCES) and updates the WissenKompass's events in Supabase.
 // Only events marked "Automatisch" are ever removed, and only when their title and date are gone from every
 // page of the offer; events editors entered stay. If any page of an offer fails, that offer only gains events.
 // The run fails (and GitHub sends an email) when half the pages or more could not be read, e.g. an expired AI key.

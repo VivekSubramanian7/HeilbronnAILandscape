@@ -1,4 +1,4 @@
-# Nightly: update the Angebotsfinder's events from the providers' pages (scripts/finder-events.mts).
+# Nightly: update the WissenKompass's events from the providers' pages (scripts/finder-events.mts).
 # Needs repository variable SUPABASE_URL and secrets SUPABASE_SECRET_KEY and AI_GATEWAY_API_KEY.
 name: Finder events
 on:

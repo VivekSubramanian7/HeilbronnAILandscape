@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The Angebotsfinder (public/finder/index.html) is the home page. /finder stays for bookmarks and the editors' /finder?pflege.
+  // The WissenKompass (public/finder/index.html) is the home page. /finder stays for bookmarks and the editors' /finder?pflege.
   async rewrites() {
     return [
       { source: "/", destination: "/finder/index.html" },

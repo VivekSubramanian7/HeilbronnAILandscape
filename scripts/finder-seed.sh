@@ -1,5 +1,5 @@
 #!/bin/sh
-# Turn an Angebotsfinder SQLite file into supabase/seed.sql (one-time data move).
+# Turn an WissenKompass SQLite file into supabase/seed.sql (one-time data move).
 # Usage: scripts/finder-seed.sh path/to/angebotsfinder.sqlite > supabase/seed.sql
 set -eu
 db="$1"

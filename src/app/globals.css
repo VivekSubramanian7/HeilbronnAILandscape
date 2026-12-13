@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Colours of the Angebotsfinder (public/finder), for the Impressum and Datenschutz pages. */
+/* Colours of the WissenKompass (public/finder), for the Impressum and Datenschutz pages. */
 @theme {
   --color-primary: #1f4e9c;
   --color-warn: #b45309;
