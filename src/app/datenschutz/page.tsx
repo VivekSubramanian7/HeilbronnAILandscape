@@ -18,7 +18,7 @@ export default function Datenschutz() {
 
       <h2>3. Hosting</h2>
       <p>
-        Die Website wird bei [Vercel Inc., USA – Region / Auftragsverarbeitungsvertrag prüfen] gehostet. Beim Aufruf werden technisch
+        Die Website wird bei der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, gehostet ([Rechenzentrum in Deutschland, Auftragsverarbeitungsvertrag prüfen]). Beim Aufruf werden technisch
         notwendige Daten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite) verarbeitet, um die Seite auszuliefern und vor Missbrauch
         zu schützen (Art. 6 Abs. 1 lit. f DSGVO). [Speicherdauer der Server-Logs]
       </p>

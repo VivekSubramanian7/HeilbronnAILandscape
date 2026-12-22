@@ -1,8 +1,10 @@
 # WissenKompass – KI- & Quanten-Ökosystem Heilbronn-Franken
 
-WissenKompass (built on Uli's Angebotsfinder), running on one Supabase database and deployed on Vercel.
+WissenKompass (built on Uli's Angebotsfinder), running on one Supabase database. The site is exported as static files (`npm run build` → `out/`)
+and hosted on IONOS Deploy Now (build command `npm run build`, output folder `out`). It still deploys on Vercel too, until the domain moves.
 
-- **The page:** `public/finder/index.html`, served as the home page (`/`, also `/finder`). Visitors get the read-only version;
+- **The page:** `public/finder/index.html`, served as the home page (`/`, also `/finder`). Static hosting has no rewrites,
+  so the build copies it to `out/index.html` (`scripts/static-home.mts`); `npm run dev` rewrites `/` to it instead. Visitors get the read-only version;
   editors open `/?pflege` and sign in (Supabase account with `app_metadata.role = "editor"`).
 - **Legal pages:** `/impressum` and `/datenschutz` (`src/app`), drafts with placeholders in [brackets].
 - **Database:** `supabase/migrations` – tables, row-level security and the functions the page calls

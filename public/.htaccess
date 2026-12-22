@@ -1,0 +1,2 @@
+# IONOS Deploy Now serves the static export (out/) with Apache.
+ErrorDocument 404 /404.html
