@@ -1,6 +1,6 @@
-# WissenKompass – KI- & Quanten-Ökosystem Heilbronn-Franken
+# heilbronnerwissenskompass – KI- & Quanten-Ökosystem Heilbronn-Franken
 
-WissenKompass (built on Uli's Angebotsfinder), running on one Supabase database and deployed on Vercel.
+heilbronnerwissenskompass (built on Uli's Angebotsfinder), running on one Supabase database and deployed on Vercel.
 
 - **The page:** `public/finder/index.html`, served as the home page (`/`, also `/finder`). Visitors get the read-only version;
   editors open `/?pflege` and sign in (Supabase account with `app_metadata.role = "editor"`).
