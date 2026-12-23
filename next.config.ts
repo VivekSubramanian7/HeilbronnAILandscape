@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-// The site is exported as plain files (out/) for IONOS Deploy Now: no server, no rewrites.
+// The site is exported as plain files (out/) for IONOS web hosting: no server, no rewrites.
 // The WissenKompass (public/finder/index.html) is the home page: on build, scripts/static-home.mts copies it to out/index.html.
 // /finder stays for bookmarks and the editors' /finder?pflege (served as out/finder/index.html).
 export default function config(phase: string): NextConfig {

@@ -1,0 +1,33 @@
+# On every push to main: build the site and upload it to the IONOS web space (heilbronnerwissenskompass.de).
+# Needs secrets IONOS_SFTP_USER and IONOS_SFTP_PASSWORD. Repository variable IONOS_SFTP_DIR is only needed
+# if the domain points to another folder than Heilbronnerwissenskompass.
+name: Deploy to IONOS
+on:
+  push: { branches: [main] }
+  workflow_dispatch:                   # "Run workflow" button for a manual run
+permissions: { contents: read }
+concurrency: { group: deploy-ionos }   # one upload at a time
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Upload to IONOS
+        run: bash scripts/upload-ionos.sh
+        env:
+          SFTP_HOST: access-5022123776.webspace-host.com
+          SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+          SFTP_DIR: ${{ vars.IONOS_SFTP_DIR || 'Heilbronnerwissenskompass' }}
+      - name: Check the live site serves this build
+        run: |
+          for page in index.html impressum/index.html; do
+            curl -fsS --retry 5 --retry-all-errors --max-time 30 -H 'Cache-Control: no-cache' "https://heilbronnerwissenskompass.de/$page" | cmp - "out/$page"
+          done

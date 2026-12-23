@@ -1,2 +1,7 @@
-# IONOS Deploy Now serves the static export (out/) with Apache.
+# IONOS web hosting serves the static export (out/) with Apache.
 ErrorDocument 404 /404.html
+
+# Always use https
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
