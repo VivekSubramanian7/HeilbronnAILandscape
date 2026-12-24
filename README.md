@@ -1,6 +1,6 @@
-# WissenKompass – KI- & Quanten-Ökosystem Heilbronn-Franken
+# heilbronnerwissenskompass – KI- & Quanten-Ökosystem Heilbronn-Franken
 
-WissenKompass (built on Uli's Angebotsfinder), running on one Supabase database. The site is exported as static files (`npm run build` → `out/`)
+heilbronnerwissenskompass (built on Uli's Angebotsfinder), running on one Supabase database. The site is exported as static files (`npm run build` → `out/`)
 and hosted on IONOS web hosting at https://heilbronnerwissenskompass.de. Vercel still deploys it too.
 
 - **The page:** `public/finder/index.html`, served as the home page (`/`, also `/finder`). Static hosting has no rewrites,
