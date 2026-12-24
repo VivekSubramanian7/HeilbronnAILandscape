@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
+      - run: npx playwright install --with-deps chromium   # the tests open a page in a browser
       - run: npm test
       - run: npm run build
       - name: Upload to IONOS
