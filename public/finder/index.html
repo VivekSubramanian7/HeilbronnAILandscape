@@ -412,6 +412,18 @@
   /* zwei Umschalter „📅 Termine“ und „🔗 Links“ (17.11.2026): bleiben immer nebeneinander, auch am Handy */
   .rt-knoepfe { display: inline-flex; flex-wrap: nowrap; gap: 6px; white-space: nowrap; }
   .rt-knoepfe .termin-toggle[hidden] { display: none; }
+  /* Auswahl „Sortieren“ neben den Umschaltern (24.12.2026, Schalter SORTIERUNG_…) */
+  .sort-wahl { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.85rem; color: var(--muted); font-family: -apple-system, "Segoe UI", sans-serif; }
+  .sort-wahl[hidden], .sort-wahl .sw-kurz { display: none; }
+  .sort-wahl select { font: inherit; color: var(--forest); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 10px; min-height: 32px; width: auto; cursor: pointer; }
+  .sort-wahl select:disabled { color: var(--muted); cursor: default; opacity: 1; }
+  @media (max-width: 640px) {   /* Handy: Anzahl neben die Überschrift, Umschalter und Sortierung in eine Zeile – der stehende Kopf bleibt niedrig */
+    .results-tools { display: contents; }
+    .sort-wahl { flex: 1 1 130px; min-width: 0; gap: 3px; }
+    .sort-wahl .sw-kurz { display: inline; }
+    .sort-wahl .sw-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sort-wahl select { width: 100%; min-width: 0; font-size: 16px; padding: 3px 0 3px 8px; }   /* 16px: sonst vergrößert iOS beim Antippen */
+  }
   .card-termine { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.88rem; line-height: 1.4; }
   .card-termine .ct-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 0 10px; padding: 3px 0; }
   .card-termine .ct-when { font-weight: 700; color: #1f4e9c; white-space: nowrap; }
@@ -609,6 +621,8 @@
   html.design-neu .results-head.stuck { background: rgba(244,242,251,0.85); backdrop-filter: blur(10px); }
   html.design-neu .results-count { background: #fff; padding: 4px 12px; border-radius: 999px; font-weight: 600; color: var(--ink); box-shadow: 0 1px 4px rgba(40,30,90,0.12); }
   html.design-neu .termin-toggle { border: none; background: #fff; color: #3b2f8f; box-shadow: 0 1px 4px rgba(40,30,90,0.12); }
+  html.design-neu .sort-wahl select { border-color: transparent; color: #3b2f8f; box-shadow: 0 1px 4px rgba(40,30,90,0.12); }
+  html.design-neu .sort-wahl select:disabled { color: var(--muted); }
   html.design-neu .termin-toggle[aria-pressed="true"] { background: linear-gradient(90deg, #1f4e9c, #b3263a); color: #fff; }
   /* Karten: abgerundet, schwebend, wechselnde Akzentfarbe */
   html.design-neu .result-card { --ac: #1f4e9c; position: relative; border: none; border-radius: 18px; padding: 16px 18px 16px 24px; margin-bottom: 14px; overflow: hidden;
@@ -699,6 +713,12 @@
           <button type="button" class="termin-toggle" id="terminToggle" aria-pressed="false" title="Termine auf den Karten: kommende Termine direkt unter jedem Angebot anzeigen">📅 Termine</button>
           <button type="button" class="termin-toggle" id="linkToggle" aria-pressed="false" title="Webadresse unter jedem Termin anzeigen (Karten und Details) – zum Nachvollziehen, woher ein Termin stammt">🔗 Links</button>
         </span>
+        <label class="sort-wahl" id="sortWahl"><span class="sw-text">Sortieren:</span><span class="sw-kurz" aria-hidden="true">↕</span>
+          <select id="sortSelect">
+            <option value="termin">nach Termin</option>
+            <option value="az">A–Z</option>
+          </select>
+        </label>
       </div>
       <div class="termin-hinweis rh-hinweis" id="terminHinweisKopf" hidden></div>
     </div>
@@ -1117,8 +1137,9 @@ async function runSearch() {
   if (!meta) return;
   if (pfOpen) renderPflege();
   const lauf = ++suchLauf;
-  let res;
-  try { res = await rpc("search_offers", aktuelleFilter()); }
+  const filter = aktuelleFilter();
+  let res, stufen;
+  try { [res, stufen] = await Promise.all([rpc("search_offers", filter), ladeStufen(filter)]); }
   catch (e) {
     resultsList.innerHTML = `<div class="empty-state"><div class="big">Abfrage fehlgeschlagen</div>${escapeHtml(e.message)}</div>`;
     resultsCount.textContent = "";
@@ -1126,6 +1147,7 @@ async function runSearch() {
   }
   if (lauf !== suchLauf) return;   // inzwischen wurde neu gesucht
   lastSearch = res;
+  vkStufen = stufen;
   updateFacetten(res.facets);
   syncExtKnoepfe();
   renderResults(res.offers);
@@ -1159,7 +1181,56 @@ let termineAufKarten = TERMINE_AUF_KARTEN_STANDARD;
 if (TERMINE_AUF_KARTEN_KNOPF) {
   try { const v = localStorage.getItem(TAK_KEY); if (v === "1" || v === "0") termineAufKarten = v === "1"; } catch (e) {}
 }
-let lastRows = null;
+let lastRows = null;   // Treffer in der Reihenfolge des Servers
+
+// Sortierung der Ergebnisliste (24.12.2026): „nach Termin“ = frühester Termin oben, danach alle Angebote ohne
+// Termin alphabetisch; „A–Z“ = nach Anbieter wie bisher. Die Wahl merkt sich jedes Gerät.
+// - Filter „Termine“ gesetzt: search_offers() sortiert immer nach Datum, die Auswahl ist dann gesperrt.
+// - Häkchen bei Vorkenntnisse: passende Stufe zuerst, innerhalb jeder Stufe nach Termin.
+// SORTIERUNG_STANDARD = Einstellung beim ersten Öffnen ("termin" oder "az").
+// RÜCKBAU: SORTIERUNG_AUSWAHL = false blendet die Auswahl aus (dann gilt immer der Standard), dazu Standard "az" = wie vorher.
+const SORTIERUNG_STANDARD = "termin";
+const SORTIERUNG_AUSWAHL = true;
+const SORT_KEY = "angebotsfinder_sortierung";
+let sortierung = SORTIERUNG_STANDARD;
+if (SORTIERUNG_AUSWAHL) {
+  try { const v = localStorage.getItem(SORT_KEY); if (v === "termin" || v === "az") sortierung = v; } catch (e) {}
+}
+let vkStufen = null;   // AngebotID → Stufe der Vorkenntnisse, nur bei gesetztem Häkchen (siehe ladeStufen)
+// Die Stufe steht nicht in den Treffern. Klappt das Laden nicht, bleibt die Reihenfolge des Servers.
+async function ladeStufen({ f, ext }) {
+  if (!f.Vorkenntnisse || !ext.Vorkenntnisse) return null;
+  try { return new Map((await api("Angebot?select=AngebotID,Vorkenntnisse(Stufe)")).map(a => [a.AngebotID, a.Vorkenntnisse ? a.Vorkenntnisse.Stufe : 0])); }
+  catch (e) { return null; }
+}
+function sortiereTreffer(rows) {
+  const { f, ext } = aktuelleFilter();
+  if (f.Termine) return rows;
+  const name = r => String(r.anbieter || "");
+  const nachStufe = f.Vorkenntnisse && ext.Vorkenntnisse;
+  if (sortierung === "az") {   // der Server ordnet Kleinbuchstaben hinter „Z“ ein („experimenta“); seine Stufen- und Regionsfolge bleibt
+    return nachStufe || (f.Region && ext.Region) ? rows : [...rows].sort((a, b) => name(a).localeCompare(name(b), "de"));
+  }
+  if (nachStufe && !vkStufen) return rows;
+  const stufe = r => nachStufe ? vkStufen.get(r.id) || 0 : 0;
+  const datum = r => r.next || "9999-12-31";   // ohne Termin ans Ende
+  return [...rows].sort((a, b) => stufe(b) - stufe(a) || datum(a).localeCompare(datum(b)) || name(a).localeCompare(name(b), "de"));
+}
+function syncSortierung() {
+  const sel = document.getElementById("sortSelect");
+  const fest = document.getElementById("flt_Termine").value !== "";
+  sel.disabled = fest;
+  sel.value = fest ? "termin" : sortierung;
+  sel.title = fest ? "Mit dem Filter „Termine“ wird immer nach dem nächsten Termin sortiert" : "Reihenfolge der Ergebnisse";
+}
+(function initSortierung() {
+  document.getElementById("sortWahl").hidden = !SORTIERUNG_AUSWAHL;
+  document.getElementById("sortSelect").addEventListener("change", ev => {
+    sortierung = ev.target.value;
+    try { localStorage.setItem(SORT_KEY, sortierung); } catch (e) {}
+    if (lastRows) renderResults(lastRows);
+  });
+})();
 (function initTerminToggle() {
   const b = document.getElementById("terminToggle");
   if (!b) return;
@@ -1225,6 +1296,8 @@ function cardTermineHtml(list) {
 
 function renderResults(rows) {
   lastRows = rows;
+  syncSortierung();
+  rows = sortiereTreffer(rows);
   const termMap = termineAufKarten ? new Map(rows.map(r => [r.id, r.termine])) : null;
   const nA = new Set(rows.map(r => String(r.key || "").toLowerCase())).size;
   resultsCount.textContent = (rows.length === 1 ? "1 Angebot" : rows.length + " Angebote") +
@@ -2869,9 +2942,10 @@ start();
     window.addEventListener("resize", pruefen);
     // Umschalter „Termine auf den Karten“ weiter unten angetippt: Kartenhöhen ändern sich →
     // Liste wieder ab dem ersten Treffer zeigen (Kopf bleibt oben stehen)
-    ["terminToggle", "linkToggle"].forEach(function (kid) {   // seit 17.11.2026 auch „🔗 Links“
-      var tt = document.getElementById(kid);
-      if (tt) tt.addEventListener("click", function () {
+    // seit 17.11.2026 auch „🔗 Links“, seit 24.12.2026 auch die Auswahl „Sortieren“
+    [["terminToggle", "click"], ["linkToggle", "click"], ["sortSelect", "change"]].forEach(function (k) {
+      var tt = document.getElementById(k[0]);
+      if (tt) tt.addEventListener(k[1], function () {
         if (!h.classList.contains("stuck")) return;
         setTimeout(function () {
           var sec = document.getElementById("resultsSection");
